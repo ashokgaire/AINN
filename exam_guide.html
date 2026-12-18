@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 · Exam &amp; Question-Answering Guide · NCIT</title>
+<style>
+:root{
+  --ink:#17263a; --muted:#576a7d; --teal:#196861; --teal-dark:#124d47;
+  --amber:#b86b09; --paper:#f4f7f8; --card:#ffffff; --line:#d8e3e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--teal)}
+.nav-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-inner{width:min(1160px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:-.02em;color:var(--ink);text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.brand span{background:var(--teal);color:#fff;font-size:.72rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:650;font-size:.92rem;padding:7px 12px;border-radius:8px}
+.nav-links a:hover,.nav-links a.active{background:#e7f3f1;color:var(--teal-dark)}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.hero{padding:44px 0 28px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:10px 0 14px;max-width:860px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:800px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{border:1px solid #c6ddd9;background:#fff;padding:6px 12px;border-radius:999px;font-size:.86rem;color:#245954;font-weight:600}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:34px 0 16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sec-head h2{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #1d34480a;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#98c4be}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#687b8f}
+.card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:9px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-colab{background:#fff8eb;color:#8f5200;border-color:#f0cf92}
+.btn-colab:hover{background:#ffefd1}
+.btn-ghost{background:#f3f7f9;color:var(--ink);border-color:#d4e0e8}
+.btn-ghost:hover{background:#e7eff4}
+.badge{display:inline-block;background:#eef4f7;color:#3c5368;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:650}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.filter-btn{border:1px solid var(--line);background:#f7fafb;color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:650;font-size:.85rem;cursor:pointer}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.repo-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.repo-box input{padding:5px 9px;border:1px solid #bfd0db;border-radius:7px;font:600 .85rem ui-monospace,monospace;color:var(--ink);width:230px}
+.callout{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:14px 0}
+.callout.warn{border-left-color:var(--amber);background:#fffcf4}
+footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.grid,.grid-3{grid-template-columns:1fr}}
+
+.exam-card ul{margin:6px 0;padding-left:1.3em}
+.exam-card li{margin:4px 0}
+.search-input{padding:8px 12px;border:1px solid #bfd0db;border-radius:9px;font-size:.95rem;min-width:260px;flex:1}
+</style>
+</head>
+<body>
+<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> Artificial Intelligence &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="">Course Hub</a><a href="index.html#slides" class="">Lecture Slides</a><a href="index.html#labs" class="">Labs & Colab</a><a href="exam_guide.html" class="active">Exam & QA Guide</a><a href="assessments.html" class="">Assessments</a><a href="syllabus/AINN.pdf" class="">Syllabus PDF</a></div></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Pokhara University · CMP 342 Exam Preparation</div>
+    <h1>Exam &amp; Question-Answering Guide</h1>
+    <p class="lead">How to structure high-scoring answers for 2-mark definitions, 5-mark algorithm traces &amp; derivations, and 10-mark system-design questions across Chapters 1–7.</p>
+  </header>
+
+  <section class="grid-3">
+    <article class="card">
+      <div class="card-top"><span>Short Questions</span><span class="badge">2 Marks</span></div>
+      <h3>Define + Contrast + Example</h3>
+      <p>Give the exact formal definition in 1–2 sentences, contrast it with its closest neighbor (e.g., sound vs complete, syntax vs semantics), and add one concrete example.</p>
+    </article>
+    <article class="card">
+      <div class="card-top"><span>Algorithms &amp; Math</span><span class="badge">5–8 Marks</span></div>
+      <h3>Show Every Intermediate State</h3>
+      <p>Write the algorithm steps or formula first, draw a neat trace table (Frontier/Open/Closed, CNF steps, Resolution tree, or Bayes numerator/denominator), and box the final answer.</p>
+    </article>
+    <article class="card">
+      <div class="card-top"><span>Design Questions</span><span class="badge">8–10 Marks</span></div>
+      <h3>Formulate Before Solving</h3>
+      <p>Start with explicit assumptions (PEAS, 5-part search problem, KB facts/rules, or DAG structure), justify every design choice, and end with one honest limitation.</p>
+    </article>
+  </section>
+
+  <div class="sec-head">
+    <h2>Chapter-by-Chapter Question-Answering Playbook</h2>
+    <p>Filter by keyword (e.g., <code>Bayes</code>, <code>A*</code>, <code>CNF</code>, <code>LSTM</code>, <code>PEAS</code>)</p>
+  </div>
+  <div class="toolbar">
+    <input id="exam-search" class="search-input" type="search" placeholder="Search topics, formulas, or exam tips...">
+    <a class="btn btn-ghost" href="index.html#slides">Jump to Interactive Slides ↗</a>
+  </div>
+
+  <div style="display:grid;gap:18px"><article class="card exam-card" data-search="chapter 1 · introduction to ai four approaches to ai, turing test, foundations, ai risks &amp; ethics">
+  <div class="card-top"><span>Chapter 1 · Introduction to AI</span><span class="badge">Conceptual (2–5 marks)</span></div>
+  <h3>Four approaches to AI, Turing Test, Foundations, AI Risks &amp; Ethics</h3>
+  <ul><li><strong>4 Approaches (2×2 matrix):</strong> Thinking Humanly (cognitive modeling), Acting Humanly (Turing Test), Thinking Rationally (laws of thought), Acting Rationally (rational agent — standard modern AI view).</li><li><strong>Turing Test capabilities:</strong> NLP, Knowledge Representation, Automated Reasoning, Machine Learning (plus Computer Vision & Robotics for Total Turing Test).</li></ul>
+  <div class="callout"><strong>Q: Why does modern AI prefer Rational Agents over &#x27;Laws of Thought&#x27;?</strong><p style="margin:6px 0 0">Pure logical laws struggle with uncertain environments and computational limits. A rational agent acts to maximize expected performance given available percepts and bounded computation.</p></div><div class="callout"><strong>Q: How to structure a 5-mark &#x27;AI in Society / Risks&#x27; answer?</strong><p style="margin:6px 0 0">State (1) the concrete application &amp; benefit, (2) two failure modes (bias, privacy, hallucination, or misuse), and (3) one engineering safeguard (human oversight, dataset audit, evaluation baseline).</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Confusing &#x27;acting humanly&#x27; (imitating human mistakes) with &#x27;acting rationally&#x27; (doing the right thing to achieve the goal).</div>
+</article><article class="card exam-card" data-search="chapter 2 · intelligent agents peas formulation, 7 environment dimensions, 5 agent architectures">
+  <div class="card-top"><span>Chapter 2 · Intelligent Agents</span><span class="badge">Core Exam Topic (5–10 marks)</span></div>
+  <h3>PEAS formulation, 7 Environment Dimensions, 5 Agent Architectures</h3>
+  <ul><li><strong>PEAS template:</strong> Always give concrete, measurable items for <em>Performance measure</em>, <em>Environment</em>, <em>Actuators</em>, and <em>Sensors</em>.</li><li><strong>7 Environment properties:</strong> Fully vs Partially observable; Single vs Multi-agent; Deterministic vs Stochastic; Episodic vs Sequential; Static vs Dynamic; Discrete vs Continuous; Known vs Unknown.</li><li><strong>5 Architectures:</strong> Simple Reflex (condition–action rules), Model-Based Reflex (internal state), Goal-Based (search/planning), Utility-Based (trade-offs & uncertainty), Learning Agent (critic, learning element, performance element, problem generator).</li></ul>
+  <div class="callout"><strong>Q: Exam template: &#x27;Design PEAS and classify the environment for an autonomous campus delivery robot / medical diagnosis system.&#x27;</strong><p style="margin:6px 0 0">Draw a 4-row PEAS table first, then a 7-row classification table giving &lt;em&gt;both&lt;/em&gt; the label (e.g., Partially observable, Stochastic, Sequential, Dynamic, Continuous, Multi-agent) AND a one-line justification for each.</p></div><div class="callout"><strong>Q: When do you need a Utility-Based agent instead of a Goal-Based agent?</strong><p style="margin:6px 0 0">When multiple goals conflict (e.g., speed vs safety vs battery) or outcomes are uncertain, so binary goal success is not enough and expected utility must be maximized.</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Writing &#x27;Dynamic&#x27; when the real reason is &#x27;Partially observable&#x27;, or omitting the justification on environment classification questions.</div>
+</article><article class="card exam-card" data-search="chapter 3 · problem solving &amp; search problem formulation, bfs/dfs/ids/ucs, greedy/a*, admissibility, hill climbing/sa/ga, minimax &amp; alpha–beta">
+  <div class="card-top"><span>Chapter 3 · Problem Solving &amp; Search</span><span class="badge">High Weight (8–10 marks + traces)</span></div>
+  <h3>Problem formulation, BFS/DFS/IDS/UCS, Greedy/A*, Admissibility, Hill Climbing/SA/GA, Minimax &amp; Alpha–Beta</h3>
+  <ul><li><strong>5-part problem formulation:</strong> Initial state, Actions(s), Transition model Result(s,a), Goal test, Path cost c(s,a,s').</li><li><strong>Evaluation metrics (b = branching, d = shallowest goal, m = max depth):</strong> BFS complete & optimal (unit cost), O(b^d) time/space; DFS incomplete in infinite/cyclic spaces, O(b·m) space; IDS complete & optimal (unit cost), O(b^d) time, O(b·d) space; A* optimal (tree) if h(n) is admissible: <code>0 ≤ h(n) ≤ h*(n)</code>.</li><li><strong>Alpha–Beta Pruning:</strong> MAX updates <code>α = max(α, v)</code>, MIN updates <code>β = min(β, v)</code>; prune whenever <code>α ≥ β</code>.</li></ul>
+  <div class="callout"><strong>Q: How to solve a search trace question without losing marks?</strong><p style="margin:6px 0 0">Show a step table with columns: &lt;code&gt;Step | Node Expanded | Frontier (with g/h/f values) | Visited/Explored&lt;/code&gt;. State tie-breaking order (e.g., alphabetical) explicitly at the top.</p></div><div class="callout"><strong>Q: Explain why A* requires an admissible heuristic.</strong><p style="margin:6px 0 0">If h(n) overestimates h*(n), A* can overestimate a true optimal path&#x27;s f-value and expand a suboptimal goal first. With h(n) ≤ h*(n), f(n) never exceeds the optimal cost C* along the optimal path.</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Mixing up Greedy (uses f=h) with A* (uses f=g+h), or forgetting to stop expanding when a goal is &lt;em&gt;popped&lt;/em&gt; from the frontier rather than when it is first generated (critical for UCS/A*!).</div>
+</article><article class="card exam-card" data-search="chapter 4 · knowledge representation &amp; reasoning syntax/semantics, entailment, predicate logic, unification, chaining, cnf &amp; resolution, bayes&#x27; rule, bayesian networks, frames &amp; ontologies">
+  <div class="card-top"><span>Chapter 4 · Knowledge Representation &amp; Reasoning</span><span class="badge">High Weight (10+ marks + derivations)</span></div>
+  <h3>Syntax/Semantics, Entailment, Predicate Logic, Unification, Chaining, CNF &amp; Resolution, Bayes&#x27; Rule, Bayesian Networks, Frames &amp; Ontologies</h3>
+  <ul><li><strong>Open vs Closed World:</strong> Not proved ≠ False! Under Open World, missing proof means <strong>Unknown</strong>.</li><li><strong>Predicate Logic rule of thumb:</strong> Universal <code>∀x</code> pairs with implication <code>→</code>; Existential <code>∃x</code> pairs with conjunction <code>∧</code>.</li><li><strong>4-step CNF conversion:</strong> (1) Eliminate <code>↔</code>, (2) Eliminate <code>→</code> (<code>A→B ≡ ¬A∨B</code>), (3) Move <code>¬</code> inward (De Morgan + double negation), (4) Distribute <code>∨</code> over <code>∧</code>.</li><li><strong>Resolution Refutation:</strong> Negate the goal <code>¬α</code>, add to clauses, resolve complementary literals until deriving the empty clause <code>□</code> (contradiction).</li><li><strong>Bayes' Rule:</strong> <code>P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|¬A)P(¬A)]</code> — always check the base rate!</li></ul>
+  <div class="callout"><strong>Q: How to answer Bayes&#x27; theorem questions cleanly (e.g., 2% fault rate, 95% detection, 5% false alarm)?</strong><p style="margin:6px 0 0">Write all three given numbers symbolically first (&lt;code&gt;P(F)=0.02, P(A|F)=0.95, P(A|¬F)=0.05&lt;/code&gt;), compute numerator &lt;code&gt;0.95×0.02 = 0.019&lt;/code&gt; and denominator &lt;code&gt;0.019 + 0.05×0.98 = 0.068&lt;/code&gt;, then divide (&lt;code&gt;27.94%&lt;/code&gt;). Optionally sanity-check with 1,000 builds!</p></div><div class="callout"><strong>Q: How to answer &#x27;Compare Semantic Net, Frame, and Ontology&#x27;?</strong><p style="margin:6px 0 0">Semantic Net = graph of concepts &amp; links (easy to visualize, informal link meanings); Frame = object with slots, defaults &amp; procedural attachments (supports exceptions); Ontology = formal classes, properties, disjoint/cardinality axioms (OWL enables automated reasoners to infer types and detect contradictions).</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Translating &#x27;Every student passed&#x27; as ∀x (Student(x) ∧ Passed(x)) (wrong: claims everything in the universe is a student!), or cancelling two opposite pairs in a single resolution step.</div>
+</article><article class="card exam-card" data-search="chapter 5 · expert systems architecture, knowledge acquisition, forward vs backward chaining, explanation facility">
+  <div class="card-top"><span>Chapter 5 · Expert Systems</span><span class="badge">Medium Weight (5–8 marks)</span></div>
+  <h3>Architecture, Knowledge Acquisition, Forward vs Backward Chaining, Explanation Facility</h3>
+  <ul><li><strong>Core components:</strong> Knowledge Base (domain facts & rules), Working Memory (case-specific facts), Inference Engine (forward/backward chaining), Explanation Facility (Why/How), Knowledge Acquisition module, User Interface.</li><li><strong>Forward vs Backward Chaining:</strong> Forward = data-driven (all conclusions from facts; monitoring/configuration); Backward = goal-driven (prove a hypothesis; medical/fault diagnosis).</li></ul>
+  <div class="callout"><strong>Q: What distinguishes an Expert System from a standard procedural program?</strong><p style="margin:6px 0 0">Separation of declarative domain knowledge (KB) from control flow (Inference Engine), ability to explain reasoning (&#x27;How?&#x27; via rule trace, &#x27;Why?&#x27; via current subgoal), and graceful handling of incomplete inputs or certainty factors.</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Listing only Knowledge Base and Inference Engine while forgetting Working Memory and the Explanation Facility.</div>
+</article><article class="card exam-card" data-search="chapter 6 · artificial neural networks perceptron, activation functions, mlp &amp; backpropagation, regularization, evaluation metrics">
+  <div class="card-top"><span>Chapter 6 · Artificial Neural Networks</span><span class="badge">High Weight (8–12 marks + math)</span></div>
+  <h3>Perceptron, Activation Functions, MLP &amp; Backpropagation, Regularization, Evaluation Metrics</h3>
+  <ul><li><strong>Single Perceptron:</strong> <code>y = f(Σ w_i x_i + b)</code>. Cannot solve non-linearly separable problems like <strong>XOR</strong> without a hidden layer.</li><li><strong>Backpropagation:</strong> Forward pass computes activations & loss; backward pass applies the <strong>chain rule</strong> to compute <code>∂L/∂w</code> and updates <code>w ← w − η·∂L/∂w</code>.</li><li><strong>Metrics:</strong> Accuracy = (TP+TN)/Total (misleading on imbalanced data); Precision = TP/(TP+FP); Recall = TP/(TP+FN); F1 = 2PR/(P+R).</li></ul>
+  <div class="callout"><strong>Q: Why do hidden layers need non-linear activations (ReLU, Sigmoid, Tanh)?</strong><p style="margin:6px 0 0">A stack of linear layers collapses mathematically into a single linear transformation (&lt;code&gt;W₂(W₁x) = Wx&lt;/code&gt;), so it can never learn non-linear boundaries such as XOR.</p></div><div class="callout"><strong>Q: How to diagnose overfitting vs underfitting from train/validation curves?</strong><p style="margin:6px 0 0">Underfitting: both train and validation loss stay high (increase capacity / train longer). Overfitting: train loss keeps dropping while validation loss rises (add L2 weight decay, dropout, data augmentation, or early stopping).</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Reporting only Accuracy on a 98%-negative dataset (like fault/bug prediction) instead of Precision, Recall, and F1.</div>
+</article><article class="card exam-card" data-search="chapter 7 · deep learning cnn layers &amp; dimensions, rnn &amp; lstm gates, training &amp; transfer learning">
+  <div class="card-top"><span>Chapter 7 · Deep Learning</span><span class="badge">Medium–High Weight (8–10 marks)</span></div>
+  <h3>CNN layers &amp; dimensions, RNN &amp; LSTM gates, Training &amp; Transfer Learning</h3>
+  <ul><li><strong>CNN output size formula:</strong> <code>⌊(W − K + 2P) / S⌋ + 1</code> (width W, kernel K, padding P, stride S). Weight sharing + local receptive fields give translation equivariance and far fewer parameters than dense layers.</li><li><strong>RNN vs LSTM:</strong> Vanilla RNNs suffer from vanishing/exploding gradients over long sequences. LSTM adds a cell state <code>c_t</code> regulated by <strong>forget, input, and output gates</strong> to preserve long-range context.</li></ul>
+  <div class="callout"><strong>Q: How to solve a CNN feature-map dimension exam question?</strong><p style="margin:6px 0 0">Write the input shape &lt;code&gt;H × W × C_in&lt;/code&gt;, apply &lt;code&gt;⌊(W − K + 2P)/S⌋ + 1&lt;/code&gt; for each Conv/Pool layer step by step, and show parameter count &lt;code&gt;(K_h × K_w × C_in + 1) × C_out&lt;/code&gt; for Conv layers.</p></div><div class="callout"><strong>Q: Why use Transfer Learning / LoRA instead of training from scratch?</strong><p style="margin:6px 0 0">Pretrained backbones already capture general visual or linguistic features. Fine-tuning (or updating low-rank adapters A·B in LoRA while freezing W) achieves strong task accuracy with dramatically less labeled data and GPU memory.</p></div>
+  <div class="callout warn"><strong>Common exam trap:</strong> Forgetting the bias term (+1 per filter) when computing CNN parameter counts, or forgetting that Pooling changes spatial dimensions (H, W) while keeping channel count C unchanged.</div>
+</article></div>
+</main>
+<footer class="wrap">CMP 342 · NCIT BE Software Engineering · <a href="index.html">Back to Course Hub</a></footer>
+<script>
+document.getElementById("exam-search").addEventListener("input", function() {
+  const q = this.value.trim().toLowerCase();
+  document.querySelectorAll(".exam-card").forEach(card => {
+    const text = (card.dataset.search + " " + card.textContent).toLowerCase();
+    card.style.display = !q || text.includes(q) ? "" : "none";
+  });
+});
+</script>
+</body>
+</html>

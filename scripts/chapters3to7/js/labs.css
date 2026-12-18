@@ -1,0 +1,10 @@
+/* Extra styles for the simulations of Chapters 3 to 7. Everything else comes from chapter2.css and labs.css. */
+.c2-sim .s-alg{border-left:5px solid var(--agent)!important}
+.c2-sim .s-alg b{color:var(--agent)}
+.c2-sim .s-alg.selected{background:#f2fbfa;box-shadow:0 0 0 2px var(--agent) inset}
+.s-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:58px;align-content:flex-start}
+.s-chip{border:1px solid #e6c987;background:#fff7e4;border-radius:7px;padding:2px 8px;font:12px/1.5 ui-monospace,Consolas,monospace;color:#5a3c00}
+.s-chip.first{background:#f2b632;border-color:#b27a17;font-weight:800}
+.c2-painted .c2-cell.wall~.x{display:none}
+.lg-steps{grid-template-columns:.9fr 1.15fr 1.1fr 1.45fr!important}
+@media(max-width:760px){.lg-steps{grid-template-columns:1fr 1fr!important}}

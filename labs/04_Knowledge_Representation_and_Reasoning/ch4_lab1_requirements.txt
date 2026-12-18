@@ -1,0 +1,4 @@
+# Packages for Lab_01_Logic_and_Bayesian_Reasoning.ipynb on your own computer (not needed in Google Colab)
+# Install: python -m pip install -r ch4_lab1_requirements.txt
+notebook
+# No other packages: this lab uses only the Python standard library.

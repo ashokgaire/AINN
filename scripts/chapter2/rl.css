@@ -1,0 +1,41 @@
+/* Reinforcement learning playground (94_rl_waiter.js). Colours come from variables, so the stand-alone page can set its own. */
+.rl{container-type:inline-size;--rl-ink:#1c2b4b;--rl-soft:#5c6c86;--rl-ground:#eef2f8;--rl-panel:#fff;--rl-rule:#d5deea;--rl-believe:#5a49c6;--rl-got:#0b858c;--rl-bad:#cb3347;--rl-font:inherit}
+.demo.rl{--rl-font:Inter,"Segoe UI",system-ui,sans-serif}
+.rl .rl-main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(290px,1fr);gap:14px}
+.rl .rl-stage{position:relative;min-height:330px;border-radius:12px;background:var(--rl-ground);overflow:hidden}
+.rl .rl-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.rl .rl-stage canvas:focus-visible{outline:3px solid var(--rl-believe);outline-offset:-3px;border-radius:12px}
+.rl .rl-tip,.rl .rl-check{position:absolute;bottom:10px;margin:0;font-size:.82rem;color:var(--rl-soft);pointer-events:none}
+.rl .rl-tip{left:14px}
+.rl .rl-check{right:14px;display:flex;align-items:center;gap:6px;pointer-events:auto;font-weight:650;color:var(--rl-ink);cursor:pointer}
+.rl .rl-check input{width:17px;height:17px;margin:0;accent-color:var(--rl-believe)}
+.rl .rl-side{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;color:var(--rl-ink)}
+.rl .rl-side section{margin:0;padding:0}
+.rl .rl-side h4{margin:0 0 5px;font-size:1rem;font-weight:750;letter-spacing:normal;text-transform:none;color:var(--rl-ink)}
+.rl .rl-rewards>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;font-size:.95rem}
+.rl .rl-stepper{display:inline-flex;align-items:center;gap:4px}
+.rl .rl-stepper output{min-width:2.7em;text-align:center;font-weight:750;font-variant-numeric:tabular-nums}
+.rl button{font:inherit;font-weight:650;font-size:.92rem;min-height:36px;padding:5px 13px;border:1px solid var(--rl-rule);border-radius:9px;background:var(--rl-panel);color:var(--rl-ink);cursor:pointer;transform:none;box-shadow:none}
+.rl button:hover{border-color:var(--rl-believe)}
+.rl button:focus-visible,.rl input:focus-visible{outline:3px solid var(--rl-believe);outline-offset:2px}
+.rl .rl-stepper button{width:32px;min-height:30px;padding:0;font-size:1.05rem;line-height:1}
+.rl .rl-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.rl .rl-presets button{font-size:.86rem;min-height:32px;padding:3px 10px}
+.rl button.selected{background:var(--rl-ink);border-color:var(--rl-ink);color:var(--rl-panel)}
+.rl .rl-nudge,.rl .rl-log{display:block;width:100%;height:auto;overflow:visible}
+.rl .rl-nudge text{font:700 14px var(--rl-font);fill:var(--rl-ink)}
+.rl .rl-nudge .rl-got-text{fill:var(--rl-got)}.rl .rl-nudge .rl-new-text{fill:var(--rl-believe)}.rl .rl-nudge .rl-tick{font-weight:500;font-size:13px;fill:var(--rl-soft)}
+.rl .rl-axis{stroke:var(--rl-rule);stroke-width:2}.rl .rl-zero{stroke:var(--rl-soft);stroke-width:1.5}
+.rl .rl-gap{stroke:var(--rl-got);stroke-width:3;stroke-dasharray:3 6;stroke-linecap:round}.rl .rl-done{stroke:var(--rl-believe);stroke-width:6;stroke-linecap:round}
+.rl .rl-old{fill:var(--rl-panel);stroke:var(--rl-ink);stroke-width:2.5}.rl .rl-got{fill:var(--rl-got)}.rl .rl-new{fill:var(--rl-believe);stroke:var(--rl-panel);stroke-width:2}
+.rl .rl-mask{fill:none}
+.rl .rl-say,.rl .rl-count{margin:2px 0 0;font-size:.9rem;line-height:1.4;color:var(--rl-ink)}
+.rl .rl-say{min-height:4.2em}
+.rl .rl-ok{fill:var(--rl-got)}.rl .rl-bad{fill:var(--rl-bad)}
+.rl .rl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.rl .rl-bar .button-primary{background:var(--rl-believe);border-color:var(--rl-believe);color:#fff;min-width:118px}
+.rl .rl-seg{display:inline-flex}.rl .rl-seg button{border-radius:0;margin-left:-1px}.rl .rl-seg button:first-child{border-radius:9px 0 0 9px;margin-left:0}.rl .rl-seg button:last-child{border-radius:0 9px 9px 0}
+.rl .rl-eps{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:.92rem;font-weight:650;color:var(--rl-ink)}
+.rl .rl-eps input{width:110px;accent-color:var(--rl-believe)}.rl .rl-eps output{min-width:2.8em;font-variant-numeric:tabular-nums}
+.rl .rl-status{min-height:3em;margin:10px 0 0;font-size:1rem;line-height:1.5;color:var(--rl-ink)}
+@container (max-width:760px){.rl .rl-main{grid-template-columns:minmax(0,1fr)}.rl .rl-stage{min-height:0;aspect-ratio:1.05}.rl .rl-eps{margin-left:0}.rl .rl-say{min-height:0}.rl .rl-tip{display:none}}

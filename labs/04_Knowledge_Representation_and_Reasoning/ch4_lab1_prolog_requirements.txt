@@ -1,0 +1,7 @@
+# Packages for Lab_01_Logic_and_Bayesian_Reasoning_Prolog.ipynb on your own computer (not needed in Google Colab)
+# Install: python -m pip install -r ch4_lab1_prolog_requirements.txt
+# This lab also needs SWI-Prolog, a program, not a Python package (Colab installs it by itself):
+#   Windows and macOS: https://www.swi-prolog.org/download/stable  (Windows: tick 'Add swipl to the PATH')
+#   Ubuntu: sudo apt install swi-prolog       macOS with Homebrew: brew install swi-prolog
+notebook
+# No other packages: this lab uses only the Python standard library.

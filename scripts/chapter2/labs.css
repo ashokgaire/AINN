@@ -1,0 +1,62 @@
+/* The practical laboratory: guided experiments and results in Simulation 4, and the five lab cards. */
+.c2-sim [hidden]{display:none!important}
+.lg{margin:0 0 10px}
+.lg-top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:9px}
+.lg-list{display:inline-flex;flex-wrap:wrap;gap:5px}
+.c2-sim .lg-list button{padding:6px 10px;border-radius:999px}
+.lg-list button b{font-weight:800}
+.lg-list button.done b{color:#11845f}
+.lg-steps{display:grid;grid-template-columns:.8fr 1.08fr 1.1fr 1.55fr;gap:8px}
+.lg-steps section,.lg-problem section{background:#fff;border:1px solid #dbe5ed;border-radius:12px;padding:10px 12px;min-width:0;position:relative}
+.lg-steps section.now{border-color:#3aa7a3;box-shadow:0 0 0 3px #3aa7a326}
+.lg-steps section.wait p{color:#7a8da0}
+.lg h5{margin:0 0 5px;font-size:.9rem;font-weight:800;color:#17304a;display:flex;align-items:center;gap:7px}
+.lg h5 i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#17304a;color:#fff;font:800 .74rem/1 inherit;font-style:normal}
+.lg .now h5 i{background:#108d91}
+.c2-sim .lg p{margin:0 0 6px;font-size:.86rem;line-height:1.42}
+.lg ol{margin:0;padding-left:17px;font-size:.86rem;line-height:1.42}.lg ol li{padding:0 0 3px}
+.lg-options{display:flex;flex-wrap:wrap;gap:4px}
+.c2-sim .lg-options button{padding:5px 10px;font-weight:700;font-size:.83rem;text-align:left}
+.c2-sim .lg-options button[style]{border-color:var(--agent);color:var(--agent);min-width:31px;text-align:center}
+.c2-sim .lg-options button[style].selected{background:var(--agent);color:#fff}
+.c2-sim .lg .lg-message{color:#9b4a00;font-weight:700;font-size:.86rem}
+.lg-problem{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}
+.lg-problem textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;line-height:1.4;border:1px solid #c8d6e2;border-radius:8px;padding:8px 10px;resize:vertical;color:#17304a;background:#fff}
+.lg-problem .c2-toolbar{margin:6px 0 0}
+.lg-results{margin:10px 0}
+.lg-results-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.lg-results-head h4{margin:0 8px 0 0!important}.lg-results-head .c2-small{margin:0}
+.lg-results-head button:disabled{opacity:.45;cursor:default}
+.slide-body .lg-table{min-width:820px;margin-top:9px}
+.lg-table td small{display:block;color:#60748a;font-size:.76rem;line-height:1.3}
+.slide-body .lg-table td:first-child{font-size:.82rem;white-space:normal;width:190px}
+@media(max-width:1040px){.lg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.lg-steps,.lg-problem{grid-template-columns:1fr}}
+.lg-manual{width:100%;box-sizing:border-box;margin-top:8px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid #c8d6e2;border-radius:8px;padding:8px;background:#fff;color:#17304a}
+/* the five lab cards */
+.lc-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.c2-sim .lc-tabs button{display:grid;grid-template-columns:auto 1fr;gap:0 9px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid #dbe5ed;background:#fff;color:#17304a}
+.c2-sim .lc-tabs button:hover{border-color:var(--lab);background:#fff;color:#17304a}
+.c2-sim .lc-tabs button.selected{border-color:var(--lab);background:color-mix(in srgb,var(--lab) 9%,#fff);color:#17304a}
+.lc-n{grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--lab);color:#fff;font-weight:900}
+.lc-tabs b{font-size:.92rem;line-height:1.2}.lc-tabs small{color:#5b7085;font-size:.78rem}
+.lc-card{background:#fff;border:1px solid #dbe5ed;border-top:5px solid var(--lab);border-radius:14px;padding:14px 18px 12px}
+.lc-card header{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:flex-start}
+.lc-card header>div:first-child{flex:1 1 380px}
+.c2-sim .lc-card :is(h3,h4){letter-spacing:normal;text-transform:none}.c2-sim .lc-card h3{margin:0 0 4px;font-size:1.22rem;color:#17304a}.c2-sim .lc-card header p{margin:0;color:#4a6076;font-size:.95rem}
+.lc-do{display:flex;flex-wrap:wrap;gap:7px}
+.lc-plan{display:grid;grid-template-columns:1fr 1.25fr 1.15fr 1fr;gap:6px 22px;margin:12px 0 10px}
+.c2-sim .lc-plan h4{margin:0 0 5px;font-size:.93rem;color:color-mix(in srgb,var(--lab) 78%,#17304a)}
+.lc-plan :is(ul,ol){margin:0;padding-left:18px;font-size:.88rem;line-height:1.42}.lc-plan li{padding:0 0 5px}
+.lc-card [data-questions]{margin:12px 0}
+.lc-card footer{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-top:1px solid #e4ebf2;padding-top:9px;font-size:.85rem;color:#5b7085}
+.lc-card footer code{font-size:.82rem;overflow-wrap:anywhere}
+.lc-back{margin:0 0 10px;border:1px solid #65b9b4;background:#e8f8f6;color:#087f8c;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}
+.lab-note code{overflow-wrap:anywhere}
+.lab-road{display:block;width:100%;max-width:1060px;height:auto;margin:4px auto 2px}
+.slide-body .lab-times table{min-width:0;font-size:.92rem}.slide-body .lab-times td{padding:6px 10px}
+.slide-body .lab-stages p{margin:3px 0 0;font-size:.92rem;line-height:1.4}.slide-body .lab-times h3{margin-top:10px}
+.lab-times td:first-child{white-space:nowrap;font-weight:700;color:#087f8c}
+.slide-body .lab-marks table{min-width:0}.lab-marks td:nth-child(2),.lab-marks th:nth-child(2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.lc-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.lc-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.c2-sim .lc-tabs button{grid-template-columns:1fr;justify-items:center;padding:8px 4px}.lc-tabs b,.lc-tabs small{display:none}.lc-plan{grid-template-columns:1fr}}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 · Assessments &amp; Project Guides · NCIT</title>
+<style>
+:root{
+  --ink:#17263a; --muted:#576a7d; --teal:#196861; --teal-dark:#124d47;
+  --amber:#b86b09; --paper:#f4f7f8; --card:#ffffff; --line:#d8e3e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--teal)}
+.nav-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-inner{width:min(1160px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:-.02em;color:var(--ink);text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.brand span{background:var(--teal);color:#fff;font-size:.72rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:650;font-size:.92rem;padding:7px 12px;border-radius:8px}
+.nav-links a:hover,.nav-links a.active{background:#e7f3f1;color:var(--teal-dark)}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.hero{padding:44px 0 28px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:10px 0 14px;max-width:860px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:800px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{border:1px solid #c6ddd9;background:#fff;padding:6px 12px;border-radius:999px;font-size:.86rem;color:#245954;font-weight:600}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:34px 0 16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sec-head h2{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #1d34480a;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#98c4be}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#687b8f}
+.card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:9px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-colab{background:#fff8eb;color:#8f5200;border-color:#f0cf92}
+.btn-colab:hover{background:#ffefd1}
+.btn-ghost{background:#f3f7f9;color:var(--ink);border-color:#d4e0e8}
+.btn-ghost:hover{background:#e7eff4}
+.badge{display:inline-block;background:#eef4f7;color:#3c5368;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:650}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.filter-btn{border:1px solid var(--line);background:#f7fafb;color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:650;font-size:.85rem;cursor:pointer}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.repo-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.repo-box input{padding:5px 9px;border:1px solid #bfd0db;border-radius:7px;font:600 .85rem ui-monospace,monospace;color:var(--ink);width:230px}
+.callout{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:14px 0}
+.callout.warn{border-left-color:var(--amber);background:#fffcf4}
+footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.grid,.grid-3{grid-template-columns:1fr}}
+
+.md-body h1,.md-body h2{font-size:1.25rem;margin:16px 0 6px}
+.md-body h3,.md-body h4{font-size:1.05rem;margin:12px 0 4px}
+.md-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+.md-table th,.md-table td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.md-table th{background:#eef4f7}
+.table-wrap{overflow-x:auto}
+.md-code{background:#f0f4f8;border:1px solid var(--line);border-radius:9px;padding:10px 14px;overflow-x:auto;font-size:.86rem}
+</style>
+</head>
+<body>
+<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> Artificial Intelligence &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="">Course Hub</a><a href="index.html#slides" class="">Lecture Slides</a><a href="index.html#labs" class="">Labs & Colab</a><a href="exam_guide.html" class="">Exam & QA Guide</a><a href="assessments.html" class="active">Assessments</a><a href="syllabus/AINN.pdf" class="">Syllabus PDF</a></div></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Pokhara University · CMP 342 Evaluation</div>
+    <h1>Assessments, Assignments &amp; Rubrics</h1>
+    <p class="lead">All official course guides, take-home tasks, grading rubrics, report templates, and the NepaliGPT final assignment starter files.</p>
+  </header>
+  <div style="display:grid;gap:18px"><article class="card" id="doc-0">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Project Milestones &amp; Viva</span></div>
+  <h3>Course Project Guide</h3>
+  <div class="actions">
+    <a class="btn btn-ghost" href="Assessments/Course_Project_Guide.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details open style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>CMP 342 Course Project Guide</h1>
+<p>The syllabus requires a student-selected project applying course knowledge to a problem. Practical evaluation is based on the submitted project work. This guide recommends a process; the instructor confirms milestones, deliverables, deadlines, and assessment arrangements.</p>
+<h2>1. Choose a problem before a method</h2>
+<p>Describe a user or context, the need, and a feasible outcome. State why an AI method may be appropriate and what a non-AI baseline would do.</p>
+<h2>2. Submit a proposal</h2>
+<p>Include:</p>
+<ul><li>Problem statement, intended users, and scope.</li><li>Relevant course concepts (search, agents, reasoning, expert systems, ANN, CNN, RNN, or deep learning).</li><li>Data/source plan, permissions, privacy considerations, and anticipated risks.</li><li>Baseline, evaluation plan, and measurable success criteria.</li><li>Team roles, if applicable, and a realistic work plan.</li></ul>
+<h2>3. Build and evaluate</h2>
+<p>Keep experiments reproducible. Compare against a baseline, test edge cases, analyze errors, and document changes. Do not treat a model score as sufficient evidence of a useful or safe system.</p>
+<h2>4. Final submission structure</h2>
+<ol><li>Abstract and problem statement.</li><li>Background and relevant course concepts.</li><li>Requirements, assumptions, and ethical/societal considerations.</li><li>Data or knowledge sources and preparation.</li><li>Design and implementation.</li><li>Experiments, baseline, metrics, and results.</li><li>Error analysis, limitations, and risks.</li><li>Conclusion and future work.</li><li>References and contribution statement.</li></ol>
+<h2>5. Viva preparation</h2>
+<p>Each student should be ready to explain the task formulation, design choices, code, tests, results, limitations, and their own contribution. Follow the official assessment scheme and current department instructions.</p></div>
+  </details>
+</article><article class="card" id="doc-1">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Final Assignment</span></div>
+  <h3>Final Assignment: NepaliGPT (LoRA Fine-Tuning)</h3>
+  <div class="actions">
+    <a class="btn btn-ghost" href="Assessments/Final_Assignment_NepaliGPT/Final_Assignment_NepaliGPT.md" download>Download Markdown (.md)</a>
+    <a class="btn btn-colab colab-link" data-nb="Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb" target="_blank" rel="noopener">Open Starter in Colab ↗</a><a class="btn btn-primary" href="Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb" download>Starter .ipynb</a><a class="btn btn-ghost" href="Assessments/Final_Assignment_NepaliGPT/nepaligpt_tools.py" download>nepaligpt_tools.py</a><a class="btn btn-ghost" href="Assessments/Final_Assignment_NepaliGPT/requirements.txt" download>requirements.txt</a>
+  </div>
+  <details open style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>Final Assignment — NepaliGPT-mini: Teach a Small Language Model Nepali</h1>
+<p><strong>Related syllabus chapters:</strong> all, mainly 6 (Artificial Neural Networks) and 7 (Deep Learning); Chapters 2, 3 and 4 return in the questions. <strong>Duration:</strong> about four weeks, with four check-ins. <strong>Work:</strong> individually or in groups of up to three, as the instructor sets. Every member must be able to explain all of the code. <strong>Status:</strong> suggested final assignment. The instructor sets the dates, group rules and any course-mark allocation.</p>
+<h2>Scenario</h2>
+<p>About 30 million people speak Nepali, but small open language models handle it poorly. Ask one a question in Nepali and it often answers in a mix of Nepali and Hindi, or keeps writing the question instead of answering it. Large models do better, but they need data centres.</p>
+<p>Your task is to build <strong>NepaliGPT-mini</strong>. Start from a small pretrained model, <strong>Qwen2.5-0.5B</strong> (494 million parameters, Apache-2.0), and make it read and answer Nepali better. The whole project must fit on <strong>one GPU with 16 GB</strong>, such as a free Colab T4, Kaggle, or a lab PC. Then measure honestly how much better it became and where it still fails.</p>
+<p>You will not pretrain a model from scratch, which would need thousands of GPUs and trillions of tokens. You will <strong>fine-tune</strong> it, and only through <strong>LoRA</strong> adapters that you write yourself, in two stages:</p>
+<ol><li><strong>Stage 1, reading:</strong> continued language-model training on Nepali Wikipedia.</li><li><strong>Stage 2, answering:</strong> instruction tuning on 4,002 Nepali questions with answers written by people (the Aya dataset).</li></ol>
+<h2>What you are given</h2>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>NepaliGPT_Starter.ipynb</code></td><td>The notebook: 11 parts, 9 functions you write yourself (each with a check), the runs, and questions Q0–Q11</td></tr><tr><td><code>nepaligpt_tools.py</code></td><td>Data loading, model loading, mixed precision, loaders, generation, the rating sheet, charts and the checks. Do not change it</td></tr><tr><td><code>requirements.txt</code></td><td>Packages for your own computer. Colab and Kaggle already have them</td></tr></tbody></table></div>
+<p><strong>The functions you write</strong> (the libraries only load the model and the data):</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Part</th><th>Function</th><th>What it teaches</th></tr></thead><tbody><tr><td>1</td><td><code>tokens_per_word</code></td><td>How text becomes tokens, and why Nepali costs about five times more than English</td></tr><tr><td>2</td><td><code>memory_estimate</code></td><td>Why we fine-tune with LoRA, and what fits in 16 GB</td></tr><tr><td>4</td><td><code>pack_blocks</code></td><td>Preparing data for language-model training</td></tr><tr><td>5</td><td><code>perplexity</code></td><td>Measuring a language model: next-token prediction and the shift by one</td></tr><tr><td>6</td><td><code>LoRALinear</code>, <code>add_lora</code></td><td>Low-rank adaptation: a frozen layer with a small trainable update</td></tr><tr><td>7</td><td><code>train</code></td><td>Training loop with gradient accumulation, warm-up and cosine schedule, mixed precision, clipping</td></tr><tr><td>8</td><td><code>sft_example</code></td><td>Instruction tuning: loss on the answer only</td></tr><tr><td>9</td><td><code>sample_next_token</code></td><td>Decoding: greedy, temperature and top-p sampling</td></tr></tbody></table></div>
+<p><strong>Data</strong> (each source is loaded by one function, already split into train, valid and test):</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Source</th><th>Size</th><th>Licence</th><th>Use</th></tr></thead><tbody><tr><td>Nepali Wikipedia, November 2023 (<code>wikimedia/wikipedia</code>, <code>20231101.ne</code>)</td><td>about 23,900 articles after cleaning, 33 M characters</td><td>CC BY-SA and GFDL</td><td>Stage 1, plus a Nepali test set</td></tr><tr><td>Aya dataset, Nepali part (<code>CohereLabs/aya_dataset</code>)</td><td>4,002 question–answer pairs</td><td>Apache-2.0</td><td>Stage 2, plus an answer test set</td></tr><tr><td>Aya dataset, English answers</td><td>300 texts</td><td>Apache-2.0</td><td>Measuring what the model forgets in English</td></tr><tr><td>30 fixed test prompts (<code>eval_prompts()</code>)</td><td>9 categories: knowledge, writing, grammar, arithmetic, translation, format, safety, false premises and English</td><td>written for this course</td><td>Human evaluation</td></tr></tbody></table></div>
+<h2>Rules</h2>
+<ol><li><strong>Compute.</strong> Every run must fit on one GPU with at most 16 GB. Report the GPU you used, the peak memory and the minutes of every run. The default runs need about three GPU-hours in total on a T4.</li><li><strong>Base model.</strong> Use Qwen2.5-0.5B (<code>BASE_MODEL</code> in the tools). If you also try a second small model (<code>Qwen/Qwen3-0.6B-Base</code>, or <code>google/gemma-3-270m</code>, which needs you to accept Google's licence on Hugging Face), report it as an extension. Do not start from a model that someone else has already fine-tuned on Nepali.</li><li><strong>Your own LoRA.</strong> The core results must use your <code>LoRALinear</code>, <code>add_lora</code> and <code>train</code>. You may compare them with a library such as <code>peft</code> as an extension.</li><li><strong>Data.</strong> Use the given sources. If you add more Nepali data, state its source, licence and permission, and do not collect personal data. Never train on the test splits or the 30 test prompts, and never change your method after reading test answers.</li><li><strong>Reproducibility.</strong> Keep the fixed seed (<code>SEED = 342</code>). Save every adapter and the <code>results.json</code> file. Another group must be able to repeat your numbers from your notebook.</li></ol>
+<h2>Tasks and check-ins</h2>
+<h3>Week 1 — Understand (notebook Parts 0–5). Check-in 1: all the checks for Parts 1, 2, 4 and 5 say Done; baseline numbers</h3>
+<ol><li>Write <code>tokens_per_word</code>, <code>memory_estimate</code>, <code>pack_blocks</code> and <code>perplexity</code>.</li><li>Measure the tokenizer's fertility in English and in Nepali (Q1).</li><li>Decide what fits in 16 GB and why pretraining from scratch is out of reach (Q2).</li><li>Record the base model's Nepali and English perplexity and its answers (Q3, Q5).</li><li>Study the data: find and count five kinds of problems in the Aya data, and decide how to clean them (Q4).</li></ol>
+<h3>Week 2 — Stage 1 (Parts 6–7). Check-in 2: LoRA works; the Stage 1 adapter is saved; the before/after table</h3>
+<ol><li>Write <code>LoRALinear</code>, <code>add_lora</code> and <code>train</code>.</li><li>Run Stage 1 (about 3.3 M tokens, about 30 minutes on a T4). Plot the loss and the validation perplexity, and measure peak memory.</li><li>Explain the gap between the estimated and the measured memory, and the forgetting in English (Q6, Q7).</li></ol>
+<h3>Week 3 — Stage 2 and decoding (Parts 8–9). Check-in 3: the Stage 2 adapter; your experiment plan, with its hypothesis</h3>
+<ol><li>Write <code>sft_example</code> and <code>sample_next_token</code>.</li><li>Run Stage 2 on top of Stage 1 (<code>stage1_sft</code>), and Stage 2 alone (<code>sft_only</code>).</li><li>Compare greedy and sampled answers, and connect decoding to search (Q8, Q9).</li><li>Write down your <strong>one-variable experiment</strong> and its hypothesis <strong>before</strong> you run it. Choose one of:</li></ol>
+<ul><li>the LoRA rank;</li><li>the target layers;</li><li>the learning rate;</li><li>more Stage 1 data;</li><li>your data cleaning;</li><li>no answer-only masking;</li><li>an extension you propose and the instructor approves.</li></ul>
+<h3>Week 4 — Evaluate and report (Parts 10–11). Final submission</h3>
+<ol><li>Run your experiment. Collect the answers of at least four systems on the 30 test prompts: base, stage1_sft, sft_only, and your variant.</li><li>Do the <strong>blind human evaluation</strong>. At least two raters score every answer with the rating sheet, and the raters must not see the system names. Report the mean scores per system and per category, and how often the raters agreed.</li><li>Make one results table (Q10), and write the error analysis and the model card (Q11).</li><li>Prepare a live demo for the viva.</li></ol>
+<h2>Deliverables</h2>
+<ol><li><strong>The notebook</strong> (<code>.ipynb</code>). Every check must say Done, all outputs must be visible, and every question must be answered in its cell.</li><li><strong><code>results.json</code></strong> and the filled-in <strong>rating sheet</strong> (CSV), together with the key file.</li><li><strong>The adapters</strong> of <code>stage1</code>, <code>stage1_sft</code>, <code>sft_only</code> and your experiment, with the <code>adapter.pt</code> and <code>adapter.json</code> files. Each adapter is about 34 MB; share a link if the files are too large to upload.</li><li><strong>The report</strong>, about 6–8 pages, following the structure in <code>Course_Project_Guide.md</code>. It must contain:</li></ol>
+<ul><li>the results table;</li><li>the loss charts;</li><li>the data-cleaning decisions with counts;</li><li>the experiment with its hypothesis and result;</li><li>at least <strong>five</strong> analysed failures, each with the prompt, the answer, why it is wrong and a likely cause;</li><li>the limitations;</li><li>a contribution statement.</li></ul>
+<ol><li><strong><code>MODEL_CARD.md</code></strong>, following the template below.</li></ol>
+<h2>Suggested marking guide (100 task points)</h2>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Criterion</th><th>Strong evidence</th><th>Points</th></tr></thead><tbody><tr><td>Core implementations</td><td>All nine functions are correct, pass their checks, and are readable and written by you</td><td>25</td></tr><tr><td>Data work</td><td>Problems found and counted, cleaning justified and applied only to train, no leakage</td><td>10</td></tr><tr><td>Training runs</td><td>Stage 1 and both Stage 2 runs complete, reproducible, with charts, memory and time recorded</td><td>15</td></tr><tr><td>Evaluation</td><td>Perplexities on all test sets, blind human evaluation with two raters, rater agreement, one table</td><td>20</td></tr><tr><td>Experiment</td><td>Hypothesis written before the run, one variable changed, result and interpretation honest</td><td>10</td></tr><tr><td>Analysis and responsibility</td><td>Five failures analysed, forgetting discussed, limitations, model card with licences and risks</td><td>10</td></tr><tr><td>Viva</td><td>Every member explains the code, the results and one design choice of their own</td><td>10</td></tr></tbody></table></div>
+<p>These are task points for feedback. They do not change the official CMP 342 assessment scheme. The practical evaluation categories in the syllabus are the lab/project report, the practical exam/project work and the viva.</p>
+<p><strong>What earns marks and what does not:</strong> A model that gets worse but is measured and explained honestly earns more than good-looking answers with no evidence. Perplexity alone is not enough: it measures prediction, not helpfulness.</p>
+<h2>Model card template (<code>MODEL_CARD.md</code>)</h2>
+<pre class="md-code"><code># NepaliGPT-mini (group name)
+
+## Model
+Base model, what was trained (LoRA rank, targets, trainable parameters), the two stages, steps and tokens.
+
+## Intended use
+What it is for (a course project, studying Nepali language modelling), who may use it.
+
+## Not intended for
+For example: medical, legal or financial advice; facts without checking; anything about real people.
+
+## Training data
+Each source with its link, size, licence and your cleaning.
+
+## Evaluation
+Your results table: perplexities, human scores per category, number of raters and their agreement.
+
+## Known failures and risks
+At least three, with examples (hallucinated facts, false premises, Hindi drift, unsafe advice, ...).
+
+## Environmental cost
+GPU type, GPU-hours of all runs together.
+
+## Licences and credits
+Qwen2.5 (Apache-2.0), Wikipedia (CC BY-SA and GFDL), Aya (Apache-2.0). What you changed.</code></pre>
+<h2>Viva: sample questions</h2>
+<ol><li>Point to the line in <code>LoRALinear.forward</code> that makes the new model start exactly where the old one was. Why does that matter?</li><li>Your Nepali perplexity is lower than the English one for the base model. Is the base model better at Nepali?</li><li>Where in <code>train</code> does gradient accumulation happen? What changes if you forget <code>optimizer.zero_grad()</code>?</li><li>Why is the prompt masked with −100 in Stage 2? Show it in <code>sft_example</code>.</li><li>Greedy decoding and beam search: which search algorithms of Chapter 3 are they?</li><li>Your model answered a false-premise question as if it were true. Why do language models do this? Relate it to the knowledge representation of Chapter 4: where is a "fact" stored in a neural network?</li><li>Is your chatbot an agent in the sense of Chapter 2? Give its PEAS. What would it need to become a learning agent?</li><li>Why is 8 billion parameters too much for 16 GB, even with LoRA?</li></ol>
+<h2>Practical tips</h2>
+<ul><li><strong>Out of memory:</strong> use smaller batches with a larger <code>accum</code> (2 and 8, or 1 and 16), keep <code>enable_checkpointing</code>, and restart the runtime before a new run.</li><li><strong>Colab disconnects:</strong> save after every run (<code>save_adapter</code>). To continue, use <code>load_base()</code>, then <code>add_lora(...)</code> with the same settings, then <code>load_adapter(...)</code>.</li><li><strong>The loss is NaN on a T4:</strong> lower the learning rate to 1e-4. Check that LoRA's A and B are in float32.</li><li><strong>It is slow:</strong> check that the GPU is used (<code>device_of(model)</code>). The first run also downloads the model, about 1 GB.</li></ul>
+<h2>References</h2>
+<ul><li>Vaswani et al. (2017). *Attention Is All You Need.* NeurIPS.</li><li>Hu et al. (2021). *LoRA: Low-Rank Adaptation of Large Language Models.* arXiv:2106.09685.</li><li>Dettmers et al. (2023). *QLoRA: Efficient Finetuning of Quantized LLMs.* arXiv:2305.14314.</li><li>Holtzman et al. (2020). *The Curious Case of Neural Text Degeneration* (top-p sampling). ICLR.</li><li>Singh et al. (2024). *Aya Dataset: An Open-Access Collection for Multilingual Instruction Tuning.* arXiv:2402.06619.</li><li>Qwen Team (2024). *Qwen2.5 Technical Report.* arXiv:2412.15115.</li></ul>
+<h2>Academic integrity and use of tools</h2>
+<p>Submit only work you can explain. Cite any code and material you adapted. This assignment is about language models, so the rules on AI assistants matter here. Follow the instructor's disclosure rules, and say in the report which tool you used, for what, and how you checked its output. In the viva you must be able to write any of the nine functions again on paper.</p></div>
+  </details>
+</article><article class="card" id="doc-2">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Chapters 2 &amp; 3 · 100 pts</span></div>
+  <h3>Take-Home Task 1: Search &amp; Agent Analysis</h3>
+  <div class="actions">
+    <a class="btn btn-ghost" href="Assessments/Take_Home_Task_01_Search_and_Agent_Analysis.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details  style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>Take-Home Task 1 — Search and Agent Analysis</h1>
+<p><strong>Related syllabus chapters:</strong> 2 (Intelligent Agents) and 3 (Problem Solving and Search Algorithms) <strong>Status:</strong> Suggested formative assignment. The instructor sets the due date and any course-mark allocation.</p>
+<h2>Scenario</h2>
+<p>Design a route-finding agent for a small campus map represented as a graph. Nodes are locations; edges are walkable routes with costs. The agent must find a route from a specified start to a goal.</p>
+<p>Use a map you create yourself or one supplied by the instructor. Do not collect location data about people. Clearly label invented map data.</p>
+<h2>Tasks</h2>
+<h3>A. Specify the task environment</h3>
+<ol><li>State the problem, users, assumptions, and success criteria.</li><li>Write PEAS: performance measure, environment, actuators, and sensors.</li><li>Classify the environment using relevant dimensions: observability, determinism, episodic/sequential, static/dynamic, discrete/continuous, and single-/multi-agent.</li><li>Define the search problem: initial state, actions, transition model, goal test, and path cost.</li></ol>
+<h3>B. Implement and compare search</h3>
+<ol><li>Implement BFS and DFS.</li><li>Implement A* with a documented heuristic.</li><li>Test at least three maps, including one with unequal edge costs and one with no route to the goal.</li><li>Record route, path cost, nodes expanded, and whether a solution was found.</li><li>Explain the conditions under which BFS is shortest by number of edges and when A* can be optimal.</li></ol>
+<h3>C. Evaluate the agent</h3>
+<ol><li>Compare the output to a simple baseline or manually verified route.</li><li>Identify one limitation in the map, model, heuristic, or performance measure.</li><li>Propose a safe behavior for missing map data or an unreachable destination.</li></ol>
+<h2>Deliverables</h2>
+<ul><li>Python source or a completed notebook.</li><li>A diagram or table of the graph and its edge costs.</li><li>PEAS and search-problem formulation.</li><li>Test table with results for all three algorithms.</li><li>A short report (approximately 2–3 pages) with analysis, limitations, and references.</li></ul>
+<h2>Suggested marking guide (100 task points)</h2>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody><tr><td>PEAS and problem formulation</td><td>20</td></tr><tr><td>Correct BFS, DFS, and A* implementations</td><td>30</td></tr><tr><td>Test coverage and comparison evidence</td><td>20</td></tr><tr><td>Heuristic, optimality, and limitation analysis</td><td>20</td></tr><tr><td>Reproducibility, code clarity, and source attribution</td><td>10</td></tr></tbody></table></div>
+<p>These are task points for feedback; they do not change the official CMP 342 assessment scheme.</p>
+<h2>Academic integrity and use of tools</h2>
+<p>Submit work you can explain. Cite material and code adapted from other sources. If generative or coding-assistant tools are permitted, follow the instructor's disclosure rules and verify all generated code and claims yourself.</p></div>
+  </details>
+</article><article class="card" id="doc-3">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">100-pt Formative Rubric</span></div>
+  <h3>Lab Assessment Rubric</h3>
+  <div class="actions">
+    <a class="btn btn-ghost" href="Assessments/Lab_Assessment_Rubric.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details  style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>CMP 342 Practical Feedback Rubric</h1>
+<p>This is a suggested <strong>formative 100-point rubric</strong> for consistent lab feedback. It is not an official replacement for the marks and weights in the Pokhara University syllabus or current department instructions.</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Criterion</th><th>Strong evidence</th><th>Points</th></tr></thead><tbody><tr><td>Problem formulation</td><td>Clear task, assumptions, inputs/outputs, and suitable success measure</td><td>20</td></tr><tr><td>Method and implementation</td><td>Correct, readable implementation appropriate to the task</td><td>25</td></tr><tr><td>Testing and evidence</td><td>Normal, edge, and failure cases; results are reproducible</td><td>20</td></tr><tr><td>Analysis</td><td>Interprets results, compares a baseline where appropriate, and acknowledges limits</td><td>20</td></tr><tr><td>Communication and integrity</td><td>Organized report, source attribution, contribution record, and tool disclosure as required</td><td>15</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>For CNN/RNN/ANN experiments, consider whether the data split avoids leakage and whether the metrics fit the task. For symbolic/search labs, consider whether the trace and expected result are independently checkable.</p>
+<p>The syllabus' practical internal evaluation categories are attendance/participation (10%), lab/project report (20%), practical exam/project work (40%), and viva (30%). Apply official course marks through the approved course process.</p></div>
+  </details>
+</article><article class="card" id="doc-4">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Submission Template</span></div>
+  <h3>Lab Report Template</h3>
+  <div class="actions">
+    <a class="btn btn-ghost" href="Assessments/Lab_Report_Template.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details  style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>CMP 342 Lab Report Template</h1>
+<p>Copy this structure for each practical or tutorial submission. Replace prompts with your own work and evidence.</p>
+<h2>1. Identification</h2>
+<ul><li>Chapter and lab:</li><li>Student / group:</li><li>Date:</li><li>Software and version:</li></ul>
+<h2>2. Objective and problem statement</h2>
+<p>State the task, intended user or context, and what the activity is meant to demonstrate.</p>
+<h2>3. Assumptions and formulation</h2>
+<p>List the assumptions, inputs, outputs, state, constraints, and success measure. For data-based work, document data provenance, permissions, target definition, and split strategy.</p>
+<h2>4. Method</h2>
+<p>Describe the algorithm, representation, model, or rule system. Include a diagram or pseudocode where it clarifies the design.</p>
+<h2>5. Implementation and reproducibility</h2>
+<p>List the files, dependencies, environment, commands, random seeds, and steps needed to reproduce the result. Do not include credentials or private data.</p>
+<h2>6. Tests and results</h2>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Test / metric</th><th>Expected</th><th>Observed</th><th>Interpretation</th></tr></thead><tbody><tr><td>Normal case</td><td></td><td></td><td></td></tr><tr><td>Edge case</td><td></td><td></td><td></td></tr><tr><td>Failure case</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Include relevant output, tables, plots, or a rule/search trace. Report failures as well as successful runs.</p>
+<h2>7. Discussion</h2>
+<ul><li>What does the evidence support?</li><li>What are the limitations and likely failure modes?</li><li>What would you change next, and why?</li><li>Are there safety, privacy, fairness, or societal considerations?</li></ul>
+<h2>8. References and contribution</h2>
+<p>List sources and describe individual contributions for group work. Disclose assistance or code reuse according to instructor directions.</p></div>
+  </details>
+</article></div>
+</main>
+<footer class="wrap">CMP 342 · NCIT BE Software Engineering · <a href="index.html">Back to Course Hub</a></footer>
+<script>
+(function(){
+  const repo = localStorage.getItem("cmp342_gh_repo") || (location.hostname.endsWith(".github.io") && location.pathname.split("/").filter(Boolean)[0] ? location.hostname.split(".")[0] + "/" + location.pathname.split("/").filter(Boolean)[0] : "ashokgaire/Slides");
+  const branch = localStorage.getItem("cmp342_gh_branch") || "main";
+  document.querySelectorAll(".colab-link").forEach(a => {
+    a.href = "https://colab.research.google.com/github/" + repo + "/blob/" + branch + "/" + a.dataset.nb;
+  });
+})();
+</script>
+</body>
+</html>

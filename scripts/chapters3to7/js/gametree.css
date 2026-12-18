@@ -1,0 +1,21 @@
+/* The game tree (gametree.js). MAX is blue and points up, MIN is orange and points down. */
+.c2-sim [hidden]{display:none!important}
+.gt-world{background:#fff;border:1px solid #d6e2ec;border-radius:16px;padding:8px 10px;margin:8px 0;overflow-x:auto}
+.gt-world svg{display:block;width:100%;height:auto;max-height:52vh;min-width:560px}
+.gt-edge{stroke:#9db0c3;stroke-width:2.5;fill:none;transition:opacity .3s}.gt-edge.cut{stroke-dasharray:4 6;opacity:.45}.gt-edge.line{stroke:#0f9d76;stroke-width:6}
+.gt-knife{stroke:#c0412b;stroke-width:5;stroke-linecap:round}
+.gt-node path{stroke-width:2.5;stroke-linejoin:round;transition:fill .2s}.gt-node.max path{fill:#e3effc;stroke:#2f7fd6}.gt-node.min path{fill:#fdeadf;stroke:#d9632a}
+.gt-node.now path,.gt-leaf.now rect{fill:#ffe3a3;stroke:#b46a08;stroke-width:4}
+.gt-node.line path,.gt-leaf.line rect{stroke:#0f9d76;stroke-width:5}
+.gt-node.cut,.gt-leaf.cut{opacity:.33}
+.gt-node text{font:800 18px system-ui,sans-serif;text-anchor:middle;fill:#21374e}
+.gt-node .name{font-size:15px;fill:#60748a;text-anchor:end}.gt-node .win{font:700 14px ui-monospace,SFMono-Regular,Consolas,monospace;text-anchor:start;fill:#5a3c00}
+.gt-leaf rect{fill:#f1f5f9;stroke:#a9bccd;stroke-width:2;transition:fill .2s}.gt-leaf.seen rect{fill:#d8efec;stroke:#3fa39d}.gt-leaf.picked rect{stroke:#b46a08;stroke-width:4}
+.gt-leaf text{font:800 19px system-ui,sans-serif;text-anchor:middle;fill:#21374e}.gt-leaf{cursor:pointer}
+.gt-who{font:800 15px system-ui,sans-serif;letter-spacing:.06em}.gt-who.max{fill:#1f63ad}.gt-who.min{fill:#b34a14}
+.gt-cutnote{display:block;border-left:5px solid #c0412b;padding-left:10px}
+.gt-input{width:74px;padding:6px 8px;border:1px solid #9fb6cb;border-radius:8px;font-weight:700}
+.cl-log{min-height:4.6em;font-size:.95rem;line-height:1.5}
+
+.gt-node .calc{font:800 14px system-ui,sans-serif;text-anchor:start}.gt-node .calc.max{fill:#2f7fd6}.gt-node .calc.min{fill:#d9632a}.gt-node .calc:not(.fin){opacity:.8}
+.gt-trace{margin-top:10px}.gt-trace tr.gt-last td{background:#fff3d1;font-weight:700}

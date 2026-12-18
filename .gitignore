@@ -1,0 +1,15 @@
+# Keep solutions and temporary backups private / out of GitHub Pages
+lab_solutions/
+archive/
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db

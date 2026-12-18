@@ -1,0 +1,4 @@
+# Packages for Lab_02_Informed_Search_Greedy_and_A_Star.ipynb on your own computer (not needed in Google Colab)
+# Install: python -m pip install -r ch3_lab2_requirements.txt
+notebook
+# No other packages: this lab uses only the Python standard library.

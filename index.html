@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 · Artificial Intelligence &amp; Neural Network · NCIT</title>
+<style>
+:root{
+  --ink:#17263a; --muted:#576a7d; --teal:#196861; --teal-dark:#124d47;
+  --amber:#b86b09; --paper:#f4f7f8; --card:#ffffff; --line:#d8e3e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--teal)}
+.nav-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-inner{width:min(1160px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:-.02em;color:var(--ink);text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.brand span{background:var(--teal);color:#fff;font-size:.72rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:650;font-size:.92rem;padding:7px 12px;border-radius:8px}
+.nav-links a:hover,.nav-links a.active{background:#e7f3f1;color:var(--teal-dark)}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.hero{padding:44px 0 28px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:10px 0 14px;max-width:860px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:800px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{border:1px solid #c6ddd9;background:#fff;padding:6px 12px;border-radius:999px;font-size:.86rem;color:#245954;font-weight:600}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:34px 0 16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sec-head h2{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #1d34480a;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#98c4be}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#687b8f}
+.card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:9px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-colab{background:#fff8eb;color:#8f5200;border-color:#f0cf92}
+.btn-colab:hover{background:#ffefd1}
+.btn-ghost{background:#f3f7f9;color:var(--ink);border-color:#d4e0e8}
+.btn-ghost:hover{background:#e7eff4}
+.badge{display:inline-block;background:#eef4f7;color:#3c5368;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:650}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.filter-btn{border:1px solid var(--line);background:#f7fafb;color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:650;font-size:.85rem;cursor:pointer}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.repo-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.repo-box input{padding:5px 9px;border:1px solid #bfd0db;border-radius:7px;font:600 .85rem ui-monospace,monospace;color:var(--ink);width:230px}
+.callout{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:14px 0}
+.callout.warn{border-left-color:var(--amber);background:#fffcf4}
+footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.grid,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> Artificial Intelligence &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="active">Course Hub</a><a href="index.html#slides" class="">Lecture Slides</a><a href="index.html#labs" class="">Labs & Colab</a><a href="exam_guide.html" class="">Exam & QA Guide</a><a href="assessments.html" class="">Assessments</a><a href="syllabus/AINN.pdf" class="">Syllabus PDF</a></div></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Pokhara University · NCIT BE Software Engineering · CMP 342</div>
+    <h1>Artificial Intelligence &amp; Neural Network</h1>
+    <p class="lead">Complete static course portal for GitHub Pages: interactive web lecture slides (Chapters 0–7), downloadable &amp; Google Colab–ready Jupyter labs, Pokhara University exam &amp; question-answering guides, and course assessments.</p>
+    <div class="pills">
+      <span class="pill">8 Web Slide Decks (280 slides)</span>
+      <span class="pill">22 Lab &amp; Tutorial Notebooks</span>
+      <span class="pill">One-Click Google Colab</span>
+      <span class="pill">Exam &amp; QA Guides (Ch 1–7)</span>
+      <span class="pill">Offline-First HTML</span>
+    </div>
+  </header>
+
+  <section class="grid-3" aria-label="Quick portals">
+    <article class="card">
+      <div class="card-top"><span>Exam Prep</span><span class="badge">Ch 1–7</span></div>
+      <h3>Exam &amp; Question-Answering Guide</h3>
+      <p>Structured 2-mark, 5-mark, and 10-mark answer templates, trace checklists, formula sheets, and common exam traps for every chapter.</p>
+      <div class="actions"><a class="btn btn-primary" href="exam_guide.html">Open Exam Guide ↗</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span>Evaluation</span><span class="badge">Projects &amp; Rubrics</span></div>
+      <h3>Assessments &amp; Final Assignment</h3>
+      <p>Course Project Guide, Take-Home Task 1, 100-point Lab Rubric, Report Template, and the NepaliGPT LoRA Fine-Tuning Starter Kit.</p>
+      <div class="actions"><a class="btn btn-primary" href="assessments.html">View Assessments ↗</a></div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span>Interactive Bonus</span><span class="badge">Sandbox</span></div>
+      <h3>RL Waiter Playground &amp; Syllabus</h3>
+      <p>Experiment with Q-learning rewards in the RL Waiter Playground, or inspect the official Pokhara University CMP 342 syllabus PDF.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="interactive_slides/rl_waiter_playground.html">RL Playground ↗</a>
+        <a class="btn btn-ghost" href="syllabus/AINN.pdf">Syllabus PDF</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="slides">
+    <div class="sec-head">
+      <h2>Lecture Slides (Chapters 0–7)</h2>
+      <p>Use <strong>← / →</strong> to step through slides, <strong>F</strong> for focus mode, or open <strong>Reading</strong> under each slide.</p>
+    </div>
+    <div class="grid"><article class="card">
+  <div class="card-top"><span>Chapter 0 · 13 slides</span><span class="badge">Web Deck</span></div>
+  <h3>Course Orientation</h3>
+  <p>Course outline, preparation, AI-era careers, and human–AI collaboration.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_00_course_orientation.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_00_course_orientation.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/00_Course_Orientation/CMP342_First_Class_Final_90min.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 1 · 15 slides</span><span class="badge">Web Deck</span></div>
+  <h3>Introduction to AI</h3>
+  <p>Four approaches to AI, Turing test, foundations, history, and societal impact.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_01_introduction_to_ai.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_01_introduction_to_ai.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/01_Introduction_to_AI/CMP342_Chapter1_Introduction_to_AI.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 2 · 53 slides</span><span class="badge">Interactive + Story</span></div>
+  <h3>Intelligent Agents</h3>
+  <p>6 interactive simulations: lunar lander, PEAS, 5 agent architectures, and learning agents.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_02_intelligent_agents.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_02_intelligent_agents.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/02_Intelligent_Agents/CMP342_Chapter2_Intelligent_Agents.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 3 · 97 slides</span><span class="badge">Interactive + Story</span></div>
+  <h3>Problem Solving and Search</h3>
+  <p>17 simulations: BFS, DFS, IDS, UCS, Greedy, A*, hill climbing, annealing, GA, minimax &amp; alpha–beta.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_03_problem_solving_and_search.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_03_problem_solving_and_search.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/03_Problem_Solving_and_Search/CMP342_Chapter3_Problem_Solving_and_Search.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 4 · 54 slides</span><span class="badge">Interactive + Story</span></div>
+  <h3>Knowledge &amp; Reasoning</h3>
+  <p>Unified Sherlock AI detective story + 10 simulations: logic, resolution, Bayes nets, frames &amp; ontologies.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_04_knowledge_representation_and_reasoning.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_04_knowledge_representation_and_reasoning.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/04_Knowledge_Representation_and_Reasoning/CMP342_Chapter4_Knowledge_Representation_and_Reasoning.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 5 · 16 slides</span><span class="badge">Web Deck</span></div>
+  <h3>Expert Systems</h3>
+  <p>Rule bases, inference engines, forward &amp; backward chaining, explanation, and troubleshooting.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_05_expert_systems.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_05_expert_systems.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/05_Expert_Systems/CMP342_Chapter5_Expert_Systems.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 6 · 16 slides</span><span class="badge">Web Deck</span></div>
+  <h3>Artificial Neural Networks</h3>
+  <p>Perceptrons, activation functions, backpropagation, regularization, and evaluation metrics.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_06_artificial_neural_networks.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_06_artificial_neural_networks.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/06_Artificial_Neural_Networks/CMP342_Chapter6_Artificial_Neural_Networks.pptx" download>PPTX</a>
+  </div>
+</article><article class="card">
+  <div class="card-top"><span>Chapter 7 · 16 slides</span><span class="badge">Web Deck</span></div>
+  <h3>Deep Learning</h3>
+  <p>CNNs for images, RNNs &amp; LSTMs for sequences, training practices, and modern architectures.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="interactive_slides/chapter_07_deep_learning.html">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="interactive_slides/chapter_07_deep_learning.html?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="lectures/07_Deep_Learning/CMP342_Chapter7_Deep_Learning.pptx" download>PPTX</a>
+  </div>
+</article></div>
+  </section>
+
+  <section id="labs">
+    <div class="sec-head">
+      <h2>Labs &amp; Tutorials (Download or Open in Google Colab)</h2>
+      <p>Keep each notebook together with its <code>*_tools.py</code> file when running locally in Jupyter or VS Code.</p>
+    </div>
+    <div class="toolbar">
+      <div class="filter-pills" role="group" aria-label="Filter labs by chapter"><button type="button" class="filter-btn active" data-filter="all">All Chapters</button><button type="button" class="filter-btn" data-filter="Chapter 1">Chapter 1</button><button type="button" class="filter-btn" data-filter="Chapter 2">Chapter 2</button><button type="button" class="filter-btn" data-filter="Chapter 2 (Ext)">Chapter 2 (Ext)</button><button type="button" class="filter-btn" data-filter="Chapter 3">Chapter 3</button><button type="button" class="filter-btn" data-filter="Chapter 3 (Ext)">Chapter 3 (Ext)</button><button type="button" class="filter-btn" data-filter="Chapter 4">Chapter 4</button><button type="button" class="filter-btn" data-filter="Chapter 5">Chapter 5</button><button type="button" class="filter-btn" data-filter="Chapter 6">Chapter 6</button><button type="button" class="filter-btn" data-filter="Chapter 7">Chapter 7</button></div>
+      <div class="repo-box">
+        <label for="gh-repo">Colab GitHub Repo:</label>
+        <input id="gh-repo" type="text" value="ashokgaire/Slides" aria-label="GitHub owner and repo">
+        <input id="gh-branch" type="text" value="main" style="width:88px" aria-label="GitHub branch">
+      </div>
+    </div>
+    <div class="callout warn"><strong>Colab tip:</strong> When you open a notebook in Google Colab from GitHub, run the setup cell or upload its sibling <code>ch*_lab*_tools.py</code> file if Colab asks for it (or clone the repo inside Colab). For local work, download both the <code>.ipynb</code> and its tools file into one folder.</div>
+    <div class="grid"><article class="card lab-card" data-chapter="Chapter 1">
+  <div class="card-top"><span>Chapter 1</span><span class="badge">Python standard library</span></div>
+  <h3>Tutorial 1: AI and Society</h3>
+  <p>Evaluate AI approaches, capabilities, risks, and responsible deployment scenarios.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/01_Introduction_to_AI/Tutorial_01_AI_and_Society.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/01_Introduction_to_AI/Tutorial_01_AI_and_Society.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/01_Introduction_to_AI/Tutorial_01_AI_and_Society.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/01_Introduction_to_AI/ch1_tutorial1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2">
+  <div class="card-top"><span>Chapter 2</span><span class="badge">Python standard library</span></div>
+  <h3>Tutorial 1: Intelligent Agent Design</h3>
+  <p>Design PEAS specifications and compare agent architectures on campus tasks.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/Tutorial_01_Intelligent_Agent_Design.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/Tutorial_01_Intelligent_Agent_Design.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/Tutorial_01_Intelligent_Agent_Design.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Tutorial_01_Student_Guide.md" download>Student Guide</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_tutorial1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2">
+  <div class="card-top"><span>Chapter 2</span><span class="badge">Python standard library</span></div>
+  <h3>Lab 1: Explore and Build an Agent</h3>
+  <p>Sense, decide, and act inside a simulated agent environment.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/Lab_01_Explore_and_Build_an_Agent.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/Lab_01_Explore_and_Build_an_Agent.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/Lab_01_Explore_and_Build_an_Agent.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab1_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Lab_01_Student_Guide.md" download>Student Guide</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2">
+  <div class="card-top"><span>Chapter 2</span><span class="badge">Python standard library</span></div>
+  <h3>Lab 2: Rationality and PEAS</h3>
+  <p>Evaluate rational decision-making against performance measures.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/Lab_02_Rationality_and_PEAS.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/Lab_02_Rationality_and_PEAS.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/Lab_02_Rationality_and_PEAS.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab2_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Lab_02_Student_Guide.md" download>Student Guide</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab2_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2">
+  <div class="card-top"><span>Chapter 2</span><span class="badge">Python standard library</span></div>
+  <h3>Lab 3: Five Agent Architectures</h3>
+  <p>Compare simple reflex, model-based, goal-based, utility-based, and learning agents.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/Lab_03_Five_Agent_Architectures.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/Lab_03_Five_Agent_Architectures.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/Lab_03_Five_Agent_Architectures.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab3_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Lab_03_Student_Guide.md" download>Student Guide</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab3_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2">
+  <div class="card-top"><span>Chapter 2</span><span class="badge">gymnasium, matplotlib, numpy</span></div>
+  <h3>Lab 4: Train a Learning Agent</h3>
+  <p>Train and inspect a reinforcement-learning agent using critic feedback.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/Lab_04_Train_a_Learning_Agent.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/Lab_04_Train_a_Learning_Agent.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/Lab_04_Train_a_Learning_Agent.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab4_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Lab_04_Student_Guide.md" download>Student Guide</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab4_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2">
+  <div class="card-top"><span>Chapter 2</span><span class="badge">Python standard library</span></div>
+  <h3>Lab 5: Agent Evaluation and Challenge</h3>
+  <p>Benchmark agent reliability across edge cases and changing environments.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/Lab_05_Agent_Evaluation_and_Challenge.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/Lab_05_Agent_Evaluation_and_Challenge.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/Lab_05_Agent_Evaluation_and_Challenge.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab5_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Lab_05_Student_Guide.md" download>Student Guide</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/ch2_lab5_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2 (Ext)">
+  <div class="card-top"><span>Chapter 2 (Ext)</span><span class="badge">See extension guide</span></div>
+  <h3>Extension: Restaurant Agents (Colab)</h3>
+  <p>Multi-step service agent extension tailored for Google Colab.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/extensions/Extension_Restaurant_Agents_Colab.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/extensions/Extension_Restaurant_Agents_Colab.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/extensions/Extension_Restaurant_Agents_Colab.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/extensions/restaurant_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Extension_Restaurant_Agents_Student_Guide.md" download>Guide</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2 (Ext)">
+  <div class="card-top"><span>Chapter 2 (Ext)</span><span class="badge">Python standard library</span></div>
+  <h3>Extension: Vacuum Agents (90 min)</h3>
+  <p>Classic vacuum-world agent variations and performance scoring.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/extensions/Extension_Vacuum_Agents_90_Minutes.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/extensions/Extension_Vacuum_Agents_90_Minutes.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/extensions/Extension_Vacuum_Agents_90_Minutes.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/extensions/vacuum_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Extension_Vacuum_Agents_Student_Guide.md" download>Guide</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 2 (Ext)">
+  <div class="card-top"><span>Chapter 2 (Ext)</span><span class="badge">Python standard library</span></div>
+  <h3>Extension: Notebook File Agent</h3>
+  <p>Build a bounded file-inspecting tool agent with safety guards.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/02_Intelligent_Agents/extensions/Extension_Notebook_File_Agent.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/02_Intelligent_Agents/extensions/Extension_Notebook_File_Agent.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/02_Intelligent_Agents/extensions/Extension_Notebook_File_Agent.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/02_Intelligent_Agents/extensions/notebook_file_agent_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/02_Intelligent_Agents/guides/Extension_Notebook_File_Agent_Student_Guide.md" download>Guide</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 3">
+  <div class="card-top"><span>Chapter 3</span><span class="badge">Python standard library (75 min · 25 marks)</span></div>
+  <h3>Lab 1: Uninformed Search (BFS, DFS, IDS)</h3>
+  <p>Implement path reconstruction, BFS, DFS, depth-limited search, and iterative deepening with animated traces.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/03_Problem_Solving_and_Search/Lab_01_Uninformed_Search_BFS_DFS_IDS.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/03_Problem_Solving_and_Search/Lab_01_Uninformed_Search_BFS_DFS_IDS.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/03_Problem_Solving_and_Search/Lab_01_Uninformed_Search_BFS_DFS_IDS.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab1_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 3">
+  <div class="card-top"><span>Chapter 3</span><span class="badge">Python standard library (75 min · 25 marks)</span></div>
+  <h3>Lab 2: Informed Search (Greedy &amp; A*)</h3>
+  <p>Implement greedy best-first and A* on weighted mud mazes, plus uniform-cost search (h=0).</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/03_Problem_Solving_and_Search/Lab_02_Informed_Search_Greedy_and_A_Star.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/03_Problem_Solving_and_Search/Lab_02_Informed_Search_Greedy_and_A_Star.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/03_Problem_Solving_and_Search/Lab_02_Informed_Search_Greedy_and_A_Star.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab2_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab2_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 3">
+  <div class="card-top"><span>Chapter 3</span><span class="badge">Python standard library (75 min · 25 marks)</span></div>
+  <h3>Lab 3: Local Search (Hill Climbing, Annealing, GA)</h3>
+  <p>Implement hill climbing, simulated annealing, selection, crossover, mutation, and genetic search.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/03_Problem_Solving_and_Search/Lab_03_Local_Search_Hill_Climbing_Annealing_Genetic.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/03_Problem_Solving_and_Search/Lab_03_Local_Search_Hill_Climbing_Annealing_Genetic.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/03_Problem_Solving_and_Search/Lab_03_Local_Search_Hill_Climbing_Annealing_Genetic.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab3_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab3_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 3">
+  <div class="card-top"><span>Chapter 3</span><span class="badge">Python standard library (75 min · 25 marks)</span></div>
+  <h3>Lab 4: Adversarial Search (Minimax &amp; Alpha–Beta)</h3>
+  <p>Implement minimax and alpha–beta pruning on lecture trees and tic-tac-toe.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/03_Problem_Solving_and_Search/Lab_04_Adversarial_Search_Minimax_and_Alpha_Beta.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/03_Problem_Solving_and_Search/Lab_04_Adversarial_Search_Minimax_and_Alpha_Beta.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/03_Problem_Solving_and_Search/Lab_04_Adversarial_Search_Minimax_and_Alpha_Beta.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab4_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/ch3_lab4_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 3 (Ext)">
+  <div class="card-top"><span>Chapter 3 (Ext)</span><span class="badge">Python standard library</span></div>
+  <h3>Extension: Search on a Small Graph</h3>
+  <p>Worked graph-search trace notebook for pen-and-paper verification.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/03_Problem_Solving_and_Search/extensions/Extension_Search_on_a_Small_Graph.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/03_Problem_Solving_and_Search/extensions/Extension_Search_on_a_Small_Graph.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/03_Problem_Solving_and_Search/extensions/Extension_Search_on_a_Small_Graph.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/03_Problem_Solving_and_Search/extensions/small_graph_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 4">
+  <div class="card-top"><span>Chapter 4</span><span class="badge">Python standard library (75 min · 25 marks)</span></div>
+  <h3>Lab 1 (Python): Logic &amp; Bayesian Reasoning</h3>
+  <p>Implement pl_true, truth-table entailment, CNF resolution, joint probability, and enumeration_ask.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/04_Knowledge_Representation_and_Reasoning/Lab_01_Logic_and_Bayesian_Reasoning.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/04_Knowledge_Representation_and_Reasoning/Lab_01_Logic_and_Bayesian_Reasoning.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/04_Knowledge_Representation_and_Reasoning/Lab_01_Logic_and_Bayesian_Reasoning.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/04_Knowledge_Representation_and_Reasoning/ch4_lab1_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/04_Knowledge_Representation_and_Reasoning/ch4_lab1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 4">
+  <div class="card-top"><span>Chapter 4</span><span class="badge">SWI-Prolog (auto-installed in Colab)</span></div>
+  <h3>Lab 1 (Prolog Option): Logic &amp; Bayes in SWI-Prolog</h3>
+  <p>Horn clauses, unification (needs/2, missing/3), and Bayesian enumeration with animated proof trees.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/04_Knowledge_Representation_and_Reasoning/Lab_01_Logic_and_Bayesian_Reasoning_Prolog.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/04_Knowledge_Representation_and_Reasoning/Lab_01_Logic_and_Bayesian_Reasoning_Prolog.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/04_Knowledge_Representation_and_Reasoning/Lab_01_Logic_and_Bayesian_Reasoning_Prolog.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/04_Knowledge_Representation_and_Reasoning/ch4_lab1_prolog_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/04_Knowledge_Representation_and_Reasoning/ch4_lab1_prolog_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 5">
+  <div class="card-top"><span>Chapter 5</span><span class="badge">Python standard library (75 min · 25 marks)</span></div>
+  <h3>Lab 1: Expert System (Chaining &amp; Frames)</h3>
+  <p>Build forward chaining, backward chaining, and frame inheritance for a laptop help-desk expert system.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/05_Expert_Systems/Lab_01_Expert_System_Forward_Backward_Chaining_Frames.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/05_Expert_Systems/Lab_01_Expert_System_Forward_Backward_Chaining_Frames.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/05_Expert_Systems/Lab_01_Expert_System_Forward_Backward_Chaining_Frames.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/05_Expert_Systems/ch5_lab1_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/05_Expert_Systems/ch5_lab1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 6">
+  <div class="card-top"><span>Chapter 6</span><span class="badge">numpy (75 min · 25 marks)</span></div>
+  <h3>Lab 1: Neural Networks from Scratch</h3>
+  <p>Implement perceptron, forward pass, backpropagation, gradient descent, and Adam from scratch.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/06_Artificial_Neural_Networks/Lab_01_Neural_Networks_from_Scratch.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/06_Artificial_Neural_Networks/Lab_01_Neural_Networks_from_Scratch.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/06_Artificial_Neural_Networks/Lab_01_Neural_Networks_from_Scratch.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/06_Artificial_Neural_Networks/ch6_lab1_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/06_Artificial_Neural_Networks/ch6_lab1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 6">
+  <div class="card-top"><span>Chapter 6</span><span class="badge">numpy (75 min · 25 marks)</span></div>
+  <h3>Lab 2: Bug Prediction, Evaluation &amp; Regularization</h3>
+  <p>Confusion matrix, precision/recall/F1, k-fold cross-validation, L2 penalty, and dropout.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/06_Artificial_Neural_Networks/Lab_02_Bug_Prediction_Evaluation_and_Regularization.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/06_Artificial_Neural_Networks/Lab_02_Bug_Prediction_Evaluation_and_Regularization.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/06_Artificial_Neural_Networks/Lab_02_Bug_Prediction_Evaluation_and_Regularization.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/06_Artificial_Neural_Networks/ch6_lab2_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/06_Artificial_Neural_Networks/ch6_lab2_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 7">
+  <div class="card-top"><span>Chapter 7</span><span class="badge">numpy, torch, scikit-learn (75 min · 25 marks)</span></div>
+  <h3>Lab 1: CNN Digit Recognition</h3>
+  <p>Write convolution, ReLU, and max-pooling in NumPy, then train a PyTorch CNN on digits.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/07_Deep_Learning/Lab_01_CNN_Digit_Recognition.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/07_Deep_Learning/Lab_01_CNN_Digit_Recognition.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/07_Deep_Learning/Lab_01_CNN_Digit_Recognition.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/07_Deep_Learning/ch7_lab1_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/07_Deep_Learning/ch7_lab1_requirements.txt" download>Requirements</a>
+  </div>
+</article><article class="card lab-card" data-chapter="Chapter 7">
+  <div class="card-top"><span>Chapter 7</span><span class="badge">numpy, torch (75 min · 25 marks)</span></div>
+  <h3>Lab 2: RNN &amp; LSTM Server Load Forecasting</h3>
+  <p>Implement RNN &amp; LSTM cells, sequence windowing, and PyTorch time-series forecasting.</p>
+  <div class="actions">
+    <a class="btn btn-colab colab-link" data-nb="labs/07_Deep_Learning/Lab_02_RNN_LSTM_Server_Load_Forecasting.ipynb" href="https://colab.research.google.com/github/ashokgaire/Slides/blob/main/labs/07_Deep_Learning/Lab_02_RNN_LSTM_Server_Load_Forecasting.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a>
+    <a class="btn btn-primary" href="labs/07_Deep_Learning/Lab_02_RNN_LSTM_Server_Load_Forecasting.ipynb" download>Download .ipynb</a>
+    <a class="btn btn-ghost" href="labs/07_Deep_Learning/ch7_lab2_tools.py" download>Tools (.py)</a><a class="btn btn-ghost" href="labs/07_Deep_Learning/ch7_lab2_requirements.txt" download>Requirements</a>
+  </div>
+</article></div>
+  </section>
+</main>
+<footer class="wrap">
+  CMP 342 · NCIT BE Software Engineering · Static site generated by <code>scripts/generate_static_site.py</code>. Also see <a href="lecture_slides.html">minimal slide launcher</a>.
+</footer>
+<script>
+(function(){
+  const repoInput = document.getElementById("gh-repo");
+  const branchInput = document.getElementById("gh-branch");
+  const savedRepo = localStorage.getItem("cmp342_gh_repo");
+  const savedBranch = localStorage.getItem("cmp342_gh_branch");
+  if (!savedRepo && location.hostname.endsWith(".github.io")) {
+    const owner = location.hostname.split(".")[0];
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    if (owner && seg) repoInput.value = owner + "/" + seg;
+  } else if (savedRepo) {
+    repoInput.value = savedRepo;
+  }
+  if (savedBranch) branchInput.value = savedBranch;
+
+  function syncColabLinks() {
+    const repo = repoInput.value.trim() || "ashokgaire/Slides";
+    const branch = branchInput.value.trim() || "main";
+    localStorage.setItem("cmp342_gh_repo", repo);
+    localStorage.setItem("cmp342_gh_branch", branch);
+    document.querySelectorAll(".colab-link").forEach(a => {
+      const nb = a.dataset.nb;
+      a.href = "https://colab.research.google.com/github/" + repo + "/blob/" + branch + "/" + nb;
+    });
+  }
+  repoInput.addEventListener("input", syncColabLinks);
+  branchInput.addEventListener("input", syncColabLinks);
+  syncColabLinks();
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".lab-card").forEach(card => {
+        card.style.display = (f === "all" || card.dataset.chapter === f) ? "" : "none";
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

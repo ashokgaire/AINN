@@ -1,0 +1,9 @@
+/* The climber in the fog (climb.js). */
+.c2-sim [hidden]{display:none!important}
+.cl-world{border:1px solid #cfdde8;border-radius:16px;overflow:hidden;background:#dfe6ec;margin:8px 0}
+.cl-world svg{display:block;width:100%;height:auto;max-height:46vh}
+.cl-world [data-fog]{transition:opacity .5s}
+.cl-climber{transition:transform .1s linear,opacity .3s;pointer-events:none}
+.cl-log{min-height:4.6em;font-size:.95rem;line-height:1.5}
+.cl-heat{height:12px;border-radius:7px;background:#e4ebf2;overflow:hidden;margin:6px 0}
+.cl-heat i{display:block;height:100%;background:linear-gradient(90deg,#4b9fc9,#f2b632 55%,#c0412b);background-size:420px 100%;transition:width .12s linear}

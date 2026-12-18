@@ -1,0 +1,79 @@
+/* The learning slides of 2.5: three styles of learning, curiosity, and three styles of reinforcement learning (95, 96, 97).
+   They sit on top of rl.css, which brings the colours, the buttons and the bar. */
+.ls{--ls-answers:#2a6fb0}
+.ls svg{display:block;width:100%;height:auto;overflow:visible}
+.ls svg text{font-family:var(--rl-font);fill:var(--rl-ink)}
+.ls h4{margin:0;font-size:1.06rem;font-weight:750;letter-spacing:normal;text-transform:none;color:var(--rl-ink)}
+.ls .ls-sub{margin:0 0 6px;font-size:.86rem;color:var(--rl-soft)}
+.ls .ls-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ls .ls-lane{display:flex;flex-direction:column;min-width:0;margin:0;padding:0}
+.ls .ls-floor{fill:none;stroke:#8a6239;stroke-width:2.5;stroke-linecap:round}
+.ls .ls-board{fill:#fff;stroke:var(--rl-rule);stroke-width:1.5}
+.ls .ls-axis{font-size:11.5px;fill:var(--rl-soft)}
+.ls .ls-name{font-size:14px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ls .ls-roti{fill:#f6dfc0}.ls .ls-border{stroke:var(--rl-ink);stroke-width:3;fill:none}
+.ls .ls-ring{fill:none;stroke:var(--rl-believe);stroke-width:2.5}
+.ls .ls-bubble rect,.ls .ls-bubble path{fill:#fff;stroke:none}.ls .ls-bubble rect{stroke:#b9c6d8;stroke-width:1.4}
+.ls .ls-bubble text{font-size:13.5px;font-weight:700}
+.ls .ls-bubble.good rect,.ls .ls-bubble.good path{fill:var(--rl-got);stroke:var(--rl-got)}.ls .ls-bubble.bad rect,.ls .ls-bubble.bad path{fill:var(--rl-bad);stroke:var(--rl-bad)}
+.ls .ls-bubble.good text,.ls .ls-bubble.bad text{fill:#fff}
+.ls .ls-bubble.none rect{fill:none;stroke:var(--rl-soft);stroke-dasharray:4 4}.ls .ls-bubble.none text{fill:var(--rl-soft)}
+.ls .ls-guest path,.ls .ls-guest circle{fill:var(--group);stroke:#fff;stroke-width:1.2;transition:fill .35s}
+.ls [data-l=links] line{stroke-width:1.4;stroke-opacity:.4}
+.ls .ls-centre{transition:transform .7s cubic-bezier(.3,.7,.3,1)}.ls .ls-centre text{font-size:14px;font-weight:800;fill:#fff}
+.ls .ls-robot{transition:transform .5s cubic-bezier(.4,0,.3,1)}.ls .ls-body{transition:transform .35s}.ls .ls-body.wet{transform:rotate(24deg)}
+.ls .ls-value{fill:var(--rl-believe);transition:y .5s,height .5s}.ls .ls-value.low{fill:#a9b4c4}
+.ls .ls-num{font-size:13px;font-weight:700;transition:transform .5s}.ls .ls-arrow{fill:var(--rl-ink)}.ls .ls-zero{stroke:var(--rl-soft);stroke-width:1.5}
+.ls .ls-in{animation:ls-in .45s cubic-bezier(.2,.8,.3,1.2) both}.ls .ls-walk{animation:ls-walk .7s cubic-bezier(.2,.7,.3,1) both}
+@keyframes ls-in{from{transform:translateY(-16px) scale(.6);opacity:0}}
+@keyframes ls-walk{from{transform:translateX(90px);opacity:0}}
+.ls.ls-fast .ls-centre,.ls.ls-fast .ls-robot,.ls.ls-fast .ls-value,.ls.ls-fast .ls-num{transition-duration:.05s}.ls.ls-fast .ls-in,.ls.ls-fast .ls-walk{animation:none}
+.ls .ls-sum{margin:6px 0 8px;font-size:.92rem;color:var(--rl-ink)}
+.ls .ls-lane ol{list-style:none;margin:0;padding:0}
+.ls .ls-lane li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;margin:0;padding:5px 8px;min-height:2.1em;border-top:1px solid var(--rl-rule);font-size:.9rem;line-height:1.35;color:var(--rl-ink);transition:background .25s}
+.ls .ls-lane li>b{font-weight:700;color:var(--rl-soft)}
+.ls .ls-lane li.now{background:#fff}.ls .ls-lane li.now>b{color:var(--rl-believe)}
+.ls .ls-use{margin:6px 0 0;padding:7px 8px 0;border-top:1px solid var(--rl-rule);font-size:.86rem;color:var(--rl-soft)}
+.ls .ls-round{margin-left:auto;font-size:.92rem;font-weight:650;color:var(--rl-soft);font-variant-numeric:tabular-nums}
+@container (max-width:760px){.ls .ls-lanes{grid-template-columns:minmax(0,1fr);gap:30px}.ls .ls-lane li{min-height:0}.ls .ls-round{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ls *{transition:none!important;animation:none!important}}
+.rl.ls .rl-bar{margin:0 0 16px}.rl.ls .rl-status{min-height:1.6em}
+/* explore or exploit (96_curiosity.js) */
+.cu .cu-stage{margin:0}
+.cu .cu-hit{fill:transparent}.cu .cu-stall{cursor:pointer;outline:none}.cu .cu-stall:hover .cu-hit{fill:#fff}.cu .cu-stall:focus-visible .cu-hit{stroke:var(--rl-believe);stroke-width:3}
+.cu .cu-stall.best .cu-hit{fill:#d9f0ee}
+.cu .cu-letter{font-size:19px;font-weight:800}
+.cu .cu-cover{transition:transform .6s cubic-bezier(.3,.7,.3,1),opacity .6s}.cu .lifted .cu-cover{transform:translateY(-40px);opacity:0}
+.cu .cu-real{opacity:0;transition:opacity .4s .2s}.cu .lifted .cu-real{opacity:1}.cu .cu-real text{font-size:26px;font-weight:800;fill:var(--rl-got)}
+.cu .cu-line{stroke:var(--rl-rule);stroke-width:1}.cu .cu-ground{stroke:#b9a183;stroke-width:2;stroke-linecap:round}
+.cu .cu-name{font-size:16px;font-weight:700}.cu .cu-about{font-size:12.5px;fill:var(--rl-soft)}
+.cu .cu-avg{font-size:14.5px;font-weight:700}.cu .cu-visits{font-size:12.5px;fill:var(--rl-soft)}
+.cu .cu-score{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.cu .ls-value{fill:#b9b0ea}.cu .ls-value.top{fill:var(--rl-believe)}
+.cu .cu-truth{stroke:var(--rl-got);stroke-width:3;stroke-linecap:round}
+.cu .cu-row.idle .cu-who{opacity:.35}.cu .cu-who{transition:transform .5s cubic-bezier(.4,0,.3,1),opacity .3s}
+.cu .cu-sold{font-size:17px;font-weight:800;fill:var(--rl-got);paint-order:stroke;stroke:#fff;stroke-width:4px;animation:ls-in .4s both}
+.cu.ls-fast .cu-who,.cu.ls-fast .ls-value{transition-duration:.05s}.cu.ls-fast .cu-sold{animation:none}
+.cu .cu-follow{margin:10px 0 4px;font-size:.92rem;font-weight:650;color:var(--rl-ink)}.cu .cu-follow select{font:inherit;padding:4px 8px;margin-left:6px;border:1px solid var(--rl-rule);border-radius:8px;background:#fff;color:var(--rl-ink)}
+.cu .cu-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px}
+.cu .cu-steps li{margin:0;padding:7px 10px;border-top:3px solid var(--rl-rule);font-size:.92rem;line-height:1.35;color:var(--rl-ink);min-height:4.4em}
+.cu .cu-steps li>b{display:block;color:var(--rl-soft)}.cu .cu-steps li.now{border-color:var(--rl-believe);background:#fff}.cu .cu-steps li.now>b{color:var(--rl-believe)}
+@container (max-width:700px){.cu .cu-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* three styles of reinforcement learning (97_rl_styles.js) */
+.rs .ls-lane>svg{max-width:240px;margin:0 auto}
+.rs h4 i{display:inline-block;width:13px;height:13px;border-radius:4px;background:var(--lane);margin-right:8px;vertical-align:-1px}
+.rs .ls-lane li{grid-template-columns:4.9em minmax(0,1fr)}.rs .ls-lane li[data-k="2"]{min-height:3.4em}
+.rs .ls-lane li.now>b{color:var(--lane)}
+.rs .rs-num{font-size:15px;font-weight:700}.rs .rs-unknown{font-size:20px;font-weight:700;fill:#8494a8}
+.rs .rs-tile{transition:fill .4s}
+.rs .rs-ink{fill:none;stroke:#26456e;stroke-width:2;stroke-linecap:round}.rs .rs-ink.water{fill:#d9ecf8}.rs .rs-ink.wall{stroke-width:4}
+.rs .rs-plan{fill:none;stroke:#008c80;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 9;animation:rs-flow .9s linear infinite}.rs .rs-plan-end{fill:#008c80}
+@keyframes rs-flow{to{stroke-dashoffset:-11}}
+.rs .rs-judge{fill:none;stroke-width:4}.rs .rs-judge.up{stroke:var(--rl-got)}.rs .rs-judge.down{stroke:var(--rl-bad);stroke-dasharray:7 6}
+.rs .rs-pop{font-size:20px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;animation:ls-in .35s both}.rs .rs-pop.good{fill:var(--rl-got)}.rs .rs-pop.bad{fill:var(--rl-bad)}
+.rs .rs-chart{margin:14px 0 0}.rs .rs-chart>p{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 4px;font-size:.92rem;color:var(--rl-ink)}
+.rs .rs-chart [data-r=read]{display:flex;flex-wrap:wrap;gap:4px 16px}.rs .rs-chart i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:4px}
+.rs .rs-grid{stroke:var(--rl-rule);stroke-width:1}.rs .rs-tick{font-size:12px;fill:var(--rl-soft)}
+.rs .rs-line{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.rs .rs-spill{stroke:#4b9fc9;stroke-width:2.5;stroke-dasharray:5 5}.rs .rs-cross{stroke:var(--rl-soft);stroke-width:1.2}
+.rl.rs .rl-status{min-height:3em}
