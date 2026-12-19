@@ -21,6 +21,39 @@ from pathlib import Path
 COURSE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_GH_REPO = "ashokgaire/Slides"
 DEFAULT_GH_BRANCH = "main"
+MAX_PUBLISHED_CHAPTER = 3  # Raise to 4..7 when ready to publish more chapters
+
+
+def _ch_num(label: str) -> int:
+    m = re.search(r"\d+", label)
+    return int(m.group(0)) if m else 0
+
+
+def published_slides():
+    return [c for c in CHAPTER_SLIDES if _ch_num(c[0]) <= MAX_PUBLISHED_CHAPTER]
+
+
+def published_labs():
+    return [lab for lab in LABS if _ch_num(lab["chapter"]) <= MAX_PUBLISHED_CHAPTER]
+
+
+def published_exam_chapters():
+    return [item for item in EXAM_CHAPTERS if _ch_num(item["ch"]) <= MAX_PUBLISHED_CHAPTER]
+
+
+def published_assessment_docs():
+    docs = [
+        ("Course Project Guide", "Assessments/Course_Project_Guide.md", "Project Milestones & Viva"),
+        ("Take-Home Task 1: Search & Agent Analysis", "Assessments/Take_Home_Task_01_Search_and_Agent_Analysis.md", "Chapters 2 & 3 · 100 pts"),
+        ("Lab Assessment Rubric", "Assessments/Lab_Assessment_Rubric.md", "100-pt Formative Rubric"),
+        ("Lab Report Template", "Assessments/Lab_Report_Template.md", "Submission Template"),
+    ]
+    if MAX_PUBLISHED_CHAPTER >= 7:
+        docs.insert(
+            1,
+            ("Final Assignment: NepaliGPT (LoRA Fine-Tuning)", "Assessments/Final_Assignment_NepaliGPT/Final_Assignment_NepaliGPT.md", "Final Assignment"),
+        )
+    return docs
 
 
 CHAPTER_SLIDES = [
@@ -442,28 +475,27 @@ def md_to_html(text: str) -> str:
 
 def verify_assets() -> None:
     missing = []
-    for _, _, slide_path, pptx_path, _, _ in CHAPTER_SLIDES:
+    for _, _, slide_path, pptx_path, _, _ in published_slides():
         for p in (slide_path, pptx_path):
             if not (COURSE_DIR / p).is_file():
                 missing.append(p)
-    for lab in LABS:
+    for lab in published_labs():
         if not (COURSE_DIR / lab["notebook"]).is_file():
             missing.append(lab["notebook"])
         for _, extra in lab["extras"]:
             if not (COURSE_DIR / extra).is_file():
                 missing.append(extra)
-    for extra in (
+    extras = [
         "interactive_slides/rl_waiter_playground.html",
         "syllabus/AINN.pdf",
-        "Assessments/Course_Project_Guide.md",
-        "Assessments/Lab_Assessment_Rubric.md",
-        "Assessments/Lab_Report_Template.md",
-        "Assessments/Take_Home_Task_01_Search_and_Agent_Analysis.md",
-        "Assessments/Final_Assignment_NepaliGPT/Final_Assignment_NepaliGPT.md",
-        "Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb",
-        "Assessments/Final_Assignment_NepaliGPT/nepaligpt_tools.py",
-        "Assessments/Final_Assignment_NepaliGPT/requirements.txt",
-    ):
+    ] + [rel for _, rel, _ in published_assessment_docs()]
+    if MAX_PUBLISHED_CHAPTER >= 7:
+        extras.extend([
+            "Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb",
+            "Assessments/Final_Assignment_NepaliGPT/nepaligpt_tools.py",
+            "Assessments/Final_Assignment_NepaliGPT/requirements.txt",
+        ])
+    for extra in extras:
         if not (COURSE_DIR / extra).is_file():
             missing.append(extra)
     if missing:
@@ -471,8 +503,14 @@ def verify_assets() -> None:
 
 
 def build_index_html() -> str:
+    slides = published_slides()
+    labs = published_labs()
+    total_slides = sum(c[4] for c in slides)
+    ch_range = f"0–{MAX_PUBLISHED_CHAPTER}"
+    exam_range = f"1–{MAX_PUBLISHED_CHAPTER}"
+
     slide_cards = []
-    for num, title, href, pptx, count, desc in CHAPTER_SLIDES:
+    for num, title, href, pptx, count, desc in slides:
         badge = "Interactive + Story" if num in ("2", "3", "4") else "Web Deck"
         slide_cards.append(
             f"""<article class="card">
@@ -487,13 +525,13 @@ def build_index_html() -> str:
 </article>"""
         )
 
-    chapters = sorted({lab["chapter"] for lab in LABS}, key=lambda c: (c.replace(" (Ext)", ""), "(Ext)" in c))
+    chapters = sorted({lab["chapter"] for lab in labs}, key=lambda c: (c.replace(" (Ext)", ""), "(Ext)" in c))
     filter_buttons = '<button type="button" class="filter-btn active" data-filter="all">All Chapters</button>' + "".join(
         f'<button type="button" class="filter-btn" data-filter="{escape(ch)}">{escape(ch)}</button>' for ch in chapters
     )
 
     lab_cards = []
-    for lab in LABS:
+    for lab in labs:
         nb = lab["notebook"]
         extras_html = "".join(
             f'<a class="btn btn-ghost" href="{escape(path)}" download>{escape(label)}</a>'
@@ -526,27 +564,27 @@ def build_index_html() -> str:
   <header class="hero">
     <div class="eyebrow">Pokhara University · NCIT BE Software Engineering · CMP 342</div>
     <h1>Artificial Intelligence &amp; Neural Network</h1>
-    <p class="lead">Complete static course portal for GitHub Pages: interactive web lecture slides (Chapters 0–7), downloadable &amp; Google Colab–ready Jupyter labs, Pokhara University exam &amp; question-answering guides, and course assessments.</p>
+    <p class="lead">Static course portal for GitHub Pages (currently published through <strong>Chapter {MAX_PUBLISHED_CHAPTER}</strong>): interactive web lecture slides (Chapters {ch_range}), downloadable &amp; Google Colab–ready Jupyter labs, exam &amp; question-answering guides, and assessments.</p>
     <div class="pills">
-      <span class="pill">8 Web Slide Decks (280 slides)</span>
-      <span class="pill">{len(LABS)} Lab &amp; Tutorial Notebooks</span>
+      <span class="pill">{len(slides)} Web Slide Decks ({total_slides} slides)</span>
+      <span class="pill">{len(labs)} Lab &amp; Tutorial Notebooks</span>
       <span class="pill">One-Click Google Colab</span>
-      <span class="pill">Exam &amp; QA Guides (Ch 1–7)</span>
+      <span class="pill">Exam &amp; QA Guides (Ch {exam_range})</span>
       <span class="pill">Offline-First HTML</span>
     </div>
   </header>
 
   <section class="grid-3" aria-label="Quick portals">
     <article class="card">
-      <div class="card-top"><span>Exam Prep</span><span class="badge">Ch 1–7</span></div>
+      <div class="card-top"><span>Exam Prep</span><span class="badge">Ch {exam_range}</span></div>
       <h3>Exam &amp; Question-Answering Guide</h3>
-      <p>Structured 2-mark, 5-mark, and 10-mark answer templates, trace checklists, formula sheets, and common exam traps for every chapter.</p>
+      <p>Structured 2-mark, 5-mark, and 10-mark answer templates, trace checklists, formula sheets, and common exam traps for Chapters {exam_range}.</p>
       <div class="actions"><a class="btn btn-primary" href="exam_guide.html">Open Exam Guide ↗</a></div>
     </article>
     <article class="card">
       <div class="card-top"><span>Evaluation</span><span class="badge">Projects &amp; Rubrics</span></div>
-      <h3>Assessments &amp; Final Assignment</h3>
-      <p>Course Project Guide, Take-Home Task 1, 100-point Lab Rubric, Report Template, and the NepaliGPT LoRA Fine-Tuning Starter Kit.</p>
+      <h3>Assessments &amp; Rubrics</h3>
+      <p>Course Project Guide, Take-Home Task 1 (Chapters 2 &amp; 3), 100-point Lab Assessment Rubric, and Lab Report Template.</p>
       <div class="actions"><a class="btn btn-primary" href="assessments.html">View Assessments ↗</a></div>
     </article>
     <article class="card">
@@ -562,7 +600,7 @@ def build_index_html() -> str:
 
   <section id="slides">
     <div class="sec-head">
-      <h2>Lecture Slides (Chapters 0–7)</h2>
+      <h2>Lecture Slides (Chapters {ch_range})</h2>
       <p>Use <strong>← / →</strong> to step through slides, <strong>F</strong> for focus mode, or open <strong>Reading</strong> under each slide.</p>
     </div>
     <div class="grid">{"".join(slide_cards)}</div>
@@ -581,7 +619,7 @@ def build_index_html() -> str:
         <input id="gh-branch" type="text" value="{DEFAULT_GH_BRANCH}" style="width:88px" aria-label="GitHub branch">
       </div>
     </div>
-    <div class="callout warn"><strong>Colab tip:</strong> When you open a notebook in Google Colab from GitHub, run the setup cell or upload its sibling <code>ch*_lab*_tools.py</code> file if Colab asks for it (or clone the repo inside Colab). For local work, download both the <code>.ipynb</code> and its tools file into one folder.</div>
+    <div class="callout warn"><strong>Colab tip:</strong> Google Colab opens <em>only</em> the single <code>.ipynb</code> file from GitHub — it does not automatically copy sibling <code>ch*_lab*_tools.py</code> files. After opening in Colab, download and upload the matching <strong>Tools (.py)</strong> file into Colab's Files panel (or run <code>!wget https://raw.githubusercontent.com/{DEFAULT_GH_REPO}/{DEFAULT_GH_BRANCH}/&lt;path-to-tools.py&gt;</code> in a cell). For local work, put both files in one folder.</div>
     <div class="grid">{"".join(lab_cards)}</div>
   </section>
 </main>
@@ -755,7 +793,8 @@ EXAM_CHAPTERS = [
 
 def build_exam_guide_html() -> str:
     cards = []
-    for item in EXAM_CHAPTERS:
+    exam_range = f"1–{MAX_PUBLISHED_CHAPTER}"
+    for item in published_exam_chapters():
         must = "".join(f"<li>{m}</li>" for m in item["must_know"])
         qas = "".join(
             f'<div class="callout"><strong>Q: {escape(q)}</strong><p style="margin:6px 0 0">{escape(a)}</p></div>'
@@ -789,7 +828,7 @@ def build_exam_guide_html() -> str:
   <header class="hero">
     <div class="eyebrow">Pokhara University · CMP 342 Exam Preparation</div>
     <h1>Exam &amp; Question-Answering Guide</h1>
-    <p class="lead">How to structure high-scoring answers for 2-mark definitions, 5-mark algorithm traces &amp; derivations, and 10-mark system-design questions across Chapters 1–7.</p>
+    <p class="lead">How to structure high-scoring answers for 2-mark definitions, 5-mark algorithm traces &amp; derivations, and 10-mark system-design questions across Chapters 1–{MAX_PUBLISHED_CHAPTER}.</p>
   </header>
 
   <section class="grid-3">
@@ -836,13 +875,7 @@ document.getElementById("exam-search").addEventListener("input", function() {{
 
 
 def build_assessments_html() -> str:
-    docs = [
-        ("Course Project Guide", "Assessments/Course_Project_Guide.md", "Project Milestones & Viva"),
-        ("Final Assignment: NepaliGPT (LoRA Fine-Tuning)", "Assessments/Final_Assignment_NepaliGPT/Final_Assignment_NepaliGPT.md", "Final Assignment"),
-        ("Take-Home Task 1: Search & Agent Analysis", "Assessments/Take_Home_Task_01_Search_and_Agent_Analysis.md", "Chapters 2 & 3 · 100 pts"),
-        ("Lab Assessment Rubric", "Assessments/Lab_Assessment_Rubric.md", "100-pt Formative Rubric"),
-        ("Lab Report Template", "Assessments/Lab_Report_Template.md", "Submission Template"),
-    ]
+    docs = published_assessment_docs()
     sections = []
     for idx, (title, rel_path, badge) in enumerate(docs):
         md_text = (COURSE_DIR / rel_path).read_text(encoding="utf-8")
@@ -893,7 +926,7 @@ def build_assessments_html() -> str:
   <header class="hero">
     <div class="eyebrow">Pokhara University · CMP 342 Evaluation</div>
     <h1>Assessments, Assignments &amp; Rubrics</h1>
-    <p class="lead">All official course guides, take-home tasks, grading rubrics, report templates, and the NepaliGPT final assignment starter files.</p>
+    <p class="lead">Course guides, take-home tasks, grading rubrics, and report templates for the currently published chapters.</p>
   </header>
   <div style="display:grid;gap:18px">{"".join(sections)}</div>
 </main>
@@ -911,13 +944,37 @@ def build_assessments_html() -> str:
 </html>"""
 
 
+def build_lecture_launcher_html() -> str:
+    cards = []
+    for num, title, href, pptx, count, desc in published_slides():
+        cards.append(
+            f"""<article class="chapter-card">
+  <div class="card-top"><span>CHAPTER {escape(num.upper())}</span><span>{count} slides</span></div>
+  <h2>{escape(title)}</h2><p>{escape(desc)}</p>
+  <div class="card-links"><a class="launch" href="{escape(href)}">Explore chapter <span>↗</span></a><a class="download" href="{escape(pptx)}">PowerPoint deck</a></div>
+</article>"""
+        )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 • Interactive chapters (0–{MAX_PUBLISHED_CHAPTER})</title><style>
+:root{{--ink:#17263a;--muted:#5e6f80;--teal:#206962;--line:#dce5e8;--paper:#f4f7f7}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}}
+header,main,footer{{width:min(1120px,calc(100% - 36px));margin:auto}}header{{padding:56px 0 28px}}.eyebrow{{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}}h1{{font-size:clamp(2rem,5vw,3.8rem);line-height:1.03;letter-spacing:-.04em;margin:12px 0 18px;max-width:850px}}header p{{max-width:760px;color:var(--muted);font-size:1.12rem}}.feature-row{{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}}.feature{{border:1px solid #c9dedb;background:#ffffffa8;padding:8px 12px;border-radius:999px;color:#285d59;font-size:.88rem}}
+.chapter-grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px 0 40px}}.chapter-card{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 32px #223a4c0c;display:flex;flex-direction:column;min-height:230px}}.chapter-card:hover{{border-color:#9fc8c2;transform:translateY(-2px);transition:transform .18s,border-color .18s}}.card-top{{display:flex;justify-content:space-between;color:#738395;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:750}}.chapter-card h2{{font-size:1.35rem;line-height:1.2;margin:20px 0 7px}}.chapter-card p{{color:var(--muted);margin:0 0 20px;flex:1}}.card-links{{display:flex;justify-content:space-between;align-items:center;gap:12px}}.launch{{text-decoration:none;background:var(--teal);color:white;padding:10px 14px;border-radius:9px;font-weight:700}}.launch:hover{{background:#154f49}}.download{{color:#577081;font-size:.9rem}}footer{{border-top:1px solid var(--line);padding:18px 0 36px;color:var(--muted);font-size:.9rem}}
+@media(max-width:700px){{.chapter-grid{{grid-template-columns:1fr}}header{{padding-top:36px}}.chapter-card{{min-height:0}}}}
+</style></head><body><header><div class="eyebrow">NCIT · BE Software Engineering · CMP 342</div><h1>Artificial Intelligence, one interactive chapter at a time.</h1><p>Choose a chapter (0–{MAX_PUBLISHED_CHAPTER}) to explore its lecture slides in a focused presentation view, or return to the <a href="index.html">main course hub</a> for labs, exam guides, and assessments.</p><div class="feature-row"><span class="feature">Standalone chapter pages</span><span class="feature">Keyboard slide controls</span><span class="feature">Depth reading per slide</span><span class="feature">Interactive demos</span></div></header>
+<main><section class="chapter-grid" aria-label="Course chapters">{"".join(cards)}</section></main>
+<footer>Open a chapter, then use ← / → to move between slides. Press F for focus mode. Demos run locally in your browser and need no external services.</footer></body></html>"""
+
+
 def main() -> None:
     verify_assets()
     (COURSE_DIR / "index.html").write_text(build_index_html(), encoding="utf-8")
     (COURSE_DIR / "exam_guide.html").write_text(build_exam_guide_html(), encoding="utf-8")
     (COURSE_DIR / "assessments.html").write_text(build_assessments_html(), encoding="utf-8")
+    (COURSE_DIR / "lecture_slides.html").write_text(build_lecture_launcher_html(), encoding="utf-8")
     (COURSE_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    print("Generated: index.html, exam_guide.html, assessments.html, .nojekyll")
+    print(f"Generated static site (Chapters 0–{MAX_PUBLISHED_CHAPTER}): index.html, exam_guide.html, assessments.html, lecture_slides.html, .nojekyll")
 
 
 if __name__ == "__main__":

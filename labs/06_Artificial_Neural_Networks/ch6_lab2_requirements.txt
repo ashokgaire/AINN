@@ -1,4 +1,0 @@
-# Packages for Lab_02_Bug_Prediction_Evaluation_and_Regularization.ipynb on your own computer (not needed in Google Colab)
-# Install: python -m pip install -r ch6_lab2_requirements.txt
-notebook
-numpy

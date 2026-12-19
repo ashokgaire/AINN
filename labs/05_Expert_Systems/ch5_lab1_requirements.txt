@@ -1,4 +1,0 @@
-# Packages for Lab_01_Expert_System_Forward_Backward_Chaining_Frames.ipynb on your own computer (not needed in Google Colab)
-# Install: python -m pip install -r ch5_lab1_requirements.txt
-notebook
-# No other packages: this lab uses only the Python standard library.

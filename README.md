@@ -5,6 +5,21 @@
 **Syllabus:** Pokhara University, Faculty of Science and Technology  
 **Source outline:** [`syllabus/AINN.pdf`](./syllabus/AINN.pdf)
 
+## Live Course Website (GitHub Pages)
+
+> **Currently published on the web:** Chapters **0–3** (Chapters 4–7 are kept locally and will be published progressively).
+
+- **Course Hub:** [https://ashokgaire.github.io/Slides/](https://ashokgaire.github.io/Slides/)
+- **Lecture Slides (Ch 0–3):** [https://ashokgaire.github.io/Slides/#slides](https://ashokgaire.github.io/Slides/#slides)
+- **Labs & Tutorials (Download + Google Colab):** [https://ashokgaire.github.io/Slides/#labs](https://ashokgaire.github.io/Slides/#labs)
+- **Exam & Question-Answering Guide (Ch 1–3):** [https://ashokgaire.github.io/Slides/exam_guide.html](https://ashokgaire.github.io/Slides/exam_guide.html)
+- **Assessments & Rubrics:** [https://ashokgaire.github.io/Slides/assessments.html](https://ashokgaire.github.io/Slides/assessments.html)
+- **Minimal Slide Launcher:** [https://ashokgaire.github.io/Slides/lecture_slides.html](https://ashokgaire.github.io/Slides/lecture_slides.html)
+- **RL Waiter Playground:** [https://ashokgaire.github.io/Slides/interactive_slides/rl_waiter_playground.html](https://ashokgaire.github.io/Slides/interactive_slides/rl_waiter_playground.html)
+- **Syllabus PDF:** [https://ashokgaire.github.io/Slides/syllabus/AINN.pdf](https://ashokgaire.github.io/Slides/syllabus/AINN.pdf)
+
+> **Note for Google Colab users:** Opening a lab notebook in Colab loads only the single `.ipynb` file from GitHub. Upload the matching `ch*_lab*_tools.py` file into Colab's Files panel (or download it with `!wget` from raw GitHub) before running the first cell.
+
 This folder follows the seven chapters and practical/tutorial structure in the supplied syllabus. The syllabus remains authoritative for required content and evaluation. Dates, submission formats, and any approved updates come from the instructor or department.
 
 ## Course map
