@@ -1,6 +1,7 @@
 # Keep solutions and temporary backups private / out of GitHub Pages
 lab_solutions/
 archive/
+review/
 
 # Temporarily held back from the web (currently published: Chapters 0–3)
 interactive_slides/chapter_04_*.html

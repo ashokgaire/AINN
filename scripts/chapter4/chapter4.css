@@ -50,6 +50,17 @@
 .k4-maps{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--unk);font-size:.95rem}.k4-maps b{font-size:1.7rem;color:var(--ink4);font-variant-numeric:tabular-nums}
 .k4-why{min-height:3.2em;padding:10px 14px;border-radius:12px;background:var(--now-bg);color:#5f4a1c;font-size:.98rem}
 .k4-side .c2-experiments ol{margin:6px 0;padding-left:1.3em}
+.k4-takeaway{background:#eef6fb;border:1px solid #c3d9e8;border-left:5px solid #1b6fb3;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:.94rem;line-height:1.45;color:var(--ink4)}
+.k4-takeaway.stuck{background:#fff4dc;border-color:#ecc984;border-left-color:#c98a06;color:#5a3d06}
+.k4-takeaway.solved{background:var(--yes-bg);border-color:#9fd8c0;border-left-color:var(--yes);color:#0e5741}
+.k4-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:9px;font-size:.82rem;color:#dce8f3;justify-content:center}
+.k4-legend span{display:inline-flex;align-items:center;gap:5px}
+.k4-sw{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;font:800 11px system-ui,sans-serif;border:1px solid #ffffff33}
+.k4-sw.been{background:#e9d9b4;color:#6b5a30}
+.k4-sw.loud{background:#e9d9b4;color:#1d6fae}
+.k4-sw.safe{background:#1f6b57;color:#c9f5e2}
+.k4-sw.drain{background:#7a2b22;color:#ffd9d0}
+.k4-sw.unk{background:#2b3d59;color:#c3d0e0}
 
 /* sentences */
 .k4-entry{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

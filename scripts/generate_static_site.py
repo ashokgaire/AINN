@@ -18,10 +18,12 @@ import re
 from html import escape
 from pathlib import Path
 
+from question_bank_data import QUESTION_BANK
+
 COURSE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_GH_REPO = "ashokgaire/Slides"
 DEFAULT_GH_BRANCH = "main"
-MAX_PUBLISHED_CHAPTER = 3  # Raise to 4..7 when ready to publish more chapters
+MAX_PUBLISHED_CHAPTER = 3  # Published GitHub Pages scope; review/ always builds ALL chapters (0–7)
 
 
 def _ch_num(label: str) -> int:
@@ -29,26 +31,30 @@ def _ch_num(label: str) -> int:
     return int(m.group(0)) if m else 0
 
 
-def published_slides():
-    return [c for c in CHAPTER_SLIDES if _ch_num(c[0]) <= MAX_PUBLISHED_CHAPTER]
+def published_slides(max_ch: int = MAX_PUBLISHED_CHAPTER):
+    return [c for c in CHAPTER_SLIDES if _ch_num(c[0]) <= max_ch]
 
 
-def published_labs():
-    return [lab for lab in LABS if _ch_num(lab["chapter"]) <= MAX_PUBLISHED_CHAPTER]
+def published_labs(max_ch: int = MAX_PUBLISHED_CHAPTER):
+    return [lab for lab in LABS if _ch_num(lab["chapter"]) <= max_ch]
 
 
-def published_exam_chapters():
-    return [item for item in EXAM_CHAPTERS if _ch_num(item["ch"]) <= MAX_PUBLISHED_CHAPTER]
+def published_exam_chapters(max_ch: int = MAX_PUBLISHED_CHAPTER):
+    return [item for item in EXAM_CHAPTERS if _ch_num(item["ch"]) <= max_ch]
 
 
-def published_assessment_docs():
+def published_questions(max_ch: int = MAX_PUBLISHED_CHAPTER):
+    return [item for item in QUESTION_BANK if item["chapter"] <= max_ch]
+
+
+def published_assessment_docs(max_ch: int = MAX_PUBLISHED_CHAPTER):
     docs = [
         ("Course Project Guide", "Assessments/Course_Project_Guide.md", "Project Milestones & Viva"),
         ("Take-Home Task 1: Search & Agent Analysis", "Assessments/Take_Home_Task_01_Search_and_Agent_Analysis.md", "Chapters 2 & 3 · 100 pts"),
         ("Lab Assessment Rubric", "Assessments/Lab_Assessment_Rubric.md", "100-pt Formative Rubric"),
         ("Lab Report Template", "Assessments/Lab_Report_Template.md", "Submission Template"),
     ]
-    if MAX_PUBLISHED_CHAPTER >= 7:
+    if max_ch >= 7:
         docs.insert(
             1,
             ("Final Assignment: NepaliGPT (LoRA Fine-Tuning)", "Assessments/Final_Assignment_NepaliGPT/Final_Assignment_NepaliGPT.md", "Final Assignment"),
@@ -73,8 +79,8 @@ CHAPTER_SLIDES = [
      "lectures/04_Knowledge_Representation_and_Reasoning/CMP342_Chapter4_Knowledge_Representation_and_Reasoning.pptx", 54,
      "Unified Sherlock AI detective story + 10 simulations: logic, resolution, Bayes nets, frames & ontologies."),
     ("5", "Expert Systems", "interactive_slides/chapter_05_expert_systems.html",
-     "lectures/05_Expert_Systems/CMP342_Chapter5_Expert_Systems.pptx", 16,
-     "Rule bases, inference engines, forward & backward chaining, explanation, and troubleshooting."),
+     "lectures/05_Expert_Systems/CMP342_Chapter5_Expert_Systems.pptx", 38,
+     "DocByte help-desk story + 6 experiments: MYCIN CFs, 6-box architecture X-ray, 5 representations, forward/backward chaining & CBR."),
     ("6", "Artificial Neural Networks", "interactive_slides/chapter_06_artificial_neural_networks.html",
      "lectures/06_Artificial_Neural_Networks/CMP342_Chapter6_Artificial_Neural_Networks.pptx", 16,
      "Perceptrons, activation functions, backpropagation, regularization, and evaluation metrics."),
@@ -385,21 +391,30 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
 """
 
 
-def nav_bar(active: str) -> str:
+def nav_bar(active: str, asset_prefix: str = "", review_banner: bool = False) -> str:
     links = [
         ("index.html", "Course Hub", "home"),
         ("index.html#slides", "Lecture Slides", "slides"),
         ("index.html#labs", "Labs & Colab", "labs"),
+        ("question_bank.html", "Question Bank", "qbank"),
         ("exam_guide.html", "Exam & QA Guide", "exam"),
         ("assessments.html", "Assessments", "assessments"),
-        ("syllabus/AINN.pdf", "Syllabus PDF", "syllabus"),
+        (f"{asset_prefix}syllabus/AINN.pdf", "Syllabus PDF", "syllabus"),
     ]
     items = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
         for href, label, key in links
     )
+    banner = (
+        '<div style="background:#17263a;color:#f5f9fc;font-size:.84rem;padding:6px 16px;text-align:center">'
+        '<strong>LOCAL REVIEW PREVIEW (All Chapters 0–7)</strong> — Not yet published to GitHub Pages. '
+        f'<a href="{asset_prefix}index.html" style="color:#ffd275;font-weight:700">Switch to Public Site (Ch 0–{MAX_PUBLISHED_CHAPTER}) →</a>'
+        '</div>'
+        if review_banner else ""
+    )
     return (
-        '<nav class="nav-top"><div class="nav-inner">'
+        banner
+        + '<nav class="nav-top"><div class="nav-inner">'
         '<a class="brand" href="index.html"><span>CMP 342</span> Artificial Intelligence &amp; Neural Network</a>'
         f'<div class="nav-links">{items}</div>'
         "</div></nav>"
@@ -473,13 +488,13 @@ def md_to_html(text: str) -> str:
     return "\n".join(out)
 
 
-def verify_assets() -> None:
+def verify_assets(max_ch: int = MAX_PUBLISHED_CHAPTER) -> None:
     missing = []
-    for _, _, slide_path, pptx_path, _, _ in published_slides():
+    for _, _, slide_path, pptx_path, _, _ in published_slides(max_ch):
         for p in (slide_path, pptx_path):
             if not (COURSE_DIR / p).is_file():
                 missing.append(p)
-    for lab in published_labs():
+    for lab in published_labs(max_ch):
         if not (COURSE_DIR / lab["notebook"]).is_file():
             missing.append(lab["notebook"])
         for _, extra in lab["extras"]:
@@ -488,8 +503,8 @@ def verify_assets() -> None:
     extras = [
         "interactive_slides/rl_waiter_playground.html",
         "syllabus/AINN.pdf",
-    ] + [rel for _, rel, _ in published_assessment_docs()]
-    if MAX_PUBLISHED_CHAPTER >= 7:
+    ] + [rel for _, rel, _ in published_assessment_docs(max_ch)]
+    if max_ch >= 7:
         extras.extend([
             "Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb",
             "Assessments/Final_Assignment_NepaliGPT/nepaligpt_tools.py",
@@ -502,12 +517,15 @@ def verify_assets() -> None:
         raise FileNotFoundError("Missing referenced site assets:\n" + "\n".join(missing))
 
 
-def build_index_html() -> str:
-    slides = published_slides()
-    labs = published_labs()
+def build_index_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = "", review_banner: bool = False) -> str:
+    slides = published_slides(max_ch)
+    labs = published_labs(max_ch)
+    qgroups = published_questions(max_ch)
+    q_short = sum(len(g["short"]) for g in qgroups)
+    q_long = sum(len(g["long"]) for g in qgroups)
     total_slides = sum(c[4] for c in slides)
-    ch_range = f"0–{MAX_PUBLISHED_CHAPTER}"
-    exam_range = f"1–{MAX_PUBLISHED_CHAPTER}"
+    ch_range = f"0–{max_ch}"
+    exam_range = f"1–{max_ch}"
 
     slide_cards = []
     for num, title, href, pptx, count, desc in slides:
@@ -518,9 +536,9 @@ def build_index_html() -> str:
   <h3>{escape(title)}</h3>
   <p>{escape(desc)}</p>
   <div class="actions">
-    <a class="btn btn-primary" href="{escape(href)}">Open Web Slides ↗</a>
-    <a class="btn btn-ghost" href="{escape(href)}?lecturer">Lecturer View</a>
-    <a class="btn btn-ghost" href="{escape(pptx)}" download>PPTX</a>
+    <a class="btn btn-primary" href="{asset_prefix}{escape(href)}">Open Web Slides ↗</a>
+    <a class="btn btn-ghost" href="{asset_prefix}{escape(href)}?lecturer">Lecturer View</a>
+    <a class="btn btn-ghost" href="{asset_prefix}{escape(pptx)}" download>PPTX</a>
   </div>
 </article>"""
         )
@@ -534,7 +552,7 @@ def build_index_html() -> str:
     for lab in labs:
         nb = lab["notebook"]
         extras_html = "".join(
-            f'<a class="btn btn-ghost" href="{escape(path)}" download>{escape(label)}</a>'
+            f'<a class="btn btn-ghost" href="{asset_prefix}{escape(path)}" download>{escape(label)}</a>'
             for label, path in lab["extras"]
         )
         lab_cards.append(
@@ -544,11 +562,18 @@ def build_index_html() -> str:
   <p>{escape(lab['desc'])}</p>
   <div class="actions">
     <a class="btn btn-colab colab-link" data-nb="{escape(nb)}" href="https://colab.research.google.com/github/{DEFAULT_GH_REPO}/blob/{DEFAULT_GH_BRANCH}/{escape(nb)}" target="_blank" rel="noopener">Open in Colab ↗</a>
-    <a class="btn btn-primary" href="{escape(nb)}" download>Download .ipynb</a>
+    <a class="btn btn-primary" href="{asset_prefix}{escape(nb)}" download>Download .ipynb</a>
     {extras_html}
   </div>
 </article>"""
         )
+
+    mode_label = "Full Review Preview (all Chapters 0–7)" if review_banner else f"Static course portal for GitHub Pages (currently published through <strong>Chapter {max_ch}</strong>)"
+    assess_desc = (
+        "Course Project Guide, NepaliGPT LoRA Final Assignment, Take-Home Task 1, 100-point Rubric, and Report Template."
+        if max_ch >= 7
+        else "Course Project Guide, Take-Home Task 1 (Chapters 2 &amp; 3), 100-point Lab Assessment Rubric, and Lab Report Template."
+    )
 
     return f"""<!doctype html>
 <html lang="en">
@@ -559,22 +584,28 @@ def build_index_html() -> str:
 <style>{COMMON_CSS}</style>
 </head>
 <body>
-{nav_bar("home")}
+{nav_bar("home", asset_prefix=asset_prefix, review_banner=review_banner)}
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">Pokhara University · NCIT BE Software Engineering · CMP 342</div>
     <h1>Artificial Intelligence &amp; Neural Network</h1>
-    <p class="lead">Static course portal for GitHub Pages (currently published through <strong>Chapter {MAX_PUBLISHED_CHAPTER}</strong>): interactive web lecture slides (Chapters {ch_range}), downloadable &amp; Google Colab–ready Jupyter labs, exam &amp; question-answering guides, and assessments.</p>
+    <p class="lead">{mode_label}: interactive web lecture slides (Chapters {ch_range}), downloadable &amp; Google Colab–ready Jupyter labs, Question Bank ({q_short} short + {q_long} long), exam guides, and assessments.</p>
     <div class="pills">
       <span class="pill">{len(slides)} Web Slide Decks ({total_slides} slides)</span>
       <span class="pill">{len(labs)} Lab &amp; Tutorial Notebooks</span>
+      <span class="pill">{q_short + q_long} Exam Questions (Ch {exam_range})</span>
       <span class="pill">One-Click Google Colab</span>
-      <span class="pill">Exam &amp; QA Guides (Ch {exam_range})</span>
       <span class="pill">Offline-First HTML</span>
     </div>
   </header>
 
   <section class="grid-3" aria-label="Quick portals">
+    <article class="card">
+      <div class="card-top"><span>Practice</span><span class="badge">{q_short} Short · {q_long} Long</span></div>
+      <h3>Question Bank (Ch {exam_range})</h3>
+      <p>Past-paper-style practice bank organized separately into <strong>Short Questions (2–5 marks)</strong> and <strong>Long Questions (7–10 marks)</strong> with expandable model answers and reconstructed exam tree diagrams.</p>
+      <div class="actions"><a class="btn btn-primary" href="question_bank.html">Open Question Bank ↗</a></div>
+    </article>
     <article class="card">
       <div class="card-top"><span>Exam Prep</span><span class="badge">Ch {exam_range}</span></div>
       <h3>Exam &amp; Question-Answering Guide</h3>
@@ -582,18 +613,13 @@ def build_index_html() -> str:
       <div class="actions"><a class="btn btn-primary" href="exam_guide.html">Open Exam Guide ↗</a></div>
     </article>
     <article class="card">
-      <div class="card-top"><span>Evaluation</span><span class="badge">Projects &amp; Rubrics</span></div>
-      <h3>Assessments &amp; Rubrics</h3>
-      <p>Course Project Guide, Take-Home Task 1 (Chapters 2 &amp; 3), 100-point Lab Assessment Rubric, and Lab Report Template.</p>
-      <div class="actions"><a class="btn btn-primary" href="assessments.html">View Assessments ↗</a></div>
-    </article>
-    <article class="card">
-      <div class="card-top"><span>Interactive Bonus</span><span class="badge">Sandbox</span></div>
-      <h3>RL Waiter Playground &amp; Syllabus</h3>
-      <p>Experiment with Q-learning rewards in the RL Waiter Playground, or inspect the official Pokhara University CMP 342 syllabus PDF.</p>
+      <div class="card-top"><span>Evaluation &amp; Bonus</span><span class="badge">Rubrics · Sandbox</span></div>
+      <h3>Assessments, Playground &amp; Syllabus</h3>
+      <p>{assess_desc}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="interactive_slides/rl_waiter_playground.html">RL Playground ↗</a>
-        <a class="btn btn-ghost" href="syllabus/AINN.pdf">Syllabus PDF</a>
+        <a class="btn btn-primary" href="assessments.html">Assessments ↗</a>
+        <a class="btn btn-ghost" href="{asset_prefix}interactive_slides/rl_waiter_playground.html">RL Playground</a>
+        <a class="btn btn-ghost" href="{asset_prefix}syllabus/AINN.pdf">Syllabus PDF</a>
       </div>
     </article>
   </section>
@@ -791,10 +817,9 @@ EXAM_CHAPTERS = [
 ]
 
 
-def build_exam_guide_html() -> str:
+def build_exam_guide_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = "", review_banner: bool = False) -> str:
     cards = []
-    exam_range = f"1–{MAX_PUBLISHED_CHAPTER}"
-    for item in published_exam_chapters():
+    for item in published_exam_chapters(max_ch):
         must = "".join(f"<li>{m}</li>" for m in item["must_know"])
         qas = "".join(
             f'<div class="callout"><strong>Q: {escape(q)}</strong><p style="margin:6px 0 0">{escape(a)}</p></div>'
@@ -823,12 +848,12 @@ def build_exam_guide_html() -> str:
 </style>
 </head>
 <body>
-{nav_bar("exam")}
+{nav_bar("exam", asset_prefix=asset_prefix, review_banner=review_banner)}
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">Pokhara University · CMP 342 Exam Preparation</div>
     <h1>Exam &amp; Question-Answering Guide</h1>
-    <p class="lead">How to structure high-scoring answers for 2-mark definitions, 5-mark algorithm traces &amp; derivations, and 10-mark system-design questions across Chapters 1–{MAX_PUBLISHED_CHAPTER}.</p>
+    <p class="lead">How to structure high-scoring answers for 2-mark definitions, 5-mark algorithm traces &amp; derivations, and 10-mark system-design questions across Chapters 1–{max_ch}.</p>
   </header>
 
   <section class="grid-3">
@@ -874,8 +899,8 @@ document.getElementById("exam-search").addEventListener("input", function() {{
 </html>"""
 
 
-def build_assessments_html() -> str:
-    docs = published_assessment_docs()
+def build_assessments_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = "", review_banner: bool = False) -> str:
+    docs = published_assessment_docs(max_ch)
     sections = []
     for idx, (title, rel_path, badge) in enumerate(docs):
         md_text = (COURSE_DIR / rel_path).read_text(encoding="utf-8")
@@ -885,16 +910,16 @@ def build_assessments_html() -> str:
             nb = "Assessments/Final_Assignment_NepaliGPT/NepaliGPT_Starter.ipynb"
             extra_btns = (
                 f'<a class="btn btn-colab colab-link" data-nb="{nb}" href="https://colab.research.google.com/github/{DEFAULT_GH_REPO}/blob/{DEFAULT_GH_BRANCH}/{nb}" target="_blank" rel="noopener">Open Starter in Colab ↗</a>'
-                f'<a class="btn btn-primary" href="{nb}" download>Starter .ipynb</a>'
-                '<a class="btn btn-ghost" href="Assessments/Final_Assignment_NepaliGPT/nepaligpt_tools.py" download>nepaligpt_tools.py</a>'
-                '<a class="btn btn-ghost" href="Assessments/Final_Assignment_NepaliGPT/requirements.txt" download>requirements.txt</a>'
+                f'<a class="btn btn-primary" href="{asset_prefix}{nb}" download>Starter .ipynb</a>'
+                f'<a class="btn btn-ghost" href="{asset_prefix}Assessments/Final_Assignment_NepaliGPT/nepaligpt_tools.py" download>nepaligpt_tools.py</a>'
+                f'<a class="btn btn-ghost" href="{asset_prefix}Assessments/Final_Assignment_NepaliGPT/requirements.txt" download>requirements.txt</a>'
             )
         sections.append(
             f"""<article class="card" id="doc-{idx}">
   <div class="card-top"><span>Assessment Document</span><span class="badge">{escape(badge)}</span></div>
   <h3>{escape(title)}</h3>
   <div class="actions">
-    <a class="btn btn-ghost" href="{escape(rel_path)}" download>Download Markdown (.md)</a>
+    <a class="btn btn-ghost" href="{asset_prefix}{escape(rel_path)}" download>Download Markdown (.md)</a>
     {extra_btns}
   </div>
   <details {"open" if idx < 2 else ""} style="margin-top:8px">
@@ -921,7 +946,7 @@ def build_assessments_html() -> str:
 </style>
 </head>
 <body>
-{nav_bar("assessments")}
+{nav_bar("assessments", asset_prefix=asset_prefix, review_banner=review_banner)}
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">Pokhara University · CMP 342 Evaluation</div>
@@ -944,37 +969,225 @@ def build_assessments_html() -> str:
 </html>"""
 
 
-def build_lecture_launcher_html() -> str:
+MINIMAX_PAST_TREE_SVG = """<svg viewBox="0 0 880 280" style="width:100%;max-width:860px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid #d8e3e8;border-radius:12px" role="img" aria-label="Pokhara University past-paper 14-leaf Minimax and Alpha-Beta tree">
+  <g stroke="#687b8f" stroke-width="2" fill="none">
+    <line x1="440" y1="36" x2="170" y2="98"/><line x1="440" y1="36" x2="450" y2="98"/><line x1="440" y1="36" x2="730" y2="98"/>
+    <line x1="170" y1="98" x2="105" y2="170"/><line x1="170" y1="98" x2="235" y2="170"/>
+    <line x1="450" y1="98" x2="355" y2="170"/><line x1="450" y1="98" x2="450" y2="170"/><line x1="450" y1="98" x2="545" y2="170"/>
+    <line x1="730" y1="98" x2="665" y2="170"/><line x1="730" y1="98" x2="795" y2="170"/>
+    <line x1="105" y1="170" x2="78" y2="238"/><line x1="105" y1="170" x2="132" y2="238"/>
+    <line x1="235" y1="170" x2="208" y2="238"/><line x1="235" y1="170" x2="262" y2="238"/>
+    <line x1="355" y1="170" x2="328" y2="238"/><line x1="355" y1="170" x2="382" y2="238"/>
+    <line x1="450" y1="170" x2="423" y2="238"/><line x1="450" y1="170" x2="477" y2="238"/>
+    <line x1="545" y1="170" x2="518" y2="238"/><line x1="545" y1="170" x2="572" y2="238"/>
+    <line x1="665" y1="170" x2="638" y2="238"/><line x1="665" y1="170" x2="692" y2="238"/>
+    <line x1="795" y1="170" x2="768" y2="238"/><line x1="795" y1="170" x2="822" y2="238"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#17263a">
+    <text x="16" y="40">MAX</text><text x="16" y="103">MIN</text><text x="16" y="175">MAX</text><text x="16" y="243">Leaves</text>
+  </g>
+  <g fill="#196861"><circle cx="440" cy="36" r="8"/><circle cx="105" cy="170" r="7"/><circle cx="235" cy="170" r="7"/><circle cx="355" cy="170" r="7"/><circle cx="450" cy="170" r="7"/><circle cx="545" cy="170" r="7"/><circle cx="665" cy="170" r="7"/><circle cx="795" cy="170" r="7"/></g>
+  <g fill="#b86b09"><circle cx="170" cy="98" r="8"/><circle cx="450" cy="98" r="8"/><circle cx="730" cy="98" r="8"/></g>
+  <g font-family="ui-monospace,monospace" font-weight="800" font-size="15" text-anchor="middle" fill="#17263a">
+    <text x="78" y="260">5</text><text x="132" y="260">2</text>
+    <text x="208" y="260">7</text><text x="262" y="260">2</text>
+    <text x="328" y="260">2</text><text x="382" y="260">1</text>
+    <text x="423" y="260">8</text><text x="477" y="260">2</text>
+    <text x="518" y="260">6</text><text x="572" y="260">3</text>
+    <text x="638" y="260">5</text><text x="692" y="260">1</text>
+    <text x="768" y="260">4</text><text x="822" y="260">3</text>
+  </g>
+</svg>"""
+
+
+def build_question_bank_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = "", review_banner: bool = False) -> str:
+    groups = published_questions(max_ch)
+    total_short = sum(len(g["short"]) for g in groups)
+    total_long = sum(len(g["long"]) for g in groups)
+    ch_buttons = '<button type="button" class="filter-btn active" data-ch="all">All Chapters</button>' + "".join(
+        f'<button type="button" class="filter-btn" data-ch="{g["chapter"]}">Chapter {g["chapter"]} ({len(g["short"])+len(g["long"])})</button>'
+        for g in groups
+    )
+    sections_html = []
+    for g in groups:
+        short_items = "".join(
+            f"""<article class="q-item q-short" data-ch="{g['chapter']}" data-kind="short">
+  <div class="q-head"><span class="q-num">Ch {g['chapter']} · S{i}</span><span class="badge">{escape(marks)}</span></div>
+  <p class="q-text">{escape(q)}</p>
+  <details class="q-ans"><summary>Show model answer / key points</summary><p>{escape(ans)}</p></details>
+</article>"""
+            for i, (q, marks, ans) in enumerate(g["short"], 1)
+        )
+        long_items = "".join(
+            f"""<article class="q-item q-long" data-ch="{g['chapter']}" data-kind="long">
+  <div class="q-head"><span class="q-num">Ch {g['chapter']} · L{i}</span><span class="badge badge-long">{escape(marks)}</span></div>
+  <p class="q-text">{escape(q)}</p>
+  <details class="q-ans"><summary>Show solution outline</summary><p>{escape(ans)}</p></details>
+</article>"""
+            for i, (q, marks, ans) in enumerate(g["long"], 1)
+        )
+        sections_html.append(
+            f"""<section class="ch-bank" data-ch="{g['chapter']}">
+  <div class="sec-head">
+    <h2>{escape(g['title'])}</h2>
+    <p>{len(g['short'])} Short + {len(g['long'])} Long = <strong>{len(g['short'])+len(g['long'])} questions</strong></p>
+  </div>
+  <div class="q-group" data-kind="short">
+    <h3 class="q-subheading">Short Questions (2–5 marks)</h3>
+    <div class="q-list">{short_items}</div>
+  </div>
+  <div class="q-group" data-kind="long">
+    <h3 class="q-subheading long">Long Questions (7–10 marks)</h3>
+    <div class="q-list">{long_items}</div>
+  </div>
+</section>"""
+        )
+
+    ocr_card = ""
+    if review_banner:
+        ocr_card = f"""<section class="card" style="margin:24px 0">
+  <div class="card-top"><span>OCR Past-Paper Archive</span><span class="badge">19 Scanned Pages</span></div>
+  <h3>Extracted Pokhara University Old Questions (2023–2026)</h3>
+  <p>All 19 scanned exam pages from <code>old questions/</code> have been OCR-transcribed with tables, formulas, and Mermaid/ASCII diagrams into Markdown.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{asset_prefix}old%20questions/EXTRACTED_OLD_QUESTIONS.md" download>Download EXTRACTED_OLD_QUESTIONS.md</a>
+  </div>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Preview reconstructed 14-leaf Minimax / Alpha–Beta Tree (Spring 2023 &amp; 2026)</summary>{MINIMAX_PAST_TREE_SVG}</details>
+</section>"""
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 · Question Bank (Ch 1–{max_ch}) · NCIT</title>
+<style>{COMMON_CSS}
+.q-subheading{{margin:16px 0 10px;padding:7px 12px;background:#e8f3f1;border-left:4px solid var(--teal);border-radius:8px;font-size:1.05rem;color:var(--teal-dark)}}
+.q-subheading.long{{background:#fff6e5;border-left-color:var(--amber);color:#7c4700}}
+.q-list{{display:grid;gap:10px}}
+.q-item{{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}}
+.q-head{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}}
+.q-num{{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#576a7d}}
+.badge-long{{background:#fff0d4;color:#8a4f00}}
+.q-text{{margin:0;font-weight:600;color:var(--ink)}}
+.q-ans{{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}}
+.q-ans summary{{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--teal)}}
+.q-ans p{{margin:6px 0 0;color:#33475b;font-size:.94rem}}
+.search-input{{padding:8px 12px;border:1px solid #bfd0db;border-radius:9px;font-size:.95rem;min-width:220px;flex:1}}
+</style>
+</head>
+<body>
+{nav_bar("qbank", asset_prefix=asset_prefix, review_banner=review_banner)}
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Pokhara University · CMP 342 Practice Bank</div>
+    <h1>Question Bank — Short &amp; Long Questions</h1>
+    <p class="lead"><strong>{total_short + total_long} exam-style practice questions</strong> modeled on Pokhara University past papers (2023–2026) across Chapters 1–{max_ch}: <strong>{total_short} Short Questions</strong> and <strong>{total_long} Long Questions</strong>, separated cleanly for focused revision.</p>
+  </header>
+
+  {ocr_card}
+
+  <div class="toolbar">
+    <div class="filter-pills" id="ch-filters">{ch_buttons}</div>
+    <div class="filter-pills" id="kind-filters">
+      <button type="button" class="filter-btn active" data-kind="all">Short + Long</button>
+      <button type="button" class="filter-btn" data-kind="short">Short Only ({total_short})</button>
+      <button type="button" class="filter-btn" data-kind="long">Long Only ({total_long})</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions (e.g., water jug, Bayes, alpha-beta, CNN, PEAS)...">
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn btn-ghost" id="expand-all">Show All Answers</button>
+      <button type="button" class="btn btn-ghost" id="collapse-all">Hide All</button>
+    </div>
+  </div>
+
+  {"".join(sections_html)}
+</main>
+<footer class="wrap">CMP 342 · NCIT BE Software Engineering · <a href="index.html">Back to Course Hub</a></footer>
+<script>
+(function(){{
+  let curCh = "all", curKind = "all";
+  const searchEl = document.getElementById("q-search");
+  function apply() {{
+    const q = searchEl.value.trim().toLowerCase();
+    document.querySelectorAll(".ch-bank").forEach(sec => {{
+      const chMatch = curCh === "all" || sec.dataset.ch === curCh;
+      let anyVisible = false;
+      sec.querySelectorAll(".q-group").forEach(grp => {{
+        const kMatch = curKind === "all" || grp.dataset.kind === curKind;
+        let grpAny = false;
+        grp.querySelectorAll(".q-item").forEach(item => {{
+          const show = chMatch && kMatch && (!q || item.textContent.toLowerCase().includes(q));
+          item.style.display = show ? "" : "none";
+          if (show) {{ grpAny = true; anyVisible = true; }}
+        }});
+        grp.style.display = grpAny ? "" : "none";
+      }});
+      sec.style.display = anyVisible ? "" : "none";
+    }});
+  }}
+  document.querySelectorAll("#ch-filters .filter-btn").forEach(b => b.addEventListener("click", () => {{
+    document.querySelectorAll("#ch-filters .filter-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); curCh = b.dataset.ch; apply();
+  }}));
+  document.querySelectorAll("#kind-filters .filter-btn").forEach(b => b.addEventListener("click", () => {{
+    document.querySelectorAll("#kind-filters .filter-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); curKind = b.dataset.kind; apply();
+  }}));
+  searchEl.addEventListener("input", apply);
+  document.getElementById("expand-all").addEventListener("click", () => document.querySelectorAll("details.q-ans").forEach(d => d.open = true));
+  document.getElementById("collapse-all").addEventListener("click", () => document.querySelectorAll("details.q-ans").forEach(d => d.open = false));
+}})();
+</script>
+</body>
+</html>"""
+
+
+def build_lecture_launcher_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = "") -> str:
     cards = []
-    for num, title, href, pptx, count, desc in published_slides():
+    for num, title, href, pptx, count, desc in published_slides(max_ch):
         cards.append(
             f"""<article class="chapter-card">
   <div class="card-top"><span>CHAPTER {escape(num.upper())}</span><span>{count} slides</span></div>
   <h2>{escape(title)}</h2><p>{escape(desc)}</p>
-  <div class="card-links"><a class="launch" href="{escape(href)}">Explore chapter <span>↗</span></a><a class="download" href="{escape(pptx)}">PowerPoint deck</a></div>
+  <div class="card-links"><a class="launch" href="{asset_prefix}{escape(href)}">Explore chapter <span>↗</span></a><a class="download" href="{asset_prefix}{escape(pptx)}">PowerPoint deck</a></div>
 </article>"""
         )
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CMP 342 • Interactive chapters (0–{MAX_PUBLISHED_CHAPTER})</title><style>
+<title>CMP 342 • Interactive chapters (0–{max_ch})</title><style>
 :root{{--ink:#17263a;--muted:#5e6f80;--teal:#206962;--line:#dce5e8;--paper:#f4f7f7}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}}
 header,main,footer{{width:min(1120px,calc(100% - 36px));margin:auto}}header{{padding:56px 0 28px}}.eyebrow{{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}}h1{{font-size:clamp(2rem,5vw,3.8rem);line-height:1.03;letter-spacing:-.04em;margin:12px 0 18px;max-width:850px}}header p{{max-width:760px;color:var(--muted);font-size:1.12rem}}.feature-row{{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}}.feature{{border:1px solid #c9dedb;background:#ffffffa8;padding:8px 12px;border-radius:999px;color:#285d59;font-size:.88rem}}
 .chapter-grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px 0 40px}}.chapter-card{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 32px #223a4c0c;display:flex;flex-direction:column;min-height:230px}}.chapter-card:hover{{border-color:#9fc8c2;transform:translateY(-2px);transition:transform .18s,border-color .18s}}.card-top{{display:flex;justify-content:space-between;color:#738395;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:750}}.chapter-card h2{{font-size:1.35rem;line-height:1.2;margin:20px 0 7px}}.chapter-card p{{color:var(--muted);margin:0 0 20px;flex:1}}.card-links{{display:flex;justify-content:space-between;align-items:center;gap:12px}}.launch{{text-decoration:none;background:var(--teal);color:white;padding:10px 14px;border-radius:9px;font-weight:700}}.launch:hover{{background:#154f49}}.download{{color:#577081;font-size:.9rem}}footer{{border-top:1px solid var(--line);padding:18px 0 36px;color:var(--muted);font-size:.9rem}}
 @media(max-width:700px){{.chapter-grid{{grid-template-columns:1fr}}header{{padding-top:36px}}.chapter-card{{min-height:0}}}}
-</style></head><body><header><div class="eyebrow">NCIT · BE Software Engineering · CMP 342</div><h1>Artificial Intelligence, one interactive chapter at a time.</h1><p>Choose a chapter (0–{MAX_PUBLISHED_CHAPTER}) to explore its lecture slides in a focused presentation view, or return to the <a href="index.html">main course hub</a> for labs, exam guides, and assessments.</p><div class="feature-row"><span class="feature">Standalone chapter pages</span><span class="feature">Keyboard slide controls</span><span class="feature">Depth reading per slide</span><span class="feature">Interactive demos</span></div></header>
+</style></head><body><header><div class="eyebrow">NCIT · BE Software Engineering · CMP 342</div><h1>Artificial Intelligence, one interactive chapter at a time.</h1><p>Choose a chapter (0–{max_ch}) to explore its lecture slides in a focused presentation view, or return to the <a href="index.html">main course hub</a> for labs, question bank, exam guides, and assessments.</p><div class="feature-row"><span class="feature">Standalone chapter pages</span><span class="feature">Keyboard slide controls</span><span class="feature">Depth reading per slide</span><span class="feature">Interactive demos</span></div></header>
 <main><section class="chapter-grid" aria-label="Course chapters">{"".join(cards)}</section></main>
 <footer>Open a chapter, then use ← / → to move between slides. Press F for focus mode. Demos run locally in your browser and need no external services.</footer></body></html>"""
 
 
+def write_site(out_dir: Path, max_ch: int, asset_prefix: str = "", review_banner: bool = False) -> None:
+    verify_assets(max_ch)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(build_index_html(max_ch, asset_prefix, review_banner), encoding="utf-8")
+    (out_dir / "question_bank.html").write_text(build_question_bank_html(max_ch, asset_prefix, review_banner), encoding="utf-8")
+    (out_dir / "exam_guide.html").write_text(build_exam_guide_html(max_ch, asset_prefix, review_banner), encoding="utf-8")
+    (out_dir / "assessments.html").write_text(build_assessments_html(max_ch, asset_prefix, review_banner), encoding="utf-8")
+    (out_dir / "lecture_slides.html").write_text(build_lecture_launcher_html(max_ch, asset_prefix), encoding="utf-8")
+
+
 def main() -> None:
-    verify_assets()
-    (COURSE_DIR / "index.html").write_text(build_index_html(), encoding="utf-8")
-    (COURSE_DIR / "exam_guide.html").write_text(build_exam_guide_html(), encoding="utf-8")
-    (COURSE_DIR / "assessments.html").write_text(build_assessments_html(), encoding="utf-8")
-    (COURSE_DIR / "lecture_slides.html").write_text(build_lecture_launcher_html(), encoding="utf-8")
+    # 1. Public GitHub Pages site at repo root (Chapters 0–3)
+    write_site(COURSE_DIR, MAX_PUBLISHED_CHAPTER, asset_prefix="", review_banner=False)
     (COURSE_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Generated static site (Chapters 0–{MAX_PUBLISHED_CHAPTER}): index.html, exam_guide.html, assessments.html, lecture_slides.html, .nojekyll")
+    # 2. Local all-chapters review site under review/ (Chapters 0–7, gitignored)
+    write_site(COURSE_DIR / "review", max_ch=7, asset_prefix="../", review_banner=True)
+    print(
+        f"Generated public site (Ch 0–{MAX_PUBLISHED_CHAPTER}) at root "
+        f"and full review site (Ch 0–7) at review/"
+    )
 
 
 if __name__ == "__main__":

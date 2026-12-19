@@ -23,15 +23,25 @@
     let over;
     let view;
     let picked = null;
-    let shown = chances;
+    let shown = true;
     let prior = 0.2;
     let log;
     let walking = [];
     const auto = U.ticker();
 
     root.innerHTML = `
+      <div class="k4-takeaway" data-y="goal"></div>
       <div class="k4-yard-cols">
-        <div class="k4-night"><svg viewBox="0 0 ${PAD + N * S + 6} ${N * S + 34}" role="group" aria-label="Courtyard with 25 squares" data-y="svg"></svg></div>
+        <div class="k4-night">
+          <svg viewBox="0 0 ${PAD + N * S + 6} ${N * S + 34}" role="group" aria-label="Courtyard with 25 squares" data-y="svg"></svg>
+          <div class="k4-legend" aria-label="Map legend">
+            <span><i class="k4-sw been"></i>Visited (quiet)</span>
+            <span><i class="k4-sw loud">≈</i>Hears water nearby</span>
+            <span><i class="k4-sw safe">✓</i>Proved safe</span>
+            <span><i class="k4-sw drain">✕</i>Proved open drain</span>
+            <span><i class="k4-sw unk">?</i>Unknown (no proof)</span>
+          </div>
+        </div>
         <div class="k4-side">
           <p class="k4-say" data-y="say" aria-live="polite"></p>
           <div class="c2-toolbar">
@@ -41,13 +51,13 @@
           </div>
           <div class="c2-toolbar">
             ${YARDS.map((y, i) => `<button type="button" data-yard="${i}">${y.name}</button>`).join("")}
-            <label class="c2-check k4-big"><input type="checkbox" data-y="show" ${shown ? "checked" : ""}> ${chances ? "Show the chances" : "Show what can be proved"}</label>
+            <label class="c2-check k4-big"><input type="checkbox" data-y="show" ${shown ? "checked" : ""}> ${chances ? "Show drain chances (%)" : "Show proved logic"}</label>
           </div>
-          ${chances ? `<label class="c2-slider k4-big">Open drains in a courtyard<input type="range" min="5" max="50" step="5" value="20" data-y="prior"><output data-y="prior-out">20%</output></label>` : ""}
-          <div class="k4-maps"><b data-y="maps"></b><span>different maps still fit what the robot heard</span></div>
+          ${chances ? `<label class="c2-slider k4-big">Prior chance a drain is open<input type="range" min="5" max="50" step="5" value="20" data-y="prior"><output data-y="prior-out">20%</output></label>` : ""}
+          <div class="k4-maps"><b data-y="maps"></b><span>possible maps still match every clue heard so far</span></div>
           <div class="k4-why" data-y="why"></div>
-          <details class="c2-experiments" ${chances ? "" : "open"}><summary>The rules the robot was given</summary>
-            <ol><li>On a square next to an open drain, the robot hears water. Next to means left, right, above or below.</li><li>If it hears nothing, no square next to it is an open drain.</li><li>The gate (A1) and the library (E5) have no open drain.</li></ol></details>
+          <details class="c2-experiments" ${chances ? "" : "open"}><summary>The 3 rules (like Sherlock AI's case rules)</summary>
+            <ol><li>If a square is <strong>next to an open drain</strong> (up, down, left, right), the robot <strong>hears water (≈)</strong>.</li><li>If it hears <strong>nothing</strong>, all squares next to it are <strong>proved safe (✓)</strong>.</li><li>The gate (<strong>A1</strong>) and the library (<strong>E5</strong>) never have an open drain.</li></ol></details>
         </div>
       </div>`;
     const $ = n => U.q(root, `[data-y="${n}"]`);
@@ -98,6 +108,23 @@
       $("step").disabled = $("auto").disabled = !!over;
       $("auto").textContent = auto.running ? "❚❚ Pause" : "▶ Robot goes alone";
       U.qa(root, "[data-yard]").forEach(b => b.classList.toggle("selected", Number(b.dataset.yard) === yard));
+      const goalEl = $("goal");
+      const stuckLogic = !chances && !over && L.nextSafe(visited, at, view) === null;
+      if (over === "home") {
+        goalEl.className = "k4-takeaway solved";
+        goalEl.innerHTML = chances
+          ? "<strong>Conclusion (§4.2 Probability):</strong> Pure logic got stuck, so the robot scored every unknown square by counting matching maps — and chose the lowest risk to reach the library."
+          : "<strong>Conclusion (§4.1 Logic succeeds):</strong> Without ever seeing a drain, combining <strong>clues + rules</strong> eliminated millions of impossible maps and <em>proved</em> a safe path to E5. Now click <strong>Courtyard 2</strong> to see where pure logic hits a wall!";
+      } else if (stuckLogic) {
+        goalEl.className = "k4-takeaway stuck";
+        goalEl.innerHTML = `<strong>That's the key lesson — why Chapter 4 needs TWO tools!</strong> Logic refuses to guess: with <strong>${view.maps.toLocaleString("en-US")}</strong> possible maps still matching the clues, <em>no</em> reachable square is 100% proved safe. Logic honestly stops at <strong>Unknown (?)</strong>. In <strong>§4.2 (Probability)</strong> we return to this exact courtyard and score each <code>?</code> square with a percentage risk.`;
+      } else if (chances) {
+        goalEl.className = "k4-takeaway";
+        goalEl.innerHTML = "<strong>Why we are back here (§4.2 Probability):</strong> Logic proved everything it could, then stopped at <strong>?</strong>. Now each unknown square shows its probability of being an open drain across the matching maps — so the robot picks the <strong>smallest risk</strong>.";
+      } else {
+        goalEl.className = "k4-takeaway";
+        goalEl.innerHTML = "<strong>What this proves (like Sherlock AI at a crime scene):</strong> You don't need to <em>see</em> hidden facts to know them. Each clue eliminates impossible maps. <strong>Courtyard 1</strong> shows logic <em>proving</em> safe squares (<code>✓</code>) and drains (<code>✕</code>). <strong>Courtyard 2</strong> shows where logic gets <em>stuck at Unknown</em> (<code>?</code>) — motivating Probability in §4.2.";
+      }
     };
     const enter = (k, how) => {
       if (over || visited.has(k) || !view.cells[k] || !view.cells[k].frontier) return;
@@ -145,7 +172,7 @@
       at = L.START;
       over = null;
       picked = null;
-      log = `The robot stands at the gate, A1, and hears ${visited.get(0) ? "<b>water</b>" : "<b>nothing</b>"}. Which squares are safe? Click one next to it.`;
+      log = `The robot stands at <strong>A1</strong> and hears ${visited.get(0) ? "<b>water (≈)</b>" : "<b>nothing</b>"}, proving <strong>A2 and B1 are safe (✓)</strong>. Press <strong>“One proved step”</strong> or click a square with an amber border.`;
       view = L.yard(visited, prior);
       if (chances && yard === 1) {
         for (let k = L.nextSafe(visited, at, view); k !== null && k !== L.GOAL; k = L.nextSafe(visited, at, view)) {

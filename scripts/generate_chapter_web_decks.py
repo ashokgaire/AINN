@@ -8,6 +8,7 @@ from pptx import Presentation
 from chapter2_deck import build_chapter2_slides, chapter2_assets
 from chapter3_deck import build_chapter3_slides, chapter3_assets
 from chapter4_deck import build_chapter4_slides, chapter4_assets
+from chapter5_deck import build_chapter5_slides, chapter5_assets
 from depth_reading import CSS as READING_CSS, SCRIPT as READING_SCRIPT, apply_reading
 
 
@@ -62,7 +63,7 @@ DECKS = [
         "file": "lectures/05_Expert_Systems/CMP342_Chapter5_Expert_Systems.pptx",
         "title": "Chapter 5 • Expert Systems",
         "short_title": "Expert Systems",
-        "description": "See how a small rule base can guide bounded troubleshooting.",
+        "description": "Build DocByte, NCIT's help-desk expert system, across 6 interactive experiments: MYCIN CFs, architecture X-ray, 5 representations, forward/backward chaining & CBR.",
     },
     {
         "key": "chapter-6",
@@ -2229,6 +2230,10 @@ def main():
             # Chapter 4 is authored directly in chapter4_deck.py.
             slides = build_chapter4_slides()
             extra_css, extra_script = chapter4_assets()
+        elif chapter["key"] == "chapter-5":
+            # Chapter 5 is authored directly in chapter5_deck.py.
+            slides = build_chapter5_slides()
+            extra_css, extra_script = chapter5_assets()
         else:
             source = COURSE_DIR / chapter["file"]
             if not source.is_file():

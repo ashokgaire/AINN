@@ -26,7 +26,7 @@ import re
 import sys
 from html import escape
 
-MODULES = {"chapter-0": "ch0", "chapter-2": "ch2", "chapter-3": "ch3", "chapter-4": "ch4"}
+MODULES = {"chapter-0": "ch0", "chapter-2": "ch2", "chapter-3": "ch3", "chapter-4": "ch4", "chapter-5": "ch5"}
 
 
 def _inline(text):

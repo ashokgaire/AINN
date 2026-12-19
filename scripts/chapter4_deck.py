@@ -527,7 +527,7 @@ def build_chapter4_slides():
     ))
 
     add("Opening mission • Which square is safe?", sim("k4-yard",
-        "It is a monsoon night. Some drain covers are open, and nobody can see them. Bring the parcel from the gate (A1) to the library (E5)."), note(
+        "<strong>Think of this like Sherlock AI with hidden clues (like Minesweeper):</strong> the robot can't <em>see</em> open drains on a monsoon night — it can only hear water next door. Watch how <strong>clues + rules</strong> shrink 8+ million possible worlds into <strong>Proved Safe (✓)</strong>, <strong>Proved Drain (✕)</strong>, and <strong>Unknown (?)</strong>."), note(
         "It is a monsoon night in the courtyard. Some drain covers are gone, and the light is off. Our robot must bring a parcel to the library. It can not see an open drain, but it can hear the water when a drain beside it is open.\n\nFirst you play without help. The robot stands at A1 and hears nothing. Which squares are safe, and why? Say the reason, not only the square.\n\nNow I switch on “Show what can be proved”. Green squares are proved safe. Red ones are proved open. A question mark means: the robot does not know. Look at the number of maps. Before the first step there are more than eight million possible courtyards. The silence at A1 already leaves only two million, and every new sound removes more of them. This is what reasoning does: it removes worlds that can not be true.",
         "A network engineer finds a broken cable in the same way. Nobody sees the cable, but each computer that still answers excludes some places.",
         "The game Minesweeper. You never see the mine, but the numbers around it leave only one place for it.",
