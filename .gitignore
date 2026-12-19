@@ -1,22 +1,8 @@
 # Keep solutions and temporary backups private / out of GitHub Pages
-lab_solutions/
 archive/
 review/
 
 # Temporarily held back from the web (currently published: Chapters 0–3)
-interactive_slides/chapter_04_*.html
-interactive_slides/chapter_05_*.html
-interactive_slides/chapter_06_*.html
-interactive_slides/chapter_07_*.html
-lectures/04_Knowledge_Representation_and_Reasoning/
-lectures/05_Expert_Systems/
-lectures/06_Artificial_Neural_Networks/
-lectures/07_Deep_Learning/
-labs/04_Knowledge_Representation_and_Reasoning/
-labs/05_Expert_Systems/
-labs/06_Artificial_Neural_Networks/
-labs/07_Deep_Learning/
-Assessments/Final_Assignment_NepaliGPT/
 
 # Python & Jupyter caches
 __pycache__/

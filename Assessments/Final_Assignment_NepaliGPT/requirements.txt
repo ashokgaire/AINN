@@ -1,0 +1,8 @@
+# Packages for NepaliGPT_Starter.ipynb on your own computer (Google Colab and Kaggle already have them)
+# Install: python -m pip install -r requirements.txt
+# torch is a large download: install the CUDA build that matches your GPU from https://pytorch.org first.
+notebook
+torch>=2.4
+transformers>=4.45
+huggingface_hub
+pyarrow

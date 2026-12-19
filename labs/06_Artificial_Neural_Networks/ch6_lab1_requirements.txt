@@ -1,0 +1,4 @@
+# Packages for Lab_01_Neural_Networks_from_Scratch.ipynb on your own computer (not needed in Google Colab)
+# Install: python -m pip install -r ch6_lab1_requirements.txt
+notebook
+numpy

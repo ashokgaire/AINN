@@ -1,0 +1,6 @@
+# Packages for Lab_02_RNN_LSTM_Server_Load_Forecasting.ipynb on your own computer (not needed in Google Colab)
+# Install: python -m pip install -r ch7_lab2_requirements.txt
+# PyTorch (torch) is a large download. Install it before the class, or use Google Colab.
+notebook
+numpy
+torch
