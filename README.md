@@ -7,11 +7,14 @@
 
 ## Live Course Website (GitHub Pages)
 
-> **Currently published on the web:** Chapters **0–3** (Chapters 4–7 are kept locally and will be published progressively).
+> **Currently published on the web:** Chapters **0–3** (set by `MAX_PUBLISHED_CHAPTER` in `.env`; later chapters are released as they are taught).
 
 - **Course Hub:** [https://ashokgaire.github.io/Slides/](https://ashokgaire.github.io/Slides/)
-- **Lecture Slides (Ch 0–3):** [https://ashokgaire.github.io/Slides/#slides](https://ashokgaire.github.io/Slides/#slides)
+- **Lecture Slides (Ch 0–3):** [https://ashokgaire.github.io/Slides/#chapters](https://ashokgaire.github.io/Slides/#chapters)
 - **Labs & Tutorials (Download + Google Colab):** [https://ashokgaire.github.io/Slides/#labs](https://ashokgaire.github.io/Slides/#labs)
+- **Search everything (slides, readings, past papers, questions, labs):** [https://ashokgaire.github.io/Slides/search.html](https://ashokgaire.github.io/Slides/search.html) — or press `/` on any page
+- **Past Papers, Answered (Pokhara University 2023–2026):** [https://ashokgaire.github.io/Slides/past_papers.html](https://ashokgaire.github.io/Slides/past_papers.html)
+- **Question Bank:** [https://ashokgaire.github.io/Slides/question_bank.html](https://ashokgaire.github.io/Slides/question_bank.html)
 - **Exam & Question-Answering Guide (Ch 1–3):** [https://ashokgaire.github.io/Slides/exam_guide.html](https://ashokgaire.github.io/Slides/exam_guide.html)
 - **Assessments & Rubrics:** [https://ashokgaire.github.io/Slides/assessments.html](https://ashokgaire.github.io/Slides/assessments.html)
 - **Minimal Slide Launcher:** [https://ashokgaire.github.io/Slides/lecture_slides.html](https://ashokgaire.github.io/Slides/lecture_slides.html)
@@ -148,6 +151,38 @@ One lab per family of algorithms, one part per algorithm. Students write every f
 | `focused_labs/build.py run` | also runs every notebook: the solutions are saved with their outputs, the student notebooks are checked for errors (needs IPython, and numpy, torch and scikit-learn for Chapters 6–7). `build.py run ch7` builds only Chapter 7 |
 | `chapters3to7_labs.py` | the builder of the archived first versions; its entries are commented out |
 | `chapters3to7_labs_art.py` | draws the infographics (needs Chrome or Chromium, and Pillow) |
+
+## Course website, search and past papers
+
+Build order, from `scripts/` (plain `python3` works; the decks need `python-pptx`):
+
+```bash
+python3 generate_chapter_web_decks.py   # interactive_slides/*.html (all chapters)
+python3 generate_static_site.py         # site pages + search index, run AFTER the decks
+python3 check_exam_numbers.py           # recomputes every number quoted in worked answers
+```
+
+**Releasing chapters as you teach.** The number of chapters students can see is set in `.env` at the repository root:
+
+```
+MAX_PUBLISHED_CHAPTER=3
+```
+
+With `MAX_PUBLISHED_CHAPTER=4` the public site shows Chapters 0 (orientation) to 4: their slides, labs, question bank, past-paper questions, exam guide, assessments and search results. To release the next chapter, change the number and rebuild:
+
+```bash
+cd scripts
+python3 generate_static_site.py
+```
+
+A value set in the shell overrides `.env` for one build, e.g. `MAX_PUBLISHED_CHAPTER=5 python3 generate_static_site.py`. `generate_static_site.py` also writes a full preview of every chapter to `review/` (git-ignored; open `review/index.html`). The deck generator reads the same setting for `lecture_slides.html`.
+
+**Student submissions.** The Submit page (`submit.html`) and the Submit buttons on lab cards and assessments open a Google Form owned by the lecturer's NCIT account. The form accepts NCIT accounts only, logs each submission to a Google Sheet, stores the files in Drive and emails each one to the lecturer with the files attached, plus a receipt to the student. The form is created by `scripts/submission_form.gs` (paste it into script.google.com and run `setup()`). Its prefill link is `SUBMISSION_FORM_PREFILL` in `.env`; leave it empty to hide all Submit buttons.
+
+- **Search** (`search.html`, plus a quick-search panel on every page under `/` or Ctrl+K) runs entirely in the browser, so it works offline and on GitHub Pages. `scripts/build_search_index.py` writes `search_index.js` with every slide (including its depth reading, never the lecturer notes), past-paper question and answer, question-bank item, exam-guide entry, lab notebook and assessment section. `assets/cmp342-search.js` ranks with BM25 (title, tags and text weighted), a light stemmer, abbreviations (`cnn`, `a*`, `fopl`, `bfs` ...), prefix and typo-tolerant matching with "did you mean", phrases (`"water jug"`), exclusions (`-word`), `OR`, filters (`ch:3`, `type:past`, `year:2025`) and facet counts. A result opens the exact slide or answer with the words highlighted.
+- **Slide links:** every deck slide has its own address (`chapter_06_...html#34`); `?q=word` highlights the word on the slide; `/` inside a deck searches that chapter.
+- **Past papers** (`past_papers.html`) come from `scripts/past_papers_data.py`: all questions of the nine CMP 342 papers in `old questions/`, merged when a question returns, with where and how often each was asked, a marks-per-chapter table and a model answer for each.
+- **Chapters 6 and 7** are built from `scripts/chapter6_deck.py` / `chapter7_deck.py`, with the hand-worked past-paper slides and the teaching order in `chapter6_refine.py` / `chapter7_refine.py`.
 
 ## Folder convention
 

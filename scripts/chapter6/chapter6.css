@@ -1,0 +1,19 @@
+/* Chapter 6: Artificial Neural Networks (BugNet — the NCIT help desk learns from data).
+   Base layout reuses chapter2.css (c2-*) and chapter5.css (k5-*); only chapter-specific
+   pieces live here. */
+.k6-triage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:10px 0}
+.k6-triage-card{background:#fff;border:1px solid #dbe5ed;border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px #24374a08;transition:border-color .2s,background .2s}
+.k6-triage-card.k6-good{border-color:#59aa93;background:#f2fbf7}
+.k6-triage-card.k6-bad{border-color:#dd806e;background:#fdf3f0}
+.k6-triage-task{font-weight:750;color:#21374e;margin:0 0 8px;font-size:.92rem}
+.k6-triage-why{font-size:.84rem;color:#435a70;margin:8px 0 0;border-top:1px dashed #dce5ee;padding-top:7px}
+.k6-plot{display:block;width:100%;max-width:380px;height:auto;margin:6px auto}
+.k6-curve{display:block;width:100%;height:auto;background:#fff;border:1px solid #d5e2eb;border-radius:10px;margin:6px 0}
+.k6-weight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:8px 0}
+.k6-weight-chip{display:flex;justify-content:space-between;gap:6px;padding:5px 9px;border:1px solid #dce6ee;border-radius:8px;background:#fafcfe;font:12.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#2c435a}
+.k6-weight-chip b{color:#087f8c}
+.k6-arena{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:760px){.k6-arena{grid-template-columns:1fr}}
+.k6-story{background:linear-gradient(135deg,#eef7f5,#f4f8fc);border:1px solid #c1ded8;border-left:5px solid #137368;border-radius:14px;padding:15px 19px;margin:10px 0}
+.k6-quote{background:#fff;border:1px dashed #c9d8e4;border-radius:12px;padding:13px 17px;margin:12px 0;font-size:.95rem;color:#33475c}
+.k6-quote strong{color:#137368}

@@ -1,0 +1,33 @@
+/* Chapter 7: Deep Learning (CNN digit vision + RNN/LSTM server-load forecasting).
+   Base layout reuses chapter2.css (c2-*) and chapter5.css (k5-*); chapter-specific pieces here. */
+.k7-conv-host{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:center;margin:10px 0}
+.k7-gridwrap{display:grid;gap:6px;justify-items:center}
+.k7-grid{display:grid;gap:2px;background:#fff;border:1px solid #d5e2eb;border-radius:8px;padding:4px}
+.k7-cell{width:26px;height:26px;border-radius:4px;background:#f1f5f9;border:1px solid #e1e9f0;display:grid;place-items:center;font:700 10px/1 ui-monospace,monospace;color:#526a80;transition:background .2s}
+.k7-cell.on{background:#108d91;border-color:#0c7376;color:#fff}
+.k7-cell.hot{background:#c0412b;border-color:#a53722;color:#fff}
+.k7-cell.warm{background:#e8cfa8;border-color:#c99d63;color:#5c4321}
+.k7-cell.paintable{cursor:pointer}
+.k7-kernel{display:grid;grid-template-columns:repeat(3,34px);gap:2px;background:#fff;border:2px solid #9bb2cb;border-radius:8px;padding:4px}
+.k7-kernel .k7-cell{width:34px;height:26px}
+.k7-seq{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.k7-step{display:grid;gap:2px;justify-items:center;padding:8px 10px;border:1px solid #dce6ee;border-radius:10px;background:#fff;min-width:74px;transition:border-color .2s,box-shadow .2s}
+.k7-step.active{border-color:#108d87;box-shadow:0 0 0 2px #108d8722}
+.k7-step small{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#73869a;font-weight:800}
+.k7-step strong{font:700 13px/1.2 ui-monospace,monospace;color:#23445a}
+.k7-bars{display:flex;align-items:flex-end;gap:4px;height:110px;padding:8px;background:#fff;border:1px solid #d5e2eb;border-radius:10px}
+.k7-bar{flex:1;background:#b9d9ff;border-radius:4px 4px 0 0;min-height:2px;transition:height .3s,background .3s;position:relative}
+.k7-bar.pos{background:#67cfac}
+.k7-bar.neg{background:#f0b3a5}
+.k7-bar span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:700 10px ui-monospace,monospace;color:#526a80}
+.k7-gate-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+@media(max-width:700px){.k7-gate-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k7-gate{padding:8px 10px;border:1px solid #dce6ee;border-radius:10px;background:#fff;text-align:center}
+.k7-gate small{display:block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#73869a;font-weight:800}
+.k7-gate strong{font:700 15px ui-monospace,monospace;color:#23445a}
+.k7-story{background:linear-gradient(135deg,#eef7f5,#f4f8fc);border:1px solid #c1ded8;border-left:5px solid #137368;border-radius:14px;padding:15px 19px;margin:10px 0}
+.k7-quote{background:#fff;border:1px dashed #c9d8e4;border-radius:12px;padding:13px 17px;margin:12px 0;font-size:.95rem;color:#33475c}
+.k7-chip{display:flex;justify-content:space-between;gap:6px;padding:5px 9px;border:1px solid #dce6ee;border-radius:8px;background:#fafcfe;font:12.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#2c435a}
+.k7-chip b{color:#087f8c}
+.k7-curve{display:block;width:100%;height:auto;background:#fff;border:1px solid #d5e2eb;border-radius:10px;margin:6px 0}
+.k7-quote strong{color:#137368}

@@ -355,7 +355,8 @@ def bars_svg(cur, nxt=None, ok=None, row=None):
         x1, x2 = 70 + cur * 90 + 32, 70 + nxt * 90 + 32
         top = 250 - max(CW_LAND[cur], CW_LAND[nxt]) * 15 - 26
         col = GREEN if ok else RED
-        out.append(f'<path d="M{x1} {top + 10} Q{(x1 + x2) / 2} {top - 28} {x2} {top + 10}" fill="none" stroke="{col}" stroke-width="4" {"" if ok else 'stroke-dasharray="7 5"'}/>')
+        dash = "" if ok else 'stroke-dasharray="7 5"'
+        out.append(f'<path d="M{x1} {top + 10} Q{(x1 + x2) / 2} {top - 28} {x2} {top + 10}" fill="none" stroke="{col}" stroke-width="4" {dash}/>')
         out.append(_t((x1 + x2) / 2, top - 22, "accept" if ok else "reject", "h", f"fill:{col};font-size:15px;"))
     out.append(_t(740, 30, "Given: the random choices", "h l", "font-size:16px;"))
     for j, h in enumerate(["Step", "T", "Next", "r"]):

@@ -9,7 +9,10 @@ from chapter2_deck import build_chapter2_slides, chapter2_assets
 from chapter3_deck import build_chapter3_slides, chapter3_assets
 from chapter4_deck import build_chapter4_slides, chapter4_assets
 from chapter5_deck import build_chapter5_slides, chapter5_assets
+from chapter6_deck import build_chapter6_slides, chapter6_assets
+from chapter7_deck import build_chapter7_slides, chapter7_assets
 from depth_reading import CSS as READING_CSS, SCRIPT as READING_SCRIPT, apply_reading
+import deck_search
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -2103,6 +2106,7 @@ body{{background:var(--bg);color:var(--ink)}}
 .board-card{{background:#fff;border-color:#d8e3ed;box-shadow:0 5px 14px #263b5208}}.board-card>span{{color:#087f8c}}.board-card p{{color:#526980}}.demo th,.demo td{{border-color:#d8e3ed}}.demo th{{color:#087f8c;background:#edf4fb}}
 .bottom-nav{{border-top-color:#dce5ef}}.bottom-nav p{{color:#667a8f}}.nav-btn:disabled{{opacity:.48}}
 @@EXTRA_CSS@@
+@@DECK_SEARCH_CSS@@
 </style></head>
 <body>
 <div class="app">
@@ -2113,7 +2117,7 @@ body{{background:var(--bg);color:var(--ink)}}
   </aside>
   <main class="main">
     <div class="topbar"><div style="display:flex;align-items:center;gap:10px;min-width:0"><button class="icon-btn mobile-menu" id="menu-button" aria-label="Open slide menu">☰</button><span class="chapter-label" id="chapter-label"></span></div>
-      <div class="top-actions"><button class="icon-btn" id="notes-button" title="Open the depth reading for this slide">Reading</button><button class="icon-btn" id="focus-button" title="Toggle focus mode">Focus</button></div>
+      <div class="top-actions"><button class="icon-btn" id="search-button" title="Search this chapter (/ or Ctrl+K)">Search</button><button class="icon-btn" id="notes-button" title="Open the depth reading for this slide">Reading</button><button class="icon-btn" id="focus-button" title="Toggle focus mode">Focus</button></div>
     </div>
     <div class="progress"><span id="progress"></span></div>
     <div class="viewport"><article class="slide" id="slide-stage" aria-live="polite"></article></div>
@@ -2152,6 +2156,7 @@ function showSlide(index) {
   document.getElementById("next").disabled = current === slides.length - 1;
   nav.querySelector(".active")?.scrollIntoView({block: "nearest"});
   stage.scrollTop = 0;
+  if (window.afterShowSlide) window.afterShowSlide(current);
 }
 nav.addEventListener("click", event => {
   const button = event.target.closest("[data-slide-index]");
@@ -2171,7 +2176,7 @@ document.addEventListener("keydown", event => {
   else if (event.key === "ArrowLeft" || event.key === "PageUp") showSlide(current - 1);
   else if (event.key.toLowerCase() === "f") document.body.classList.toggle("focus-mode");
 });
-showSlide(0);
+@@DECK_SEARCH_SCRIPT@@
 </script>
 </body></html>"""
     document = document.replace("{{", "{").replace("}}", "}")
@@ -2183,12 +2188,14 @@ showSlide(0);
         .replace("@@DEMO_SCRIPT@@", DEMO_SCRIPT)
         .replace("@@EXTRA_CSS@@", extra_css)
         .replace("@@EXTRA_SCRIPT@@", extra_script)
+        .replace("@@DECK_SEARCH_CSS@@", deck_search.CSS)
+        .replace("@@DECK_SEARCH_SCRIPT@@", deck_search.SCRIPT)
     )
 
 
-def build_launcher(deck_counts):
+def build_launcher(deck_counts, decks=None):
     cards = []
-    for chapter, count in zip(ACTIVE_DECKS, deck_counts):
+    for chapter, count in zip(decks if decks is not None else ACTIVE_DECKS, deck_counts):
         href = f"interactive_slides/{chapter['slug']}.html"
         pptx_href = chapter["file"]
         number = chapter["key"].removeprefix("chapter-")
@@ -2234,6 +2241,14 @@ def main():
             # Chapter 5 is authored directly in chapter5_deck.py.
             slides = build_chapter5_slides()
             extra_css, extra_script = chapter5_assets()
+        elif chapter["key"] == "chapter-6":
+            # Chapter 6 is authored directly in chapter6_deck.py.
+            slides = build_chapter6_slides()
+            extra_css, extra_script = chapter6_assets()
+        elif chapter["key"] == "chapter-7":
+            # Chapter 7 is authored directly in chapter7_deck.py.
+            slides = build_chapter7_slides()
+            extra_css, extra_script = chapter7_assets()
         else:
             source = COURSE_DIR / chapter["file"]
             if not source.is_file():
@@ -2254,8 +2269,12 @@ def main():
         generated.append(output)
         print(f"Created: {output} ({len(slides)} slides, including interactive studio)")
 
-    LAUNCHER.write_text(build_launcher(deck_counts), encoding="utf-8")
-    print(f"Created: {LAUNCHER} ({len(ACTIVE_DECKS)} standalone chapter links)")
+    # The launcher lists only released chapters (MAX_PUBLISHED_CHAPTER in ../.env).
+    from course_config import MAX_PUBLISHED_CHAPTER
+    released = [(chapter, count) for chapter, count in zip(ACTIVE_DECKS, deck_counts)
+                if int(chapter["key"].removeprefix("chapter-")) <= MAX_PUBLISHED_CHAPTER]
+    LAUNCHER.write_text(build_launcher([c for _, c in released], [ch for ch, _ in released]), encoding="utf-8")
+    print(f"Created: {LAUNCHER} ({len(released)} released chapter links, Ch 0–{MAX_PUBLISHED_CHAPTER})")
 
 
 if __name__ == "__main__":
