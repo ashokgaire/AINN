@@ -349,12 +349,35 @@ Two players, **MAX** (wants a high value) and **MIN** (wants a low value), who t
 - **zero-sum:** what one wins, the other loses;
 - **deterministic:** no dice;
 - **of perfect information:** both players see everything.
-Examples: chess, Go, tic-tac-toe, Bagh-Chal. Games with chance (ludo, backgammon) or hidden information (card games such as Call Break or poker) need extensions, such as expectiminimax or reasoning about beliefs.
+Examples: chess, Go, tic-tac-toe, Bagh-Chal, checkers.
+
+## Two questions sort every game
+1. **Is there chance?** Dice or a shuffled deck decide part of what happens.
+2. **Can both players see everything?**
+perfect information :: both players see the complete state of the game (chess: every piece is on the board).
+imperfect information :: some part of the state is hidden from a player (Stratego: you see where the enemy pieces are, but not what they are).
+
+The four boxes:
+- **Visible, no chance:** chess, Go, tic-tac-toe, Bagh-Chal, checkers. This is where minimax works.
+- **Visible, with chance:** ludo, backgammon, Monopoly.
+- **Hidden, no chance:** Battleship, Stratego, Lukamari (hide-and-seek).
+- **Hidden, with chance:** Call Break, Marriage, poker.
+
+- **Battleship:** each player places ships secretly. You call a square and hear only "hit" or "miss". There is no dice, but you decide with incomplete information. A battlefield is similar: each army knows its own troops, but not where the enemy stands behind the hills. (A real battle also has chance: weather, wrong reports.)
+- **Stratego:** the positions of the enemy pieces are visible, their ranks are hidden. You must infer which piece is strong.
+- **Lukamari (hide-and-seek):** the hiders' places are hidden; the seeker only knows what they have seen so far.
+- **Call Break and Marriage:** the cards in the other hands are hidden **and** the deal is random, so they have both difficulties.
+
+> Teaching line: Imagine chess where your opponent covers some pieces with a cloth. You know where they stand, not whether each is a king, a pawn or a queen. Now you must plan your moves and also reason about what you cannot see. That is imperfect information.
+
+Minimax in this chapter needs the first box: visible, no chance. Chance needs **expectiminimax** (average over the dice); hidden information needs reasoning about **beliefs** (which states are possible).
 
 ## The minimax value
 The value of a position, assuming both players play perfectly from there on: the best that MAX can guarantee against the best play of MIN.
 
 ?? Why is a plan "move A, then move B, then move C" useless in a game? || Because the opponent's replies are not under our control; after each reply a different move may be needed. A strategy must say what to do for every reply.
+
+?? Battleship has no dice. Why can plain minimax still not be used? || It has imperfect information: you cannot see where the opponent's ships are, so you do not know the current state. Minimax needs the full state at every node.
 """,
 
 "§3.4 Zero-sum • One number for both players": """

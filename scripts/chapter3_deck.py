@@ -524,10 +524,14 @@ GAMES = """
 <li><strong>deterministic:</strong> no dice,</li>
 <li><strong>of perfect information:</strong> both see everything.</li></ul></div>
 </div>
-<div class="table-wrap"><table class="k3-roomy"><thead><tr><th></th><th>No chance</th><th>With chance</th></tr></thead><tbody>
-<tr><td><strong>Everything is visible</strong></td><td>chess, Go, tic-tac-toe, Bagh-Chal</td><td>ludo, backgammon</td></tr>
-<tr><td><strong>Something is hidden</strong></td><td>battleship</td><td>Call Break, poker, Marriage</td></tr>
+<div class="table-wrap"><table class="k3-roomy"><thead><tr><th></th><th>No chance (no dice, no shuffle)</th><th>With chance (dice or shuffled cards)</th></tr></thead><tbody>
+<tr><td><strong>Everything is visible</strong><br><small>perfect information</small></td><td><strong>chess, Go, tic-tac-toe, Bagh-Chal, checkers</strong> ← this chapter</td><td>ludo, backgammon, Monopoly</td></tr>
+<tr><td><strong>Something is hidden</strong><br><small>imperfect information</small></td><td><strong>Battleship</strong>: where are the ships?<br><strong>Stratego</strong>: which piece is which?<br><strong>Lukamari</strong> (hide-and-seek): where are the hiders?</td><td><strong>Call Break, Marriage, poker</strong>: the cards in the other hands are hidden, <em>and</em> the deal is random</td></tr>
 </tbody></table></div>
+<div class="c2-split">
+<div class="c2-callout"><strong>Why Battleship is “hidden”.</strong> Each player places ships secretly on a grid. You call a square and hear only “hit” or “miss”. Nothing is random, but you must decide <strong>without seeing the full state</strong>. Like two armies behind hills: each knows its own troops, not where the enemy is.</div>
+<div class="c2-callout tip"><strong>Chess under a cloth.</strong> Your opponent covers some pieces with a cloth: you see <em>where</em> they stand, not <em>what</em> they are (that is Stratego). Now you must also reason about what you cannot see. That is <strong>imperfect information</strong>.</div>
+</div>
 <div class="c2-callout"><strong>Minimax value:</strong> the result of a position if <strong>both</strong> sides play as well as possible from here to the end.</div>
 """
 
