@@ -75,9 +75,10 @@ APPLIED = {
         ["When the cooling plan is too fast: it acts like hill climbing.",
          "When each step is expensive to score.",
          "It needs tuning: start temperature and cooling rate."]) + examples([
-        ("Chip placement (VLSI)", "Place millions of cells on a chip so that the wires are short; annealing was a classic method for this."),
-        ("University timetables", "Accept a timetable with one more clash early on, to reach a much better one later."),
-        ("Vehicle routing", "Change the rounds of many vans at once and sometimes accept a longer total for a while."),
+        ("Exam routine (like Pokhara University's)", "Fit every subject of every semester into days and halls so that no student has two papers on the same day. Early on, accept a routine with one more clash for a while, because moving that paper can open a much better routine later."),
+        ("Exam hall seating plan", "Seat students so that no two from the same subject sit side by side. Swap two seats at a time. While T is high, a swap that adds one bad pair is sometimes kept, and that is how the plan gets out of a dead end."),
+        ("Food delivery in Kathmandu", "Order the stops of one rider: Baneshwor, Koteshwor, Patan, Kalanki… A route that is 2 km longer for a while is sometimes accepted, and the rider ends with a much shorter round."),
+        ("Hospital night-duty roster", "Give each nurse fair night shifts for the month with no one on two nights in a row. Swapping shifts can first make the roster a little worse before it becomes fair."),
     ]),
     "§3.3.3 Genetic algorithms • Learn from each other": cards(
         ["A <strong>population</strong> searches many places at once.",
