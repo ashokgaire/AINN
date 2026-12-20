@@ -218,13 +218,14 @@ def round_slide():
     data = json.dumps(D).replace("</", "<\\/")
     lead = ("A real local-search problem. One van takes vaccines from the depot to <strong>eleven health posts</strong> and comes back. "
             "In which order? There are 11! / 2 ≈ 20 million rounds. A state is a <strong>complete round</strong>; a neighbour "
-            "<strong>reverses one part</strong> of it (2-opt: two crossing roads become two roads that do not cross).")
+            "<strong>reverses one part</strong> of it (2-opt: remove two roads, add two new ones). Every round has 55 such neighbours. "
+            "Choose a method and press <strong>Step ▶</strong>: the table lists all 55 options with their change in length, and the map shows the one that is taken.")
     body = (f'<p class="c2-lead">{lead}</p>'
             f'<div class="demo c2-sim k3-round" data-demo="k3-round"><script type="application/json" data-round>{data}</script></div>'
             + '<div class="c2-split"><div><h3>The three methods on this map</h3><ol class="k3-steps">'
-            "<li><strong>Hill climbing:</strong> try every reversal, take the one that shortens the round most, stop when none helps.</li>"
+            "<li><strong>Hill climbing:</strong> compute all 55 reversals, take the one that shortens the round most (the top row), stop when every row is longer.</li>"
             "<li><strong>Random restarts:</strong> hill climbing from 10 random rounds, keep the best.</li>"
-            "<li><strong>Simulated annealing:</strong> try a random reversal; keep it if it is shorter, and if it is longer, keep it with probability e<sup>−Δ/T</sup>; cool T slowly.</li></ol></div>"
+            "<li><strong>Simulated annealing:</strong> pick <em>one</em> reversal at random (🎲 in the table); keep it if it is shorter, and if it is longer, keep it only if r &lt; e<sup>−Δ/T</sup>; cool T slowly.</li></ol></div>"
             f'<div><div class="c2-callout"><strong>The best possible round</strong> is {km(D["opt"])}. We know it only because 12 stops are few: '
             "an exact method (dynamic programming) needs about 250 000 steps here, but for 60 stops more than all computers could do.</div>"
             '<div class="c2-callout tip"><strong>In real life</strong> delivery companies use exactly these ideas (2-opt, restarts, annealing and their relatives) '
