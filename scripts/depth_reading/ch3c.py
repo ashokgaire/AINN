@@ -172,18 +172,7 @@ Even with restarts, local search solves 8 queens in a few hundred evaluations; a
 """,
 
 "§3.3.2 Simulated annealing • Bad steps, at the right time": """
-You are trekking near Pokhara in thick fog, looking for the highest viewpoint to see Machhapuchhre. You only see the ground next to your feet.
-- **Hill climbing** only walks uphill. When every step goes down, it stops, even if that is just a small hill.
-- **Simulated annealing** is a smarter trekker. In the morning, with fresh legs, they also walk _down_ into a valley now and then, because a bigger hill may be behind it. As the day goes on they get tired and accept fewer downhill steps. By evening they only walk up.
-
-## The story and the algorithm
-height of the place :: value of the state
-one step on the path :: a random neighbour
-the path goes down :: a worse step, ΔE < 0
-energy, fresh to tired :: temperature T, high to low
-getting tired during the day :: the cooling schedule, e.g. T = 0.99·T
-
-> Why the name: In metal work, annealing means heating metal and cooling it slowly so that its atoms settle into a good order. Exams often ask for this origin in one line.
+A blacksmith heats metal and cools it slowly, so its atoms settle into a good order. **Simulated annealing** does the same with a search: at the start it accepts bad steps often, later almost never.
 
 ## The program
 ```
@@ -205,8 +194,8 @@ Examples (step down by ΔE):
 - down 30: T = 40 → 47%; T = 10 → 5%; colder → about 0.
 
 ## Hot and cold
-- **Hot (morning, fresh):** almost a random walk. It explores and can leave a local maximum (walk off the small hill).
-- **Cold (evening, tired):** almost hill climbing. It improves and settles on the hill it is on.
+- **Hot:** almost a random walk. It explores and can leave a local maximum.
+- **Cold:** almost hill climbing. It improves and settles.
 The **cooling schedule** controls the change from exploring to improving.
 
 ## The guarantee is theoretical
@@ -216,7 +205,7 @@ If T falls slowly enough, annealing finds the global optimum with probability ap
 """,
 
 "§3.3.2 Simulated annealing • Algorithm and diagram": """
-Simulated annealing on the same eleven states. Read the bars as hilltops on a foggy ridge, height in hundreds of metres. The trekker starts on the small hill x3 (800 m), the local maximum where hill climbing stopped. r is a random number between 0 and 1; a worse (downhill) step is taken if r < P.
+Simulated annealing on the same eleven states, starting from the local maximum x3 where hill climbing stopped. r is a random number between 0 and 1; a worse step is taken if r < P.
 
 ## The algorithm
 1. Set current = start and T = a high start temperature.
@@ -236,7 +225,7 @@ The neighbour is random (not the best), a worse neighbour is sometimes accepted,
 - T = 6.4, 5.1, 4.1: three better steps → always accepted, up to x8 (12).
 - T = 3.3: x8 → x9, ΔE = −2, P = 0.54, r = 0.93 → reject.
 - T = 2.6: x8 → x7, ΔE = −3, P = 0.32, r = 0.88 → reject.
-Fresh (hot), the trekker walked down into the valley; tired (cold), they stay on the highest top, 1200 m.
+Hot, it walked down into the valley; cold, it stays on the highest peak.
 
 ## How to write it in an exam
 One row per step: T, move, ΔE, P (only for worse steps; better steps have P = 1), r, decision. Compute e^x with a calculator, or compare fractions: the more negative ΔE/T, the closer P is to 0.

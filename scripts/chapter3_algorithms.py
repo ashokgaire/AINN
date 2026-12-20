@@ -504,7 +504,7 @@ def anneal_slide():
             + _t(328, 344, "start", "s", f"fill:{RED};font-weight:700;")
             + _t(448, 344, "worse steps accepted", "s", f"fill:{RED};font-weight:700;"))
     fig = _svg(960, 352, "The same eleven states. Annealing starts at the local maximum x3, accepts two worse steps down to x5, climbs to x8 with value 12 and rejects a worse step to x9.",
-               _bars(hi) + arcs + _t(40, 54, "T falls as the trekker gets tired: 10 → 8 → 6.4 → …", "s l"))
+               _bars(hi) + arcs + _t(40, 54, "T falls: 10 → 8 → 6.4 → …", "s l"))
     steps = [
         "Set current = start and T = a high start temperature.",
         "If T is very small, return current and stop.",
@@ -518,9 +518,9 @@ def anneal_slide():
             ["4.1", "x7 → x8", "+3", "1", "", "accept"], ["3.3", "x8 → x9", "−2", "0.54", "0.93", "<strong>reject</strong>"],
             ["2.6", "x8 → x7", "−3", "0.32", "0.88", "<strong>reject</strong>"]]
     body = _body(
-        "<strong>Simulated annealing</strong> on the same eleven states. Read the bars as <strong>hilltops on a foggy ridge</strong> (height in hundreds of metres). The trekker starts on the small hill x3 (800 m), where hill climbing stopped. r is the random number between 0 and 1: a worse (downhill) step is taken if r &lt; P.",
+        "<strong>Simulated annealing</strong> on the same eleven states. It starts on the local maximum x3, where hill climbing stopped. r is the random number between 0 and 1: a worse step is taken if r &lt; P.",
         fig, steps, ["T", "Move", "ΔE", "P", "r", "Decision"], rows,
-        '<div class="c2-callout"><strong>Fresh in the morning, the trekker walks down into the valley. Tired in the evening, they stay on the highest top (1200 m).</strong> At T = 10 a step down by 3 has a chance of 74%. At T = 2.6 the same step has only 32%, and it gets smaller every round.</div>')
+        '<div class="c2-callout"><strong>Hot, it walks down the valley. Cold, it stays on the peak.</strong> At T = 10 a step down by 3 has a chance of 74%. At T = 2.6 the same step has only 32%, and it gets smaller every round.</div>')
     return ("§3.3.2 Simulated annealing • Algorithm and diagram", body, note(
         "Here is annealing as steps. Compared with hill climbing there are three differences. The neighbour is random. A worse neighbour is sometimes accepted. And there is a temperature that falls in every round.\n\nWe start where hill climbing was stuck, at 8 on x3. The temperature is 10. The random neighbour is x4 with 5, so delta E is minus 3. The chance is e to the minus 0.3, which is 0.74. Our random number is 0.42, smaller than 0.74, so we accept the worse step. Then x5, also worse, and it is accepted again with 0.78.\n\nNow we are in the valley. The next steps go up: 6, 9, 12. Better steps are always accepted.\n\nAt x8 the temperature is only 3.3. The step to x9 has a chance of 0.54, and the random number is 0.93, so it is rejected. One round later the chance is only 0.32. The search stays on 12.\n\nIn a real run the neighbours and the random numbers come from a random generator. We fixed them here so that we can calculate by hand.",
         "Engineers used annealing to place the parts of computer chips so that the wires are short, and it is still used for such layout problems.",
