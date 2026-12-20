@@ -181,3 +181,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    sys.path.insert(0, str(HERE.parent))
+    import lab_setup_cells  # put the download cell back at the top of every notebook
+    lab_setup_cells.main()

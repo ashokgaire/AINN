@@ -19,6 +19,10 @@ from html import escape
 from pathlib import Path
 
 import build_search_index
+import slide_links
+import figures
+import qb_solutions
+from qb_solutions.pp_figures import figures_for as pp_figures_for
 from past_papers_data import CHAPTER_NAMES as PP_CHAPTER_NAMES, PAPERS as PP_PAPERS, QUESTIONS as PP_QUESTIONS
 from question_bank_data import QUESTION_BANK
 
@@ -445,7 +449,7 @@ h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;
 .callout.warn{border-left-color:var(--amber);background:#fffcf4}
 footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
 @media(max-width:860px){.grid,.grid-3{grid-template-columns:1fr}}
-"""
+"""+slide_links.SLIDE_LINK_CSS+figures.CSS+""""""
 
 
 def nav_bar(active: str, asset_prefix: str = "", review_banner: bool = False) -> str:
@@ -507,12 +511,17 @@ def md_to_html(text: str, id_prefix: str | None = None) -> str:
         s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"(?<!\w)_(.+?)_(?!\w)", r"<em>\1</em>", s)
+        s = re.sub(r"(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", s)
         s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
         return s.replace("¦", "|")
 
     while i < len(lines):
         line = lines[i].rstrip()
         if not line.strip():
+            i += 1
+            continue
+        if line.lstrip().startswith("<figure"):
+            out.append(line.strip())  # a figure from figures.py, already HTML
             i += 1
             continue
         if line.startswith("```"):
@@ -909,7 +918,7 @@ def build_past_papers_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: st
   <div class="pp-head"><span class="pp-topic">{escape(q['topic'])}</span><span class="pp-badges">{"".join(badges)}</span></div>
   <p class="pp-text">{escape(q['q'])}</p>
   <div class="pp-asked">{asked}</div>
-  <details class="pp-ans"><summary>Model answer</summary><div class="md-body">{md_to_html(q['answer'])}</div></details>
+  <details class="pp-ans"><summary>Model answer</summary><div class="md-body">{pp_figures_for(q['id'])}{md_to_html(q['answer'])}</div>{slide_links.links_html(slide_links.match("pp:" + q["id"], q["ch"], q["q"] + " " + q["tags"], q["topic"]), asset_prefix)}</details>
 </article>""")
         sections.append(f"""<section class="pp-ch" data-ch="{c}" id="pp-ch-{c}">
   <div class="sec-head"><h2>{escape(ch_label(c))}</h2><p>{len(items)} question{"s" if len(items) != 1 else ""}, most asked first</p></div>
@@ -1157,9 +1166,11 @@ def build_exam_guide_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str
     cards = []
     for item in published_exam_chapters(max_ch):
         must = "".join(f"<li>{m}</li>" for m in item["must_know"])
+        chn = _ch_num(item["ch"])
         qas = "".join(
-            f'<div class="callout"><strong>Q: {escape(q)}</strong><p style="margin:6px 0 0">{escape(a)}</p></div>'
-            for q, a in item["qa"]
+            f'<div class="callout"><strong>Q: {escape(q)}</strong><p style="margin:6px 0 0">{escape(a)}</p>'
+            f'{slide_links.links_html(slide_links.match(f"eg:{chn}:{k}", chn, q), asset_prefix)}</div>'
+            for k, (q, a) in enumerate(item["qa"])
         )
         cards.append(
             f"""<article class="card exam-card" id="exam-ch{_ch_num(item['ch'])}" data-search="{escape((item['ch'] + ' ' + item['focus']).lower())}">
@@ -1355,7 +1366,7 @@ def build_question_bank_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: 
             f"""<article class="q-item q-short" id="qb-{g['chapter']}-s{i}" data-ch="{g['chapter']}" data-kind="short">
   <div class="q-head"><span class="q-num">Ch {g['chapter']} · S{i}</span><span class="badge">{escape(marks)}</span></div>
   <p class="q-text">{escape(q)}</p>
-  <details class="q-ans"><summary>Show model answer / key points</summary><p>{escape(ans)}</p></details>
+  <details class="q-ans"><summary>Show model answer</summary><div class="md-body">{md_to_html(qb_solutions.solution(g["chapter"], "short", i - 1) or ans)}</div>{slide_links.links_html(slide_links.match(f"qb:{g['chapter']}:s{i - 1}", g["chapter"], q), asset_prefix)}</details>
 </article>"""
             for i, (q, marks, ans) in enumerate(g["short"], 1)
         )
@@ -1363,7 +1374,7 @@ def build_question_bank_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: 
             f"""<article class="q-item q-long" id="qb-{g['chapter']}-l{i}" data-ch="{g['chapter']}" data-kind="long">
   <div class="q-head"><span class="q-num">Ch {g['chapter']} · L{i}</span><span class="badge badge-long">{escape(marks)}</span></div>
   <p class="q-text">{escape(q)}</p>
-  <details class="q-ans"><summary>Show solution outline</summary><p>{escape(ans)}</p></details>
+  <details class="q-ans"><summary>Show full solution</summary><div class="md-body">{md_to_html(qb_solutions.solution(g["chapter"], "long", i - 1) or ans)}</div>{slide_links.links_html(slide_links.match(f"qb:{g['chapter']}:l{i - 1}", g["chapter"], q), asset_prefix)}</details>
 </article>"""
             for i, (q, marks, ans) in enumerate(g["long"], 1)
         )
@@ -1608,6 +1619,8 @@ def write_site(out_dir: Path, max_ch: int, asset_prefix: str = "", review_banner
 
 
 def main() -> None:
+    import lab_setup_cells  # every lab notebook downloads its own course files
+    lab_setup_cells.main()
     # 1. Public GitHub Pages site at repo root (Chapters 0 to MAX_PUBLISHED_CHAPTER, set in .env)
     write_site(COURSE_DIR, MAX_PUBLISHED_CHAPTER, asset_prefix="", review_banner=False)
     (COURSE_DIR / ".nojekyll").write_text("", encoding="utf-8")

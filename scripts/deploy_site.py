@@ -24,6 +24,7 @@ from urllib.parse import unquote, urlsplit
 
 import course_config
 import generate_static_site
+import lab_setup_cells
 
 COURSE_DIR = Path(__file__).resolve().parent.parent
 REPO = course_config.SITE_REPO
@@ -79,6 +80,15 @@ def collect_files() -> list[Path]:
             target = local_target(page, link) or local_target(COURSE_DIR / "index.html", link)
             if target and target not in seen:
                 queue.append(target)
+    # files that the notebooks' setup cells download from the site
+    import json
+    site = lab_setup_cells.site_url()
+    for nb in [p for p in seen if p.suffix == ".ipynb"]:
+        for cell in json.loads(nb.read_text(encoding="utf-8"))["cells"]:
+            if lab_setup_cells.TAG in cell.get("metadata", {}).get("tags", []):
+                for url in re.findall(r'"(https?://[^"]+)"', "".join(cell["source"])):
+                    if url.startswith(site):
+                        seen.add(COURSE_DIR / url[len(site):])
     return sorted(p for p in seen if p.is_file())
 
 

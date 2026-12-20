@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import json
 import re
+
+import qb_solutions
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -139,7 +141,8 @@ def question_bank_docs(groups) -> list[dict]:
             for i, (q, marks, ans) in enumerate(g[kind], 1):
                 docs.append({
                     "t": "question", "c": g["chapter"], "h": md_text(q), "g": f"{kind} question {g['title']}",
-                    "x": md_text(ans), "u": f"question_bank.html#qb-{g['chapter']}-{letter}{i}",
+                    "x": md_text(qb_solutions.solution(g["chapter"], kind, i - 1) or ans),
+                    "u": f"question_bank.html#qb-{g['chapter']}-{letter}{i}",
                     "b": f"Question bank · Chapter {g['chapter']} · {kind.title()} {letter.upper()}{i} · {marks}",
                     "m": {"k": marks},
                 })
