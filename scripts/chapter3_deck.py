@@ -461,27 +461,31 @@ TRAPS = """
 """
 
 ANNEAL = """
-<p class="c2-lead">A blacksmith heats metal and cools it slowly, so that its atoms find a good order. <strong>Simulated annealing</strong> does the same with a search: at the beginning it accepts bad steps often, later almost never.</p>
+<p class="c2-lead">You are trekking near Pokhara in thick fog, looking for the <strong>highest viewpoint</strong> to see Machhapuchhre. You only see the ground next to your feet. Hill climbing only walks up, so it can stop on a small hill. <strong>Simulated annealing</strong> is a smarter trekker: in the <strong>morning, with fresh legs</strong>, they will also walk <em>down</em> into a valley, because a bigger hill may be behind it. By <strong>evening, tired</strong>, they almost only walk up.</p>
 <div class="c2-split">
-<pre class="k3-code">T = start_temperature
+<pre class="k3-code">T = start_temperature   <b># fresh legs</b>
 while T > 0.5:
     next  = a random neighbour of here
     delta = value(next) - value(here)
     if delta > 0:
-        here = next   <b># better: always</b>
+        here = next   <b># uphill: always</b>
     elif random() < <b>exp(delta / T)</b>:
-        here = next   <b># worse: sometimes</b>
-    T = T * 0.99      <b># cool down</b></pre>
+        here = next   <b># downhill: sometimes</b>
+    T = T * 0.99      <b># getting tired</b></pre>
 <div><div class="k3-math">P(accept a worse step) = e<sup>ΔE ÷ T</sup></div>
-<p>ΔE is negative for a bad step. Two things make the chance smaller: a <strong>worse step</strong> and a <strong>lower temperature</strong>.</p></div>
+<p>ΔE is negative for a downhill step. Two things make the chance smaller: a <strong>deeper drop</strong> and a <strong>more tired</strong> trekker (lower T).</p></div>
 </div>
-<div class="table-wrap"><table class="k3-roomy"><thead><tr><th>The step goes down by</th><th>T = 40 (hot)</th><th>T = 10</th><th>T = 2</th><th>T = 0.5 (cold)</th></tr></thead><tbody>
-<tr><td><strong>2</strong></td><td>95%</td><td>82%</td><td>37%</td><td>2%</td></tr>
+<div class="table-wrap"><table class="k3-roomy"><tbody>
+<tr><th>On the trek</th><td>height of the place</td><td>one step on the path</td><td>the path goes down</td><td>energy: fresh → tired</td></tr>
+<tr><th>In the algorithm</th><td>value of the state</td><td>a random neighbour</td><td>worse step, ΔE &lt; 0</td><td>temperature T: high → low</td></tr>
+</tbody></table></div>
+<div class="table-wrap" style="margin-top:14px"><table class="k3-roomy"><thead><tr><th>The path goes down by</th><th>T = 40 (morning, fresh)</th><th>T = 10 (noon)</th><th>T = 2 (afternoon)</th><th>T = 0.5 (evening, tired)</th></tr></thead><tbody>
+<tr><td><strong>2</strong> (a small dip)</td><td>95%</td><td>82%</td><td>37%</td><td>2%</td></tr>
 <tr><td><strong>10</strong></td><td>78%</td><td>37%</td><td>0.7%</td><td>about 0</td></tr>
-<tr><td><strong>30</strong></td><td>47%</td><td>5%</td><td>about 0</td><td>about 0</td></tr>
+<tr><td><strong>30</strong> (a deep valley)</td><td>47%</td><td>5%</td><td>about 0</td><td>about 0</td></tr>
 </tbody></table></div>
 <div class="c2-split">
-<div class="c2-callout tip"><strong>Hot:</strong> nearly a random walk. It explores. <strong>Cold:</strong> nearly hill climbing. It improves.</div>
+<div class="c2-callout tip"><strong>Morning (hot):</strong> nearly a random walk, it explores the whole ridge. <strong>Evening (cold):</strong> nearly hill climbing, it finishes the climb it is on. <em>The name comes from metal: a smith heats it and cools it slowly (annealing).</em></div>
 <div class="c2-callout warn"><strong>The guarantee is only theory.</strong> If T falls slowly enough, the best state is found with a probability that goes to 1. “Slowly enough” can take longer than trying everything.</div>
 </div>
 """
