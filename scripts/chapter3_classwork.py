@@ -137,13 +137,13 @@ CW_HSIDE = {"S": (0, 46), "A": (0, -40), "B": (0, 44), "C": (0, -40), "D": (0, 4
 
 
 def _cw_graph(show_h, greedy=False):
-    """greedy=True: the road costs are faded (greedy does not use them while it searches) and a legend explains the two numbers."""
+    """greedy=True: bold h tags and a legend that explains the two numbers (h sorts, g is only recorded)."""
     out = []
-    cost_box = 'fill="#f4f7f9" stroke="#d3dde5" stroke-dasharray="3 3"' if greedy else 'fill="#fff" stroke="#c5d4e0"'
-    cost_txt = "font-weight:700;fill:#8a9bab;font-size:15px;" if greedy else "font-weight:800;"
+    cost_box = 'fill="#fff" stroke="#c5d4e0"'
+    cost_txt = "font-weight:800;"
     for a, b, c in CW_GEDGES:
         pa, pb = CW_GPOS[a], CW_GPOS[b]
-        out.append(_edge(pa, pb, "#c9d5df" if greedy else "#9fb3c4"))
+        out.append(_edge(pa, pb, "#9fb3c4"))
         mx, my = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
         out.append(f'<rect x="{mx - 15:g}" y="{my - 14:g}" width="30" height="26" rx="6" {cost_box}/>')
         out.append(_t(mx, my + 5, str(c), "", cost_txt))
@@ -162,13 +162,13 @@ def _cw_graph(show_h, greedy=False):
         out.append('<rect x="580" y="8" width="56" height="24" rx="12" fill="#fdf1e6" stroke="#e4572e" stroke-width="2"/>')
         out.append(_t(608, 25, "h = 3", "s", f"fill:{ORANGE};font-weight:800;"))
         out.append(_t(646, 25, "guess of the cost still to G: sort by this", "s", "text-anchor:start;fill:#21374e;"))
-        out.append('<rect x="593" y="40" width="30" height="24" rx="6" fill="#f4f7f9" stroke="#d3dde5" stroke-dasharray="3 3"/>')
-        out.append(_t(608, 57, "6", "", "font-weight:700;fill:#8a9bab;font-size:15px;"))
-        out.append(_t(646, 57, "road cost: ignore it until task 3", "s", "text-anchor:start;fill:#60748a;"))
+        out.append('<rect x="593" y="40" width="30" height="24" rx="6" fill="#fff" stroke="#c5d4e0"/>')
+        out.append(_t(608, 57, "6", "", "font-weight:800;"))
+        out.append(_t(646, 57, "road cost: add up for g (write it, do not sort by it)", "s", "text-anchor:start;fill:#60748a;"))
     label = "A graph with seven places S, A, B, C, D, E and G and ten roads with costs."
     if greedy:
         label += (" Each place has an estimate h of the cost still to G: S 6, A 4, B 5, C 3, D 5, E 3, G 0."
-                  " The road costs are drawn faint, because greedy search does not use them while it searches.")
+                  " The road costs give g, which greedy records but does not use to sort.")
     elif show_h:
         label += " Each place has an estimate h."
     return _svg(980, 356, label, "".join(out))
@@ -207,26 +207,28 @@ GREEDY_VS = (
     '<div class="k3-vs-mid" aria-hidden="true"><b>same graph</b><span>→</span><b>new number</b></div>'
     '<div class="k3-vs-card k3-vs-greedy"><span class="k3-vs-tag">This classwork · greedy best-first</span>'
     '<p class="k3-vs-q">“How far does G <em>still seem</em>?”</p>'
-    '<p>Sorts the queue by <code>h(n)</code>: the orange guess of the cost <strong>ahead</strong> of n.</p>'
+    '<p>Sorts the queue by <code>f(n) = h(n)</code>: the orange guess of the cost <strong>ahead</strong> of n. It still writes down <code>g(n)</code>, but only to know the path cost at the end.</p>'
     '<p>From S it takes <strong>A</strong>, because h 4 &lt; 5.</p>'
     '<p class="k3-vs-res">Visits? Cost? You find out.</p></div>'
     '</div>'
     '<div class="c2-callout tip k3-vs-why"><strong>Why h?</strong> g knows only the way behind, so the search spreads out in every direction. '
     'h is extra knowledge about the goal (on a map: the straight line to G). It points the search toward G, so it needs fewer visits. '
-    'But h is only a guess, and greedy forgets g.</div>'
+    'But h is only a guess, and greedy never lets g decide.</div>'
 )
 
 
 def greedy_classwork():
     body = _sheet(6, GREEDY_VS + _cw_graph(True, greedy=True), [
-        "Run <strong>greedy best-first search</strong> from S to G. Sort the queue by the orange <strong>h</strong> only; ignore the grey road costs.",
-        "After each visit, write the priority queue with the h of every node, smallest first.",
-        "Write the path that is returned. Now add up its <strong>real road costs</strong>.",
+        "Run <strong>greedy best-first search</strong> from S to G. Sort the queue by the orange <strong>h</strong> only: f(n) = h(n).",
+        "Keep <strong>g</strong> as well: g(child) = g(node) + road cost. Write it next to each node, but never use it to choose.",
+        "After each visit, write the priority queue, smallest h first, with g in brackets.",
+        "Write the path that is returned and its cost: g(G), the sum of its road costs.",
         "Compare with lowest cost first (cost 8). Which roads made the path expensive, and why did greedy not notice them?",
-    ], ["Visit (h)", "Priority queue after it (by h)"])
-    sol = [("table", ["Visit (h)", "Priority queue after it (by h)"], [
-        ["S (6)", "A 4, B 5"], ["A (4)", "C 3, B 5"], ["C (3)", "G 0, E 3, B 5"], ["G (0)", "goal"]]),
-        ("p", "Path: S → A → C → G, real cost 3 + 2 + 6 = 11. Only 4 visits."),
+    ], ["Visit (h, g)", "Priority queue after it: by h, (g) not used to sort"])
+    sol = [("table", ["Visit (h, g)", "Priority queue after it: by h, (g) not used to sort"], [
+        ["S (h 6, g 0)", "A 4 (g 3), B 5 (g 1)"], ["A (h 4, g 3)", "C 3 (g 5), B 5 (g 1)"],
+        ["C (h 3, g 5)", "G 0 (g 11), E 3 (g 6), B 5 (g 1)"], ["G (h 0, g 11)", "goal"]]),
+        ("p", "Path: S → A → C → G, cost g(G) = 3 + 2 + 6 = 11. Only 4 visits. B had the smallest g (1) the whole time, but greedy never took it: g does not decide."),
         ("p", "The best cost is 8 (S → B → A → C → E → G). Greedy took the direct road S → A (3 instead of 1 + 1) and the long road C → G (6 instead of 1 + 3), because it never looks at the cost behind it.")]
     return ("Classwork • Greedy best-first search", body, note(
         "Start with the two cards at the top. It is the same graph as the last classwork. Only the number that sorts the queue changes. Lowest cost first asked: what has the way cost so far? This is g, and it looks back. Greedy asks: how far does the goal still seem? This is h, and it looks ahead.\n\nWhy do we want h at all? Remember the last classwork. Lowest cost first visited seven places, D included, because g says nothing about where G is. It spreads out like water. h is knowledge about the goal that comes with the problem, like the straight-line distance on a map. With it the search walks toward G.\n\nShow the first step on the cards: from S, lowest cost first takes B because the road is cheap. Greedy takes A because A looks nearer. Already the first choice is different.\n\nSix minutes: this one is short, and that is the point. Students are happy that they are finished so quickly. Then ask them to add the real road costs.\n\nThe estimates here are admissible and even consistent. So greedy fails although the guesses are good. The reason is that it ignores g, not that h is bad.",

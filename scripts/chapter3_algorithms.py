@@ -348,29 +348,30 @@ def greedy_slide():
                _graph(kinds, {k: i + 1 for i, k in enumerate(order)}, ["S", "A", "E", "J", "G"], RED, graph=GREEDY_GRAPH)
                + _t(890, 292, "cost 17", "h", f"fill:{RED};"), )
     steps = [
-        "Put the start into a priority queue ordered by <strong>h</strong>.",
+        "Put the start into a priority queue with <strong>g = 0</strong>, ordered by <strong>f(n) = h(n)</strong>.",
         "If the queue is empty, return <em>failure</em>.",
-        "Remove the node with the <strong>smallest h</strong>: the one that seems nearest to the goal.",
-        "If it is the goal, return the path and stop.",
-        "Mark it as explored. Add every child that is not explored and not in the queue, with its h.",
+        "Remove the node with the <strong>smallest h</strong>: the one that seems nearest to the goal. Its g plays <strong>no part</strong> in this choice.",
+        "If it is the goal, return the path and its cost g(goal), and stop.",
+        "Mark it as explored. For every child that is not explored and not in the queue: <strong>g(child) = g(node) + step cost</strong>, then add it with its h.",
         "Go to step 2.",
     ]
-    rows = [["S (h 9)", "A 7, B 8, C 8"],
-            ["A (h 7)", "D 4, E 6, B 8, C 8"],
-            ["D (h 4)", "E 6, B 8, C 8 <em>(dead end: nothing new)</em>"],
-            ["E (h 6)", "J 3, K 4, B 8, C 8 <em>(B is already in the queue: skip)</em>"],
-            ["J (h 3)", "G 0, K 4, B 8, C 8"],
-            ["<strong>G (h 0)</strong>", "goal: <strong>S → A → E → J → G = 2 + 4 + 6 + 5 = 17</strong>"]]
+    rows = [["S (h 9, g 0)", "A 7 (g 2), B 8 (g 5), C 8 (g 3)"],
+            ["A (h 7, g 2)", "D 4 (g 5), E 6 (g 6), B 8 (g 5), C 8 (g 3)"],
+            ["D (h 4, g 5)", "E 6 (g 6), B 8 (g 5), C 8 (g 3) <em>(dead end: nothing new)</em>"],
+            ["E (h 6, g 6)", "J 3 (g 12), K 4 (g 13), B 8 (g 5), C 8 (g 3) <em>(B is already in the queue: skip)</em>"],
+            ["J (h 3, g 12)", "G 0 (g 17), K 4 (g 13), B 8 (g 5), C 8 (g 3)"],
+            ["<strong>G (h 0, g 17)</strong>", "goal: <strong>S → A → E → J → G = 2 + 4 + 6 + 5 = 17</strong> = g(G)"]]
     body = _body(
-        "<strong>Greedy best-first</strong> asks: <em>which place looks nearest to the goal?</em> It takes the node with the smallest <strong>h</strong>, a guess of the cost <strong>ahead</strong>, and never adds up the road costs (they are faded). A larger graph with a trap: press <strong>Next step</strong>, then switch to lowest cost first and compare.",
-        _stepper("greedy", fig, GREEDY_GRAPH), steps, ["Visit", "Priority queue after it (by h)"], rows,
+        "<strong>Greedy best-first</strong> asks: <em>which place looks nearest to the goal?</em> It takes the node with the smallest <strong>h</strong>, a guess of the cost <strong>ahead</strong>: <strong>f(n) = h(n)</strong>. It still keeps <strong>g</strong>, the cost of the way so far, but only to report what the path costs: g never decides which node comes out. A larger graph with a trap: press <strong>Next step</strong>, then switch to lowest cost first and compare.",
+        _stepper("greedy", fig, GREEDY_GRAPH), steps, ["Visit (h, g)", "Priority queue after it: sorted by h; (g) is recorded, not used to sort"], rows,
         '<div class="table-wrap"><table class="k3-roomy k3-gvh"><thead><tr><th></th><th><i class="k3-dot" style="background:#c98a06"></i>Lowest cost first</th><th><i class="k3-dot" style="background:#e4572e"></i>Greedy best-first</th></tr></thead><tbody>'
         '<tr><td>Sorts the queue by</td><td><strong>g(n)</strong>: cost of the way behind, exact</td><td><strong>h(n)</strong>: guess of the way ahead</td></tr>'
+        '<tr><td>Uses g for</td><td>choosing the next node</td><td>only the cost of the path at the end</td></tr>'
         '<tr><td>Where they split</td><td>after A it takes <strong>C</strong> (g 3): cheap so far</td><td>after A it takes <strong>D</strong> (h 4): looks near, but is a dead end</td></tr>'
         '<tr><td>Changes a value in the queue?</td><td>yes, when a cheaper way is found</td><td>no, it skips known nodes (B at visit 4)</td></tr>'
         '<tr><td>Result here</td><td>10 visits, cost <strong>12</strong> (optimal: S → C → F → K → G)</td><td>6 visits, cost <strong>17</strong> (not optimal)</td></tr>'
         '</tbody></table></div>'
-        '<div class="c2-callout warn"><strong>Fast, but not optimal, even with a good h.</strong> Every h here is admissible and consistent. Greedy still pays 17 instead of 12, because it never asks what the roads behind it cost. C, the start of the best way, is still waiting in the queue with h 8. A* will use both numbers: f = g + h.</div>')
+        '<div class="c2-callout warn"><strong>Fast, but not optimal, even with a good h.</strong> Every h here is admissible and consistent. Greedy still pays 17 instead of 12: it knows g at every node, but never uses it to choose. C, the start of the best way, is still waiting in the queue with h 8. A* will use both numbers: f = g + h.</div>')
     return ("§3.2.2.2 Greedy best-first • Algorithm and diagram", body, note(
         "This graph is larger than the last one: ten places, and it has two traps. The steps are the same as for lowest cost first. Only the sorting is different: the smallest h comes out first.\n\nThe road costs are grey and faded, because greedy never adds them up. The orange tags are the only numbers it uses. Press Next step.\n\nFrom S, the children are A with h 7, B with 8 and C with 8. A looks nearest, so A comes out. A gives D with h 4 and E with h 6. D looks very close, so D comes out next. But D is a dead end: its only road goes back to A. Nothing new is added. Greedy does not panic. It simply takes the next smallest h from the queue, which is E. This is how a best-first search goes back: through the queue, not by walking.\n\nFrom E, B is a neighbour, but B is already in the queue, so greedy skips it. It adds J with h 3 and K with h 4. J comes out, and J gives G with h 0. G comes out. Six visits.\n\nNow add the real road costs: 2 plus 4 plus 6 plus 5 is 17. The best way is S, C, F, K, G, which costs 12. C was in the queue the whole time, waiting with h 8.",
         "A navigation app that always takes the road pointing most directly to the destination can end up on a slow mountain road, or in a dead-end street.",

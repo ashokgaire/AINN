@@ -254,7 +254,7 @@ def graph_walk(sol, mode):
             if mode == "ucs":
                 return f"g {g[m]}"
             if mode == "greedy":
-                return f"h {CW_H[m]}"
+                return f"h {CW_H[m]} · g {g[m]}"
             return f"f {g[m]}+{CW_H[m]}={g[m] + CW_H[m]}"
         vals = {m: (text(m), m in fresh) for m in list(queue) + [n]}
         path = []
@@ -263,12 +263,12 @@ def graph_walk(sol, mode):
             while m:
                 path.insert(0, m)
                 m = parent[m]
-        svg = graph_svg(mode != "ucs", closed, queue, n, vals, path, colour, mode == "greedy")
+        svg = graph_svg(mode != "ucs", closed, queue, n, vals, path, colour)
         pv = {"ucs": g[n], "greedy": CW_H[n], "astar": g[n] + CW_H[n]}[mode]
         if n == "G":
             cost = " + ".join(str(next(c for b, c in ADJ[a] if b == bb)) for a, bb in zip(path, path[1:]))
             say = (f"<b>G</b> leaves the queue with {key} = {pv}: stop. Path <b>{' → '.join(path)}</b>, real cost {cost} = <b>{g['G']}</b>, after {i + 1} visits."
-                   + (" Greedy never added up the road costs, so it did not see that 8 was possible." if mode == "greedy" else ""))
+                   + (" Greedy knew g at every step but never used it to choose, so it did not see that 8 was possible." if mode == "greedy" else ""))
         else:
             parts = []
             for m, kind, old in changes:

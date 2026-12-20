@@ -94,7 +94,13 @@
 
       const tag = (n, x, y, f, M, dx = 0) => {
         if (mode === "greedy") {
-          return `<rect x="${x - 33}" y="${y - 14}" width="66" height="28" rx="14" fill="#fdf1e6" stroke="${M.colour}" stroke-width="2"/><text x="${x}" y="${y + 6}" class="pq-t" style="fill:${M.dark}">h = ${G.h[n]}</text>`;
+          /* h sorts the queue (orange); g, the cost so far, is recorded once the node is reached (grey-gold). */
+          if (!(n in f.g)) return `<rect x="${x - 33}" y="${y - 14}" width="66" height="28" rx="14" fill="#fdf1e6" stroke="${M.colour}" stroke-width="2"/><text x="${x}" y="${y + 6}" class="pq-t" style="fill:${M.dark}">h = ${G.h[n]}</text>`;
+          const parts = [[`h${G.h[n]}`, M.dark], ["  ·  ", "#8a9bab"], [`g${f.g[n]}`, "#8a6d2a"]];
+          const w = parts.map(q => q[0]).join("").length * 9 + 18;
+          x += Math.sign(dx) * Math.max(0, w / 2 - 33);
+          return `<rect x="${x - w / 2}" y="${y - 14}" width="${w}" height="28" rx="14" fill="#fdf1e6" stroke="${M.colour}" stroke-width="2"/>`
+            + `<text x="${x}" y="${y + 6}" class="pq-t" xml:space="preserve">${parts.map(([t, c]) => `<tspan style="fill:${c}">${t}</tspan>`).join("")}</text>`;
         }
         if (mode === "astar" && !(n in f.g)) {
           /* Not reached yet: g is unknown, but h is a fixed property of the place, so show it from the start. */
@@ -119,7 +125,7 @@
       };
       const checkText = (c, M) => {
         if (c.kind === "explored") return "explored";
-        if (mode === "greedy") return c.kind === "new" ? `new: h ${G.h[c.n]}` : "in queue";
+        if (mode === "greedy") return c.kind === "new" ? `new: h ${G.h[c.n]}, g ${c.ng}` : "in queue";
         if (mode === "astar") {
           const h = G.h[c.n], f = c.ng + h;
           return c.kind === "new" ? `${c.ng}+${h}=${f} new` : c.kind === "better" ? `f ${f} < ${c.old + h}` : `f ${f} ≥ ${c.old + h}`;
@@ -140,7 +146,7 @@
           else if (has(checked, a, b)) { stroke = M.colour; w = 4; dash = 'stroke-dasharray="9 7"'; }
           else if (has(tree, a, b)) { stroke = M.colour; w = 4; dash = 'stroke-opacity=".45"'; }
           out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" ${dash}/>`);
-          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, faint = mode === "greedy";
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, faint = false;
           out.push(`<rect x="${mx - 15}" y="${my - 14}" width="30" height="26" rx="6" fill="${faint ? "#f4f7f9" : "#fff"}" stroke="${faint ? "#d3dde5" : "#c5d4e0"}" ${faint ? 'stroke-dasharray="3 3"' : ""}/><text x="${mx}" y="${my + 5}" class="pq-t" style="fill:${faint ? "#8a9bab" : "#21374e"}">${c}</text>`);
         });
         const inQ = new Set(f.queue.map(q => q.n));
@@ -194,23 +200,23 @@
         }
         if (f.phase === "init") return ["Start", mode === "ucs"
           ? `Put <b>S</b> into the queue with <b>g = 0</b>: nothing is paid yet. The queue will always give out the node with the <b>smallest g</b>, the cheapest way found so far.`
-          : `Put <b>S</b> into the queue with <b>h = ${G.h[G.start]}</b>, its guess of the distance to G. The queue will always give out the node with the <b>smallest h</b>, the one that <em>looks</em> nearest to G.`];
+          : `Put <b>S</b> into the queue with <b>h = ${G.h[G.start]}</b> and <b>g = 0</b>. Greedy sorts by <b>f(n) = h(n)</b>: the queue always gives out the node with the <b>smallest h</b>, the one that <em>looks</em> nearest to G. g is the cost of the way so far; greedy writes it down only to know what the path costs at the end.`];
         if (f.phase === "pick") {
           const others = f.queue.slice(1).map(q => `${q.n} ${q.v}`).join(", ");
           return [`Visit ${f.visits + 1}: take the smallest out`, mode === "ucs"
             ? `<b>${f.cur} (g = ${f.g[f.cur]})</b> has the smallest g${others ? `, smaller than ${others}` : ""}. It is the cheapest place that we know and have not explored.`
-            : `<b>${f.cur} (h = ${G.h[f.cur]})</b> has the smallest h${others ? `, smaller than ${others}` : ""}. It <em>seems</em> nearest to G. The real cost of the way to ${f.cur} is ${f.g[f.cur]}, but greedy does not look at it.`];
+            : `<b>${f.cur} (h = ${G.h[f.cur]})</b> has the smallest h${others ? `, smaller than ${others}` : ""}. It <em>seems</em> nearest to G. Its g = ${f.g[f.cur]} (the cost of the way to ${f.cur}) is known, but greedy does not use g to choose.`];
         }
         if (f.phase === "goal") {
           const p = f.path, costs = sumOf(p);
           return ["Goal: stop", mode === "ucs"
             ? `<b>G</b> comes out of the queue with g = ${f.g[G.goal]}. Every other node in the queue costs at least as much, so <b>no cheaper way exists</b>.<br><b>${way(p)}</b> = ${costs.join(" + ")} = <b>${f.g[G.goal]}</b>, after ${f.visits} visits.`
-            : `<b>G</b> comes out of the queue: h = 0. Greedy stops at once.<br><b>${way(p)}</b>: real cost ${costs.join(" + ")} = <b>${f.g[G.goal]}</b>, after only ${f.visits} visits. It never compared the price of the roads, so it cannot know whether a cheaper way exists.`];
+            : `<b>G</b> comes out of the queue: h = 0. Greedy stops at once.<br><b>${way(p)}</b>: g(G) = ${costs.join(" + ")} = <b>${f.g[G.goal]}</b>, after only ${f.visits} visits. It had g all along but never used it to choose, so it cannot know whether a cheaper way exists.`];
         }
         const lines = f.checks.map(c => {
           if (c.kind === "explored") return `<li class="pq-skip"><b>${c.n}</b>: already explored → skip</li>`;
           if (mode === "greedy") return c.kind === "new"
-            ? `<li><b>${c.n}</b>: new → add with <b>h = ${G.h[c.n]}</b> <span class="pq-aside">(real road ${f.cur}→${c.n} costs ${c.c}: ignored)</span></li>`
+            ? `<li><b>${c.n}</b>: new → add with <b>h = ${G.h[c.n]}</b> <span class="pq-aside">(g = g(${f.cur}) + ${c.c} = ${c.base} + ${c.c} = ${c.ng}: recorded, not used to sort)</span></li>`
             : `<li class="pq-skip"><b>${c.n}</b>: already in the queue → skip. Greedy never changes a value.</li>`;
           const sum = `g(${f.cur}) + ${c.c} = ${c.base} + ${c.c} = <b>${c.ng}</b>`;
           if (c.kind === "new") return `<li><b>${c.n}</b>: ${sum} → new, add it${c.n === G.goal ? ". G is in the queue, but we <b>do not stop yet</b>: a cheaper way may still come." : ""}</li>`;
@@ -234,10 +240,10 @@
         $("queue").innerHTML = q.length ? q.map((x, i) => {
           const out = (f.phase === "pick" || f.phase === "goal") && i === 0;
           const k = fresh.get(x.n), old = k === "better" ? f.checks.find(c => c.n === x.n).old : null;
-          return `<div class="pq-chip ${out ? "out" : ""} ${k === "new" || k === "better" ? "fresh" : ""}">${out ? '<em>comes out</em>' : ""}<b>${x.n}</b><span>${M.key} ${old !== null ? `<s>${old}</s> ` : ""}${x.v}</span>${x.via ? `<small>via ${x.via}</small>` : "<small>start</small>"}</div>`;
+          return `<div class="pq-chip ${out ? "out" : ""} ${k === "new" || k === "better" ? "fresh" : ""}">${out ? '<em>comes out</em>' : ""}<b>${x.n}</b><span>${M.key} ${old !== null ? `<s>${old}</s> ` : ""}${x.v}${mode === "greedy" && x.n in f.g ? ` <small class="pq-g">g ${f.g[x.n]}</small>` : ""}</span>${x.via ? `<small>via ${x.via}</small>` : "<small>start</small>"}</div>`;
         }).join("") : `<p class="c2-small">empty</p>`;
         $("explored").textContent = f.explored.length ? f.explored.join(", ") : "nothing yet";
-        $("tagkey").innerHTML = mode === "ucs" ? `<b style="color:${M.dark}">g</b> = cost of the cheapest way found so far` : mode === "greedy" ? `<b style="color:${M.dark}">h</b> = guess of the cost still to G; grey road costs are not used` : `<b style="color:#8a5a00">g</b> cost so far + <b style="color:#b34a14">h</b> guess ahead = <b style="color:${M.dark}">f</b> priority; dashed tag: h of a place not reached yet`;
+        $("tagkey").innerHTML = mode === "ucs" ? `<b style="color:${M.dark}">g</b> = cost of the cheapest way found so far` : mode === "greedy" ? `<b style="color:${M.dark}">h</b> = guess of the cost still to G (sorts the queue) · <b style="color:#8a6d2a">g</b> = cost so far (recorded, not used to sort)` : `<b style="color:#8a5a00">g</b> cost so far + <b style="color:#b34a14">h</b> guess ahead = <b style="color:${M.dark}">f</b> priority; dashed tag: h of a place not reached yet`;
         $("count").textContent = `step ${at + 1} / ${frames.length}`;
         $("back").disabled = $("first").disabled = at === 0;
         $("next").disabled = at === frames.length - 1;

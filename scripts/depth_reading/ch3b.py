@@ -89,32 +89,36 @@ When you need an answer quickly and a slightly longer path does no harm: a game 
 """,
 
 "§3.2.2.2 Greedy best-first • Algorithm and diagram": """
-Greedy best-first uses the same steps as uniform-cost search, but sorts the queue by **h**, a guess of the cost ahead. The road costs are faded in the diagram because greedy never adds them up.
+Greedy best-first uses the same steps as uniform-cost search, but sorts the queue by **h**, a guess of the cost ahead: **f(n) = h(n)**. It still keeps **g(n)**, the cost of the path so far, exactly as uniform-cost search does, but only to report what the path costs. g never decides which node comes out.
 
 ## The algorithm
-1. Put the start in a priority queue ordered by h.
+1. Put the start in a priority queue with g = 0, ordered by h.
 2. If the queue is empty, return failure.
-3. Remove the node with the smallest h.
-4. If it is the goal, return the path and stop.
+3. Remove the node with the smallest h (its g plays no part in the choice).
+4. If it is the goal, return the path and its cost g(goal), and stop.
 5. Mark it as explored.
-6. Add every child that is neither explored nor already in the queue, with its h.
+6. For every child that is neither explored nor already in the queue: g(child) = g(node) + step cost; add it with its h.
 7. Go to step 2.
+
+> Remember: g and h are both on the table. UCS sorts by g, greedy sorts by h, A* sorts by g + h. Greedy *has* g; it just does not use it to choose.
 
 ## Reading the trace
 The graph has ten places. Every h is admissible and consistent: it never overestimates.
 
-1. **S (h 9)** → children A 7, B 8, C 8. Queue: A 7, B 8, C 8.
-2. **A (h 7)** → children D 4, E 6. Queue: D 4, E 6, B 8, C 8.
-3. **D (h 4)**: a **dead end**, its only road goes back to A. Nothing is added. Queue: E 6, B 8, C 8.
-4. **E (h 6)** → B is already in the queue, so it is **skipped**; J 3 and K 4 are added. Queue: J 3, K 4, B 8, C 8.
-5. **J (h 3)** → G 0. Queue: G 0, K 4, B 8, C 8.
-6. **G (h 0)** comes out: stop.
+The queue is sorted by h; the g in brackets is recorded but never used to sort.
 
-Path S → A → E → J → G, real cost 2 + 4 + 6 + 5 = **17**, after 6 visits. The cheapest path is S → C → F → K → G = 3 + 2 + 3 + 4 = **12**. C was in the queue from the first visit, waiting with h 8.
+1. **S (h 9, g 0)** → children A 7 (g 2), B 8 (g 5), C 8 (g 3).
+2. **A (h 7, g 2)** → children D 4 (g 5), E 6 (g 6). Queue: D 4, E 6, B 8, C 8.
+3. **D (h 4, g 5)**: a **dead end**, its only road goes back to A. Nothing is added. Queue: E 6, B 8, C 8.
+4. **E (h 6, g 6)** → B is already in the queue, so it is **skipped**; J 3 (g 12) and K 4 (g 13) are added. Queue: J 3, K 4, B 8, C 8.
+5. **J (h 3, g 12)** → G 0 (g 17). Queue: G 0, K 4, B 8, C 8.
+6. **G (h 0, g 17)** comes out: stop.
+
+Path S → A → E → J → G, cost g(G) = 2 + 4 + 6 + 5 = **17**, after 6 visits. The cheapest path is S → C → F → K → G = 3 + 2 + 3 + 4 = **12**. C was in the queue from the first visit, waiting with h 8.
 
 ## Two things that make this graph harder
 - **The dead end.** Greedy does not walk back along the roads. It just takes the next smallest h out of the queue. Going back happens through the queue.
-- **The skip.** At E, greedy meets B a second time. B is already in the queue, so greedy ignores it. The value of B is h(B), and h does not depend on the way, so there is nothing to update.
+- **The skip.** At E, greedy meets B a second time. B is already in the queue, so greedy ignores it. The priority of B is h(B), and h does not depend on the way, so there is nothing to update. (Through E, B would cost g 8 instead of 5; greedy does not compare.)
 
 > Example: Lowest cost first on the same graph needs 10 visits and finds 12. A* needs 8 visits and also finds 12.
 
@@ -138,10 +142,11 @@ Run greedy best-first search from S to G on the same graph as the lowest-cost cl
 - **Greedy** asks "how far does G still seem?" (h, looking ahead). It points the search towards G, so it needs fewer visits. But h is only a guess, and greedy forgets g.
 
 ## How to work
-1. Sort the queue by h only. Ignore the grey road costs while searching.
-2. After each visit write the queue with the h of each node.
-3. When you reach G, **then** add the real road costs along the path you found.
-4. Compare the cost and the number of visits with the lowest-cost result.
+1. Sort the queue by h only: f(n) = h(n).
+2. Keep g as well (g(child) = g(node) + road cost) and write it in brackets, but never use it to choose.
+3. After each visit write the queue: smallest h first, g in brackets.
+4. When G comes out, its g is the cost of the path you found.
+5. Compare the cost and the number of visits with the lowest-cost result.
 
 ## What to look for
 Find the step where greedy takes a road that looks good by h but is expensive in reality. That is exactly the weakness A* fixes by adding g.

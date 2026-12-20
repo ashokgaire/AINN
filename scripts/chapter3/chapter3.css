@@ -176,6 +176,7 @@
 .pq-chip{position:relative;display:grid;justify-items:center;min-width:58px;padding:6px 9px 5px;border-radius:10px;background:#fff8e6;border:2px solid #f2b632}
 .pq-chip b{font-size:1.2rem;color:#21374e;line-height:1.1}.pq-chip span{font-weight:800;color:var(--pq-dark);font-size:.9rem}
 .pq-chip s{color:#9aa8b5;font-weight:600}.pq-chip small{font-size:.72rem;color:#60748a}
+.pq-chip small.pq-g{display:inline;color:#8a6d2a;font-weight:700}
 .pq-chip.out{border-color:var(--pq);box-shadow:0 0 0 3px var(--pq-soft);background:#fff}
 .pq-chip.out em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:.68rem;font-weight:800;color:var(--pq-dark);text-transform:uppercase;letter-spacing:.04em}
 .pq-chip.fresh{animation:pqfresh .9s ease-out}
