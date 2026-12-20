@@ -99,9 +99,6 @@ def slide_docs(chapter_slides, asset_prefix: str) -> list[dict]:
         ch = int(num)
         for i, slide in enumerate(slides, 1):
             notes = slide.get("notes") or ""
-            cut = notes.find('<div class="lecturer-only">')
-            if cut >= 0:
-                notes = notes[:cut]
             text = html_text(slide["body"] + " " + notes)
             text = re.sub(r"Depth reading · about \d+ min(ute)?s?", " ", text)
             stitle = html_text(slide["title"])

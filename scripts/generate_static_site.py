@@ -675,7 +675,6 @@ def build_index_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = ""
   <div class="ch-stats">{"".join(f"<span>{s}</span>" for s in stats)}</div>
   <div class="actions">
     <a class="btn btn-primary" href="{asset_prefix}{escape(href)}">Open slides ↗</a>
-    <a class="btn btn-ghost" href="{asset_prefix}{escape(href)}?lecturer">Lecturer view</a>
     <a class="btn btn-ghost" href="{asset_prefix}{escape(pptx)}" download>PPTX</a>
   </div>
 </article>""")

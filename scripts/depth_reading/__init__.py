@@ -16,9 +16,8 @@ reading written in a small markup:
 
     Inline: **bold**, _italic_, `code`. A single * stays literal (A*, h*). Text is escaped, so < and > are safe.
 
-apply_reading(chapter_key, slides) puts the reading in slide["notes"]. The old lecturer notes are
-kept after it inside <div class="lecturer-only">, which is shown only when the page is opened with
-?lecturer in its URL (spoken script, expected answers and classwork solutions stay with the lecturer).
+apply_reading(chapter_key, slides) puts the reading in slide["notes"]. The decks carry no lecturer
+notes: whatever notes a deck builder wrote are dropped, so a slide shows its depth reading or nothing.
 """
 
 import importlib
@@ -130,19 +129,17 @@ def load(chapter_key):
 
 
 def apply_reading(chapter_key, slides):
-    """Replace each slide's notes with its depth reading; keep the lecturer notes for ?lecturer."""
+    """Replace each slide's notes with its depth reading (lecturer notes are dropped)."""
     reading = load(chapter_key)
     missing = []
     for slide in slides:
         own = slide.pop("reading", None)  # a generated slide (e.g. a section break) may bring its own reading
         text = reading.get(slide["title"], own)
-        old = slide.get("notes", "")
-        if "lecturer-only" in old:  # already applied
-            continue
         if text is None:
             missing.append(slide["title"])
+            slide["notes"] = ""
             continue
-        slide["notes"] = render_reading(text) + (f'<div class="lecturer-only">{old}</div>' if old else "")
+        slide["notes"] = render_reading(text)
     if missing:
         print(f"[depth reading] {chapter_key}: no reading for {len(missing)} slide(s):", file=sys.stderr)
         for title in missing:
@@ -174,11 +171,7 @@ CSS = """
 .dr-check details{margin-top:6px}.dr-check summary{cursor:pointer;font-weight:650;font-size:.9rem;padding:0}
 .dr-code{background:rgba(127,145,165,.13);border:1px solid rgba(127,145,165,.3);border-radius:8px;padding:10px 14px;overflow:auto;font-size:.86rem;line-height:1.5;margin:10px 0}
 .dr-code code{background:none;padding:0}
-.lecturer-only{display:none}
-body.lecturer .lecturer-only{display:block}
 @media(max-width:620px){.dr-terms dl{grid-template-columns:1fr}.dr-terms dd{margin-bottom:6px}}
 """
 
-SCRIPT = """
-if (new URLSearchParams(location.search).has("lecturer")) document.body.classList.add("lecturer");
-"""
+SCRIPT = ""

@@ -2259,7 +2259,7 @@ def main():
                 chapter,
             )
             slides = render_slide_data(ppt_slides, chapter)
-        # Students see a depth reading under each slide; lecturer notes need ?lecturer in the URL.
+        # Each slide shows its depth reading; the lecturer notes are not published.
         apply_reading(chapter["key"], slides)
         extra_css += READING_CSS
         extra_script = READING_SCRIPT + extra_script

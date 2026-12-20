@@ -44,7 +44,6 @@ CSS = """
 SCRIPT = r"""
 (function () {
   const STOP = new Set("a an and are as at be by can do does for from how in into is it its of on or that the this to was what when where which who why will with".split(" "));
-  const lecturer = new URLSearchParams(location.search).has("lecturer");
   function norm(s) { return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); }
   function stem(w) {
     if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
@@ -78,7 +77,7 @@ SCRIPT = r"""
     const parser = new DOMParser();
     texts = slides.map(slide => {
       const doc = parser.parseFromString("<div>" + slide.body + (slide.notes || "") + "</div>", "text/html");
-      doc.querySelectorAll("script,style" + (lecturer ? "" : ",.lecturer-only")).forEach(n => n.remove());
+      doc.querySelectorAll("script,style").forEach(n => n.remove());
       doc.querySelectorAll("td,th,li,p,div,h1,h2,h3,h4,dt,dd,tr,summary,br,figcaption").forEach(n => n.append(" "));
       const body = (doc.body.textContent || "").replace(/\s+/g, " ").trim();
       return {title: slide.title, body, ntitle: norm(slide.title), nbody: norm(body)};
@@ -154,7 +153,6 @@ SCRIPT = r"""
       acceptNode(node) {
         const p = node.parentElement;
         if (!p || p.closest("script,style,svg,textarea,mark,button,select")) return NodeFilter.FILTER_REJECT;
-        if (!lecturer && p.closest(".lecturer-only")) return NodeFilter.FILTER_REJECT;
         return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
