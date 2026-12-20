@@ -1,14 +1,17 @@
-"""Publish the student site to its own public GitHub Pages repository.
+"""Publish the student site to the GitHub Pages branch (SITE_REPO / SITE_BRANCH in ../.env).
 
-The Slides repository stays private (it holds lab solutions, scripts and unreleased
-chapters). This script copies only what the public pages actually link to, for the
-chapters released by MAX_PUBLISHED_CHAPTER in ../.env, into a local clone of the
-site repository (SITE_REPO in .env, e.g. ainn-ncit/ainn-ncit.github.io).
+Only what the public pages actually link to, for the chapters released by
+MAX_PUBLISHED_CHAPTER, is copied: no lab solutions, scripts, review site or unreleased
+chapters. The site branch shares no history with the course branches.
+
+If SITE_REPO is this repository (e.g. ashokgaire/Slides with SITE_BRANCH=ainn-release), the
+branch is checked out as a git worktree next to this folder (NCIT/Slides-ainn-release);
+otherwise SITE_REPO is cloned there (NCIT/<repo name>).
 
     python3 deploy_site.py            # rebuild, copy, show what would change (no commit)
     python3 deploy_site.py --push     # ...then commit and push: the live site updates
 
-The clone lives next to this repository: ../../<repo name>, e.g. NCIT/ainn-ncit.github.io.
+GitHub settings once: Settings → Pages → Deploy from a branch → SITE_BRANCH, folder / (root).
 """
 
 from __future__ import annotations
@@ -28,8 +31,19 @@ import lab_setup_cells
 
 COURSE_DIR = Path(__file__).resolve().parent.parent
 REPO = course_config.SITE_REPO
-SITE_DIR = COURSE_DIR.parent / REPO.split("/")[1]
 BRANCH = course_config.SITE_BRANCH
+SITE_URL = course_config.site_url()
+
+
+def _origin_repo() -> str:
+    url = subprocess.run(["git", "remote", "get-url", "origin"], cwd=COURSE_DIR, text=True,
+                         capture_output=True).stdout.strip()
+    m = re.search(r"github\.com[:/](.+?)(?:\.git)?$", url)
+    return m.group(1) if m else ""
+
+
+SAME_REPO = _origin_repo().lower() == REPO.lower()
+SITE_DIR = COURSE_DIR.parent / (f"{COURSE_DIR.name}-{BRANCH}" if SAME_REPO else REPO.split("/")[1])
 
 ENTRY_PAGES = ["index.html", "lecture_slides.html", "search.html", "past_papers.html",
                "question_bank.html", "exam_guide.html", "assessments.html", "submit.html"]
@@ -108,6 +122,24 @@ def run(*cmd: str, cwd: Path = SITE_DIR) -> str:
     return subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True).stdout
 
 
+def prepare_site_dir() -> None:
+    """Check out the site branch into SITE_DIR (worktree of this repo, or a clone of SITE_REPO)."""
+    if not SAME_REPO:
+        url = f"git@github.com:{REPO}.git"
+        print(f"Cloning {url} into {SITE_DIR} ...")
+        subprocess.run(["git", "clone", url, str(SITE_DIR)], check=True)
+        return
+    remote = run("git", "ls-remote", "--heads", "origin", BRANCH, cwd=COURSE_DIR).strip()
+    print(f"Creating worktree {SITE_DIR} for branch {BRANCH} ...")
+    if remote:
+        run("git", "fetch", "origin", f"{BRANCH}:{BRANCH}", cwd=COURSE_DIR)
+        run("git", "worktree", "add", str(SITE_DIR), BRANCH, cwd=COURSE_DIR)
+    else:  # first deploy: a fresh branch with no history from the course branches
+        run("git", "worktree", "add", "--detach", str(SITE_DIR), cwd=COURSE_DIR)
+        run("git", "checkout", "-q", "--orphan", BRANCH)
+        run("git", "rm", "-rfq", ".")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--push", action="store_true", help="commit and push to GitHub (updates the live site)")
@@ -117,10 +149,8 @@ def main() -> None:
     files = collect_files()
     check(files)
 
-    if not (SITE_DIR / ".git").is_dir():
-        url = f"git@github.com:{REPO}.git"
-        print(f"Cloning {url} into {SITE_DIR} ...")
-        subprocess.run(["git", "clone", url, str(SITE_DIR)], check=True)
+    if not (SITE_DIR / ".git").exists():
+        prepare_site_dir()
 
     for item in SITE_DIR.iterdir():
         if item.name not in KEEP_IN_SITE:
@@ -131,8 +161,8 @@ def main() -> None:
         shutil.copy2(src, dest)
     (SITE_DIR / "README.md").write_text(
         "# CMP 342 · Artificial Intelligence & Neural Network (NCIT)\n\n"
-        f"Course website: https://{REPO.split('/')[1]}/\n\n"
-        "Generated from the private course repository by `scripts/deploy_site.py`. "
+        f"Course website: {SITE_URL}\n\n"
+        "Generated from the course sources by `scripts/deploy_site.py`. "
         "Do not edit files here by hand; they are replaced on every deploy.\n",
         encoding="utf-8",
     )
@@ -150,7 +180,7 @@ def main() -> None:
         return
     run("git", "commit", "-m", f"Publish course site (Chapters 0–{course_config.MAX_PUBLISHED_CHAPTER})")
     subprocess.run(["git", "push", "origin", f"HEAD:{BRANCH}"], cwd=SITE_DIR, check=True)
-    print(f"\nPushed. The site updates in about a minute: https://{REPO.split('/')[1]}/")
+    print(f"\nPushed {BRANCH}. The site updates in about a minute: {SITE_URL}")
 
 
 if __name__ == "__main__":

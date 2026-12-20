@@ -25,11 +25,11 @@ import qb_solutions
 from qb_solutions.pp_figures import figures_for as pp_figures_for
 from past_papers_data import CHAPTER_NAMES as PP_CHAPTER_NAMES, PAPERS as PP_PAPERS, QUESTIONS as PP_QUESTIONS
 from question_bank_data import QUESTION_BANK
+from course_config import LAST_CHAPTER, MAX_PUBLISHED_CHAPTER, SITE_BRANCH, SITE_REPO as DEFAULT_GH_REPO, SUBMISSION_FORM_PREFILL
 
 COURSE_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_GH_BRANCH = "main"
+DEFAULT_GH_BRANCH = SITE_BRANCH
 # Published GitHub Pages scope comes from MAX_PUBLISHED_CHAPTER in ../.env; review/ always builds ALL chapters.
-from course_config import LAST_CHAPTER, MAX_PUBLISHED_CHAPTER, SITE_REPO as DEFAULT_GH_REPO, SUBMISSION_FORM_PREFILL
 
 
 def _ch_num(label: str) -> int:

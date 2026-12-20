@@ -12,16 +12,11 @@ import json
 import re
 from pathlib import Path
 
-from course_config import SITE_REPO
+from course_config import site_url
 
 COURSE_DIR = Path(__file__).resolve().parent.parent
 TAG = "course-setup"
 FOLDERS = ["labs", "lab_solutions", "Assessments"]
-
-
-def site_url() -> str:
-    owner, repo = SITE_REPO.split("/")
-    return f"https://{repo}/" if repo.lower() == f"{owner.lower()}.github.io" else f"https://{owner}.github.io/{repo}/"
 
 
 def _code(nb: dict) -> str:

@@ -59,6 +59,13 @@ MAX_PUBLISHED_CHAPTER = max_published_chapter()
 # Google Form prefill template from scripts/submission_form.gs; empty = no Submit buttons.
 SUBMISSION_FORM_PREFILL = setting("SUBMISSION_FORM_PREFILL", "") or ""
 
-# Public GitHub repository that serves the site; the "Open in Colab" buttons open notebooks from it.
+# Public GitHub repository and branch that serve the site (GitHub Pages); the "Open in Colab" buttons
+# open notebooks from it. The branch may live in this same repository, e.g. SITE_BRANCH=ainn-release.
 SITE_REPO = setting("SITE_REPO", "ainn-ncit/ainn-ncit.github.io") or "ainn-ncit/ainn-ncit.github.io"
 SITE_BRANCH = setting("SITE_BRANCH", "main") or "main"
+
+
+def site_url() -> str:
+    """Address GitHub Pages serves SITE_REPO at: a user/org site or a project site."""
+    owner, repo = SITE_REPO.split("/")
+    return f"https://{repo}/" if repo.lower() == f"{owner.lower()}.github.io" else f"https://{owner}.github.io/{repo}/"

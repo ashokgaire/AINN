@@ -200,8 +200,8 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
 <script>
 (function(){
   const seg = location.pathname.split("/").filter(Boolean)[0];
-  const repo = localStorage.getItem("cmp342_gh_repo") || (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] + "/" + (seg && !seg.includes(".") ? seg : location.hostname) : "ainn-ncit/ainn-ncit.github.io");
-  const branch = localStorage.getItem("cmp342_gh_branch") || "main";
+  const repo = localStorage.getItem("cmp342_gh_repo") || (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] + "/" + (seg && !seg.includes(".") ? seg : location.hostname) : "ashokgaire/AINN");
+  const branch = localStorage.getItem("cmp342_gh_branch") || "ainn-release";
   document.querySelectorAll(".colab-link").forEach(a => {
     a.href = "https://colab.research.google.com/github/" + repo + "/blob/" + branch + "/" + a.dataset.nb;
   });
