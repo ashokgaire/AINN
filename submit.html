@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 · Submit your work · NCIT</title>
+<style>
+:root{
+  --ink:#17263a; --muted:#576a7d; --teal:#196861; --teal-dark:#124d47;
+  --amber:#b86b09; --paper:#f4f7f8; --card:#ffffff; --line:#d8e3e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--teal)}
+.nav-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-inner{width:min(1160px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:-.02em;color:var(--ink);text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.brand span{background:var(--teal);color:#fff;font-size:.72rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:650;font-size:.92rem;padding:7px 12px;border-radius:8px}
+.nav-links a:hover,.nav-links a.active{background:#e7f3f1;color:var(--teal-dark)}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.hero{padding:44px 0 28px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:10px 0 14px;max-width:860px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:800px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{border:1px solid #c6ddd9;background:#fff;padding:6px 12px;border-radius:999px;font-size:.86rem;color:#245954;font-weight:600}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:34px 0 16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sec-head h2{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #1d34480a;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#98c4be}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#687b8f}
+.card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:9px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-colab{background:#fff8eb;color:#8f5200;border-color:#f0cf92}
+.btn-colab:hover{background:#ffefd1}
+.btn-ghost{background:#f3f7f9;color:var(--ink);border-color:#d4e0e8}
+.btn-ghost:hover{background:#e7eff4}
+.btn-submit{background:#eef0ff;color:#3a3f9e;border-color:#c9cdf5}
+.btn-submit:hover{background:#e0e3ff}
+.badge{display:inline-block;background:#eef4f7;color:#3c5368;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:650}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.filter-btn{border:1px solid var(--line);background:#f7fafb;color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:650;font-size:.85rem;cursor:pointer}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.repo-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.repo-box input{padding:5px 9px;border:1px solid #bfd0db;border-radius:7px;font:600 .85rem ui-monospace,monospace;color:var(--ink);width:230px}
+.callout{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:14px 0}
+.callout.warn{border-left-color:var(--amber);background:#fffcf4}
+footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.grid,.grid-3{grid-template-columns:1fr}}
+
+.slide-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px;font-size:.84rem}
+.slide-links>span{color:var(--muted,#5e6f80);font-weight:650;margin-right:2px}
+.slide-link{display:inline-flex;gap:6px;align-items:baseline;background:#eef7f5;border:1px solid #c5e1dc;color:#155e57;
+  padding:4px 10px;border-radius:999px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide-link:hover{background:#dff0ec;border-color:#9fcdc5}
+.slide-link b{font-variant-numeric:tabular-nums}
+
+.qa-fig{margin:14px 0;padding:12px 12px 8px;background:#fff;border:1px solid #dce5e8;border-radius:12px;text-align:center}
+.qa-fig svg{width:100%;height:auto;max-width:720px;display:block;margin:0 auto}
+.qa-fig figcaption{font-size:.84rem;color:#5e6f80;margin-top:6px}
+.md-body .table-wrap{overflow-x:auto;margin:10px 0}
+.md-body .md-table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+.md-body .md-table th,.md-body .md-table td{border:1px solid #dce5e8;padding:7px 10px;text-align:left;vertical-align:top}
+.md-body .md-table th{background:#eef4f7}
+.md-body .md-code{background:#f0f4f8;border:1px solid #dce5e8;border-radius:9px;padding:10px 14px;overflow-x:auto;font-size:.86rem;text-align:left}
+.md-body h3{font-size:1.06rem;margin:16px 0 6px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px;padding:0;list-style:none;counter-reset:step}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;counter-increment:step;font-size:.93rem;color:var(--muted)}
+.steps li::before{content:counter(step);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:6px}
+.steps b{display:block;color:var(--ink)}
+.submit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.submit-list{list-style:none;margin:0;padding:0}
+.submit-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.submit-list li:first-child{border-top:0}
+.submit-list a:not(.btn){color:var(--ink);font-weight:650;text-decoration:none}
+.submit-list a:not(.btn):hover{color:var(--teal-dark);text-decoration:underline}
+.submit-list em{display:block;font-style:normal;color:var(--muted);font-size:.84rem}
+.submit-list .btn{flex:none}
+h2.section{font-size:1.3rem;margin:30px 0 12px}
+@media(max-width:860px){.steps,.submit-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="assets/cmp342-search.css">
+<script src="assets/cmp342-search.js" data-scope="public" data-index="search_index.js" defer></script>
+</head>
+<body>
+<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> AI &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="">Hub</a><a href="index.html#chapters" class="">Chapters</a><a href="index.html#labs" class="">Labs</a><a href="past_papers.html" class="">Past Papers</a><a href="question_bank.html" class="">Question Bank</a><a href="exam_guide.html" class="">Exam Guide</a><a href="assessments.html" class="">Assessments</a><a href="submit.html" class="active">Submit</a></div><a class="nav-search" href="search.html" data-course-search title="Search the course (/ or Ctrl+K)"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</span><span class="nav-search-keys"><kbd>/</kbd></span></a></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">CMP 342 · Hand in your work</div>
+    <h1>Submit labs and assessments</h1>
+    <p class="lead">Each Submit button opens the course submission form with the item already filled in. Your files go straight to the lecturer, and you get an email receipt.</p>
+  </header>
+  <ol class="steps">
+    <li><b>Sign in with your NCIT account</b>Use your <code>@ncit.edu.np</code> Google account. Personal Gmail accounts cannot submit.</li>
+    <li><b>Check the item</b>Make sure the form shows the right lab or task, then add your name and roll number.</li>
+    <li><b>Upload your files</b>Notebook (<code>.ipynb</code>), code, PDF report or a <code>.zip</code>: up to 5 files, 100 MB each.</li>
+    <li><b>Keep your receipt</b>A confirmation arrives in your NCIT inbox. No email within a few minutes? Submit again or tell the lecturer.</li>
+  </ol>
+  <div class="callout warn"><strong>Deadlines:</strong> the submission time is recorded automatically (Nepal time). Late work is marked by that timestamp, so submit before the deadline your lecturer announced.</div>
+  <h2 class="section">Assessments</h2><section class="card"><ul class="submit-list"><li><span><a href="assessments.html#asm-course-project-guide">Course Project Guide</a> <em>Course project milestone</em></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Course+project+milestone&amp;entry.1919310470=Course+project" target="_blank" rel="noopener" title="Upload your work for Course project (NCIT Google account)">Submit ↗</a></li><li><span><a href="assessments.html#asm-take-home-task-1-search-agent-analysis">Take-Home Task 1: Search &amp; Agent Analysis</a> <em>Take-home task</em></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Take-home+task&amp;entry.1919310470=Take-Home+Task+1%3A+Search+%26+Agent+Analysis" target="_blank" rel="noopener" title="Upload your work for Take-Home Task 1: Search &amp; Agent Analysis (NCIT Google account)">Submit ↗</a></li></ul></section>
+  <h2 class="section">Labs and tutorials</h2>
+  <div class="submit-grid"><section class="card"><div class="card-top"><span>Chapter 1</span><span class="badge">1 lab</span></div><ul class="submit-list"><li><span><a href="index.html#lab-tutorial-1-ai-and-society-chapter-1">Tutorial 1: AI and Society</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+1+%C2%B7+Tutorial+1%3A+AI+and+Society" target="_blank" rel="noopener" title="Upload your work for Ch 1 · Tutorial 1: AI and Society (NCIT Google account)">Submit ↗</a></li></ul></section><section class="card"><div class="card-top"><span>Chapter 2</span><span class="badge">9 labs</span></div><ul class="submit-list"><li><span><a href="index.html#lab-tutorial-1-intelligent-agent-design-chapter-2">Tutorial 1: Intelligent Agent Design</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Tutorial+1%3A+Intelligent+Agent+Design" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Tutorial 1: Intelligent Agent Design (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-1-explore-and-build-an-agent-chapter-2">Lab 1: Explore and Build an Agent</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Lab+1%3A+Explore+and+Build+an+Agent" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Lab 1: Explore and Build an Agent (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-2-rationality-and-peas-chapter-2">Lab 2: Rationality and PEAS</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Lab+2%3A+Rationality+and+PEAS" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Lab 2: Rationality and PEAS (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-3-five-agent-architectures-chapter-2">Lab 3: Five Agent Architectures</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Lab+3%3A+Five+Agent+Architectures" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Lab 3: Five Agent Architectures (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-4-train-a-learning-agent-chapter-2">Lab 4: Train a Learning Agent</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Lab+4%3A+Train+a+Learning+Agent" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Lab 4: Train a Learning Agent (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-5-agent-evaluation-and-challenge-chapter-2">Lab 5: Agent Evaluation and Challenge</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Lab+5%3A+Agent+Evaluation+and+Challenge" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Lab 5: Agent Evaluation and Challenge (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-extension-restaurant-agents-colab-chapter-2-ext">Extension: Restaurant Agents (Colab)</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Extension%3A+Restaurant+Agents+%28Colab%29" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Extension: Restaurant Agents (Colab) (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-extension-vacuum-agents-90-min-chapter-2-ext">Extension: Vacuum Agents (90 min)</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Extension%3A+Vacuum+Agents+%2890+min%29" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Extension: Vacuum Agents (90 min) (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-extension-notebook-file-agent-chapter-2-ext">Extension: Notebook File Agent</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+2+%C2%B7+Extension%3A+Notebook+File+Agent" target="_blank" rel="noopener" title="Upload your work for Ch 2 · Extension: Notebook File Agent (NCIT Google account)">Submit ↗</a></li></ul></section><section class="card"><div class="card-top"><span>Chapter 3</span><span class="badge">5 labs</span></div><ul class="submit-list"><li><span><a href="index.html#lab-lab-1-uninformed-search-bfs-dfs-ids-chapter-3">Lab 1: Uninformed Search (BFS, DFS, IDS)</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+3+%C2%B7+Lab+1%3A+Uninformed+Search+%28BFS%2C+DFS%2C+IDS%29" target="_blank" rel="noopener" title="Upload your work for Ch 3 · Lab 1: Uninformed Search (BFS, DFS, IDS) (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-2-informed-search-greedy-a-chapter-3">Lab 2: Informed Search (Greedy &amp; A*)</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+3+%C2%B7+Lab+2%3A+Informed+Search+%28Greedy+%26+A%2A%29" target="_blank" rel="noopener" title="Upload your work for Ch 3 · Lab 2: Informed Search (Greedy &amp; A*) (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-3-local-search-hill-climbing-annealing-ga-chapter-3">Lab 3: Local Search (Hill Climbing, Annealing, GA)</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+3+%C2%B7+Lab+3%3A+Local+Search+%28Hill+Climbing%2C+Annealing%2C+GA%29" target="_blank" rel="noopener" title="Upload your work for Ch 3 · Lab 3: Local Search (Hill Climbing, Annealing, GA) (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-lab-4-adversarial-search-minimax-alpha-beta-chapter-3">Lab 4: Adversarial Search (Minimax &amp; Alpha–Beta)</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+3+%C2%B7+Lab+4%3A+Adversarial+Search+%28Minimax+%26+Alpha%E2%80%93Beta%29" target="_blank" rel="noopener" title="Upload your work for Ch 3 · Lab 4: Adversarial Search (Minimax &amp; Alpha–Beta) (NCIT Google account)">Submit ↗</a></li><li><span><a href="index.html#lab-extension-search-on-a-small-graph-chapter-3-ext">Extension: Search on a Small Graph</a></span><a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Lab&amp;entry.1919310470=Ch+3+%C2%B7+Extension%3A+Search+on+a+Small+Graph" target="_blank" rel="noopener" title="Upload your work for Ch 3 · Extension: Search on a Small Graph (NCIT Google account)">Submit ↗</a></li></ul></section></div>
+  <p style="margin-top:22px;color:var(--muted)">Submitting something not listed here? <a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Other&amp;entry.1919310470=" target="_blank" rel="noopener" title="Upload your work for  (NCIT Google account)">Open a blank submission form ↗</a></p>
+</main>
+<footer class="wrap">CMP 342 · NCIT BE Software Engineering · <a href="index.html">Back to Course Hub</a></footer>
+</body>
+</html>

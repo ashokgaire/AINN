@@ -1,0 +1,4 @@
+# Packages for Lab_04_Adversarial_Search_Minimax_and_Alpha_Beta.ipynb on your own computer (not needed in Google Colab)
+# Install: python -m pip install -r ch3_lab4_requirements.txt
+notebook
+# No other packages: this lab uses only the Python standard library.

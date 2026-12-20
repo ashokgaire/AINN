@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP 342 · Assessments &amp; Project Guides · NCIT</title>
+<style>
+:root{
+  --ink:#17263a; --muted:#576a7d; --teal:#196861; --teal-dark:#124d47;
+  --amber:#b86b09; --paper:#f4f7f8; --card:#ffffff; --line:#d8e3e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--teal)}
+.nav-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-inner{width:min(1160px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:-.02em;color:var(--ink);text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.brand span{background:var(--teal);color:#fff;font-size:.72rem;letter-spacing:.1em;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:650;font-size:.92rem;padding:7px 12px;border-radius:8px}
+.nav-links a:hover,.nav-links a.active{background:#e7f3f1;color:var(--teal-dark)}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.hero{padding:44px 0 28px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:10px 0 14px;max-width:860px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:800px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{border:1px solid #c6ddd9;background:#fff;padding:6px 12px;border-radius:999px;font-size:.86rem;color:#245954;font-weight:600}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:34px 0 16px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sec-head h2{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #1d34480a;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#98c4be}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#687b8f}
+.card h3{margin:2px 0 0;font-size:1.2rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:9px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-colab{background:#fff8eb;color:#8f5200;border-color:#f0cf92}
+.btn-colab:hover{background:#ffefd1}
+.btn-ghost{background:#f3f7f9;color:var(--ink);border-color:#d4e0e8}
+.btn-ghost:hover{background:#e7eff4}
+.btn-submit{background:#eef0ff;color:#3a3f9e;border-color:#c9cdf5}
+.btn-submit:hover{background:#e0e3ff}
+.badge{display:inline-block;background:#eef4f7;color:#3c5368;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:650}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
+.filter-btn{border:1px solid var(--line);background:#f7fafb;color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:650;font-size:.85rem;cursor:pointer}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.repo-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.repo-box input{padding:5px 9px;border:1px solid #bfd0db;border-radius:7px;font:600 .85rem ui-monospace,monospace;color:var(--ink);width:230px}
+.callout{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:14px 0}
+.callout.warn{border-left-color:var(--amber);background:#fffcf4}
+footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.grid,.grid-3{grid-template-columns:1fr}}
+
+.slide-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px;font-size:.84rem}
+.slide-links>span{color:var(--muted,#5e6f80);font-weight:650;margin-right:2px}
+.slide-link{display:inline-flex;gap:6px;align-items:baseline;background:#eef7f5;border:1px solid #c5e1dc;color:#155e57;
+  padding:4px 10px;border-radius:999px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide-link:hover{background:#dff0ec;border-color:#9fcdc5}
+.slide-link b{font-variant-numeric:tabular-nums}
+
+.qa-fig{margin:14px 0;padding:12px 12px 8px;background:#fff;border:1px solid #dce5e8;border-radius:12px;text-align:center}
+.qa-fig svg{width:100%;height:auto;max-width:720px;display:block;margin:0 auto}
+.qa-fig figcaption{font-size:.84rem;color:#5e6f80;margin-top:6px}
+.md-body .table-wrap{overflow-x:auto;margin:10px 0}
+.md-body .md-table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+.md-body .md-table th,.md-body .md-table td{border:1px solid #dce5e8;padding:7px 10px;text-align:left;vertical-align:top}
+.md-body .md-table th{background:#eef4f7}
+.md-body .md-code{background:#f0f4f8;border:1px solid #dce5e8;border-radius:9px;padding:10px 14px;overflow-x:auto;font-size:.86rem;text-align:left}
+.md-body h3{font-size:1.06rem;margin:16px 0 6px}
+
+.md-body h1,.md-body h2{font-size:1.25rem;margin:16px 0 6px}
+.md-body h3,.md-body h4{font-size:1.05rem;margin:12px 0 4px}
+.md-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+.md-table th,.md-table td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.md-table th{background:#eef4f7}
+.table-wrap{overflow-x:auto}
+.md-code{background:#f0f4f8;border:1px solid var(--line);border-radius:9px;padding:10px 14px;overflow-x:auto;font-size:.86rem}
+</style>
+<link rel="stylesheet" href="assets/cmp342-search.css">
+<script src="assets/cmp342-search.js" data-scope="public" data-index="search_index.js" defer></script>
+</head>
+<body>
+<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> AI &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="">Hub</a><a href="index.html#chapters" class="">Chapters</a><a href="index.html#labs" class="">Labs</a><a href="past_papers.html" class="">Past Papers</a><a href="question_bank.html" class="">Question Bank</a><a href="exam_guide.html" class="">Exam Guide</a><a href="assessments.html" class="active">Assessments</a><a href="submit.html" class="">Submit</a></div><a class="nav-search" href="search.html" data-course-search title="Search the course (/ or Ctrl+K)"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</span><span class="nav-search-keys"><kbd>/</kbd></span></a></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Pokhara University · CMP 342 Evaluation</div>
+    <h1>Assessments, Assignments &amp; Rubrics</h1>
+    <p class="lead">Course guides, take-home tasks, grading rubrics, and report templates for the currently published chapters.</p>
+  </header>
+  <div style="display:grid;gap:18px"><article class="card" id="asm-course-project-guide">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Project Milestones &amp; Viva</span></div>
+  <h3>Course Project Guide</h3>
+  <div class="actions">
+    <a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Course+project+milestone&amp;entry.1919310470=Course+project" target="_blank" rel="noopener" title="Upload your work for Course project (NCIT Google account)">Submit your work ↗</a>
+    <a class="btn btn-ghost" href="Assessments/Course_Project_Guide.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details open style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>CMP 342 Course Project Guide</h1>
+<p>The syllabus requires a student-selected project applying course knowledge to a problem. Practical evaluation is based on the submitted project work. This guide recommends a process; the instructor confirms milestones, deliverables, deadlines, and assessment arrangements.</p>
+<h2 id="asm-course-project-guide--1-choose-a-problem-before-a-method">1. Choose a problem before a method</h2>
+<p>Describe a user or context, the need, and a feasible outcome. State why an AI method may be appropriate and what a non-AI baseline would do.</p>
+<h2 id="asm-course-project-guide--2-submit-a-proposal">2. Submit a proposal</h2>
+<p>Include:</p>
+<ul><li>Problem statement, intended users, and scope.</li><li>Relevant course concepts (search, agents, reasoning, expert systems, ANN, CNN, RNN, or deep learning).</li><li>Data/source plan, permissions, privacy considerations, and anticipated risks.</li><li>Baseline, evaluation plan, and measurable success criteria.</li><li>Team roles, if applicable, and a realistic work plan.</li></ul>
+<h2 id="asm-course-project-guide--3-build-and-evaluate">3. Build and evaluate</h2>
+<p>Keep experiments reproducible. Compare against a baseline, test edge cases, analyze errors, and document changes. Do not treat a model score as sufficient evidence of a useful or safe system.</p>
+<h2 id="asm-course-project-guide--4-final-submission-structure">4. Final submission structure</h2>
+<ol><li>Abstract and problem statement.</li><li>Background and relevant course concepts.</li><li>Requirements, assumptions, and ethical/societal considerations.</li><li>Data or knowledge sources and preparation.</li><li>Design and implementation.</li><li>Experiments, baseline, metrics, and results.</li><li>Error analysis, limitations, and risks.</li><li>Conclusion and future work.</li><li>References and contribution statement.</li></ol>
+<h2 id="asm-course-project-guide--5-viva-preparation">5. Viva preparation</h2>
+<p>Each student should be ready to explain the task formulation, design choices, code, tests, results, limitations, and their own contribution. Follow the official assessment scheme and current department instructions.</p></div>
+  </details>
+</article><article class="card" id="asm-take-home-task-1-search-agent-analysis">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Chapters 2 &amp; 3 · 100 pts</span></div>
+  <h3>Take-Home Task 1: Search &amp; Agent Analysis</h3>
+  <div class="actions">
+    <a class="btn btn-submit" href="https://docs.google.com/forms/d/e/1FAIpQLSd0Qwb9NvEFzwr7zNfsTCfN-86zyEblGGVNoWv6kme0q1cGog/viewform?usp=pp_url&amp;entry.1251097961=Take-home+task&amp;entry.1919310470=Take-Home+Task+1%3A+Search+%26+Agent+Analysis" target="_blank" rel="noopener" title="Upload your work for Take-Home Task 1: Search &amp; Agent Analysis (NCIT Google account)">Submit your work ↗</a>
+    <a class="btn btn-ghost" href="Assessments/Take_Home_Task_01_Search_and_Agent_Analysis.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details open style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>Take-Home Task 1 — Search and Agent Analysis</h1>
+<p><strong>Related syllabus chapters:</strong> 2 (Intelligent Agents) and 3 (Problem Solving and Search Algorithms) <strong>Status:</strong> Suggested formative assignment. The instructor sets the due date and any course-mark allocation.</p>
+<h2 id="asm-take-home-task-1-search-agent-analysis--scenario">Scenario</h2>
+<p>Design a route-finding agent for a small campus map represented as a graph. Nodes are locations; edges are walkable routes with costs. The agent must find a route from a specified start to a goal.</p>
+<p>Use a map you create yourself or one supplied by the instructor. Do not collect location data about people. Clearly label invented map data.</p>
+<h2 id="asm-take-home-task-1-search-agent-analysis--tasks">Tasks</h2>
+<h3>A. Specify the task environment</h3>
+<ol><li>State the problem, users, assumptions, and success criteria.</li><li>Write PEAS: performance measure, environment, actuators, and sensors.</li><li>Classify the environment using relevant dimensions: observability, determinism, episodic/sequential, static/dynamic, discrete/continuous, and single-/multi-agent.</li><li>Define the search problem: initial state, actions, transition model, goal test, and path cost.</li></ol>
+<h3>B. Implement and compare search</h3>
+<ol><li>Implement BFS and DFS.</li><li>Implement A* with a documented heuristic.</li><li>Test at least three maps, including one with unequal edge costs and one with no route to the goal.</li><li>Record route, path cost, nodes expanded, and whether a solution was found.</li><li>Explain the conditions under which BFS is shortest by number of edges and when A* can be optimal.</li></ol>
+<h3>C. Evaluate the agent</h3>
+<ol><li>Compare the output to a simple baseline or manually verified route.</li><li>Identify one limitation in the map, model, heuristic, or performance measure.</li><li>Propose a safe behavior for missing map data or an unreachable destination.</li></ol>
+<h2 id="asm-take-home-task-1-search-agent-analysis--deliverables">Deliverables</h2>
+<ul><li>Python source or a completed notebook.</li><li>A diagram or table of the graph and its edge costs.</li><li>PEAS and search-problem formulation.</li><li>Test table with results for all three algorithms.</li><li>A short report (approximately 2–3 pages) with analysis, limitations, and references.</li></ul>
+<h2 id="asm-take-home-task-1-search-agent-analysis--suggested-marking-guide-100-task-points">Suggested marking guide (100 task points)</h2>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody><tr><td>PEAS and problem formulation</td><td>20</td></tr><tr><td>Correct BFS, DFS, and A* implementations</td><td>30</td></tr><tr><td>Test coverage and comparison evidence</td><td>20</td></tr><tr><td>Heuristic, optimality, and limitation analysis</td><td>20</td></tr><tr><td>Reproducibility, code clarity, and source attribution</td><td>10</td></tr></tbody></table></div>
+<p>These are task points for feedback; they do not change the official CMP 342 assessment scheme.</p>
+<h2 id="asm-take-home-task-1-search-agent-analysis--academic-integrity-and-use-of-tools">Academic integrity and use of tools</h2>
+<p>Submit work you can explain. Cite material and code adapted from other sources. If generative or coding-assistant tools are permitted, follow the instructor's disclosure rules and verify all generated code and claims yourself.</p></div>
+  </details>
+</article><article class="card" id="asm-lab-assessment-rubric">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">100-pt Formative Rubric</span></div>
+  <h3>Lab Assessment Rubric</h3>
+  <div class="actions">
+    
+    <a class="btn btn-ghost" href="Assessments/Lab_Assessment_Rubric.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details  style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>CMP 342 Practical Feedback Rubric</h1>
+<p>This is a suggested <strong>formative 100-point rubric</strong> for consistent lab feedback. It is not an official replacement for the marks and weights in the Pokhara University syllabus or current department instructions.</p>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Criterion</th><th>Strong evidence</th><th>Points</th></tr></thead><tbody><tr><td>Problem formulation</td><td>Clear task, assumptions, inputs/outputs, and suitable success measure</td><td>20</td></tr><tr><td>Method and implementation</td><td>Correct, readable implementation appropriate to the task</td><td>25</td></tr><tr><td>Testing and evidence</td><td>Normal, edge, and failure cases; results are reproducible</td><td>20</td></tr><tr><td>Analysis</td><td>Interprets results, compares a baseline where appropriate, and acknowledges limits</td><td>20</td></tr><tr><td>Communication and integrity</td><td>Organized report, source attribution, contribution record, and tool disclosure as required</td><td>15</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100</strong></td></tr></tbody></table></div>
+<p>For CNN/RNN/ANN experiments, consider whether the data split avoids leakage and whether the metrics fit the task. For symbolic/search labs, consider whether the trace and expected result are independently checkable.</p>
+<p>The syllabus' practical internal evaluation categories are attendance/participation (10%), lab/project report (20%), practical exam/project work (40%), and viva (30%). Apply official course marks through the approved course process.</p></div>
+  </details>
+</article><article class="card" id="asm-lab-report-template">
+  <div class="card-top"><span>Assessment Document</span><span class="badge">Submission Template</span></div>
+  <h3>Lab Report Template</h3>
+  <div class="actions">
+    
+    <a class="btn btn-ghost" href="Assessments/Lab_Report_Template.md" download>Download Markdown (.md)</a>
+    
+  </div>
+  <details  style="margin-top:8px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--teal-dark)">Read full guide</summary>
+    <div class="md-body" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><h1>CMP 342 Lab Report Template</h1>
+<p>Copy this structure for each practical or tutorial submission. Replace prompts with your own work and evidence.</p>
+<h2 id="asm-lab-report-template--1-identification">1. Identification</h2>
+<ul><li>Chapter and lab:</li><li>Student / group:</li><li>Date:</li><li>Software and version:</li></ul>
+<h2 id="asm-lab-report-template--2-objective-and-problem-statement">2. Objective and problem statement</h2>
+<p>State the task, intended user or context, and what the activity is meant to demonstrate.</p>
+<h2 id="asm-lab-report-template--3-assumptions-and-formulation">3. Assumptions and formulation</h2>
+<p>List the assumptions, inputs, outputs, state, constraints, and success measure. For data-based work, document data provenance, permissions, target definition, and split strategy.</p>
+<h2 id="asm-lab-report-template--4-method">4. Method</h2>
+<p>Describe the algorithm, representation, model, or rule system. Include a diagram or pseudocode where it clarifies the design.</p>
+<h2 id="asm-lab-report-template--5-implementation-and-reproducibility">5. Implementation and reproducibility</h2>
+<p>List the files, dependencies, environment, commands, random seeds, and steps needed to reproduce the result. Do not include credentials or private data.</p>
+<h2 id="asm-lab-report-template--6-tests-and-results">6. Tests and results</h2>
+<div class="table-wrap"><table class="md-table"><thead><tr><th>Test / metric</th><th>Expected</th><th>Observed</th><th>Interpretation</th></tr></thead><tbody><tr><td>Normal case</td><td></td><td></td><td></td></tr><tr><td>Edge case</td><td></td><td></td><td></td></tr><tr><td>Failure case</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Include relevant output, tables, plots, or a rule/search trace. Report failures as well as successful runs.</p>
+<h2 id="asm-lab-report-template--7-discussion">7. Discussion</h2>
+<ul><li>What does the evidence support?</li><li>What are the limitations and likely failure modes?</li><li>What would you change next, and why?</li><li>Are there safety, privacy, fairness, or societal considerations?</li></ul>
+<h2 id="asm-lab-report-template--8-references-and-contribution">8. References and contribution</h2>
+<p>List sources and describe individual contributions for group work. Disclose assistance or code reuse according to instructor directions.</p></div>
+  </details>
+</article></div>
+</main>
+<footer class="wrap">CMP 342 · NCIT BE Software Engineering · <a href="index.html">Back to Course Hub</a></footer>
+<script>
+(function(){
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  const repo = localStorage.getItem("cmp342_gh_repo") || (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] + "/" + (seg && !seg.includes(".") ? seg : location.hostname) : "ashokgaire/AINN");
+  const branch = localStorage.getItem("cmp342_gh_branch") || "ainn-release";
+  document.querySelectorAll(".colab-link").forEach(a => {
+    a.href = "https://colab.research.google.com/github/" + repo + "/blob/" + branch + "/" + a.dataset.nb;
+  });
+})();
+</script>
+</body>
+</html>
