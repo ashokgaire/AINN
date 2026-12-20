@@ -35,13 +35,14 @@ Prescribed practical work (45 hours): search algorithms (Ch 3), a rule-based exp
 
 | Folder | Contents | For students? |
 |---|---|---|
-| `interactive_slides/` | one interactive HTML deck per chapter, with a depth reading under every slide (`?lecturer` shows the notes) | yes |
 | `lectures/` | PowerPoint decks | yes |
 | `labs/` | lab notebooks with their `*_tools.py` and requirements files | yes |
 | `Assessments/` | take-home task, final assignment (NepaliGPT-mini), rubric, report template | yes |
 | `lab_solutions/` | full solutions and a lecturer guide per chapter | lecturer |
 | `scripts/` | generators for decks, labs, site, search index and model answers | lecturer |
 | `old questions/` | the past Pokhara University papers | — |
+
+The interactive HTML decks are not kept on `main`: they are on the [`ainn-release`](https://github.com/ashokgaire/AINN/tree/ainn-release) branch (the live site) and the `course-site-search-submissions` branch, and `scripts/generate_chapter_web_decks.py` rebuilds them.
 
 Do not edit generated files (decks, notebooks, site pages) by hand; change the source in `scripts/` and rebuild.
 
