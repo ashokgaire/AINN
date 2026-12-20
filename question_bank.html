@@ -44,6 +44,8 @@ h1{font-size:clamp(1.95rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.03em;
 .btn-colab:hover{background:#ffefd1}
 .btn-ghost{background:#f3f7f9;color:var(--ink);border-color:#d4e0e8}
 .btn-ghost:hover{background:#e7eff4}
+.btn-submit{background:#eef0ff;color:#3a3f9e;border-color:#c9cdf5}
+.btn-submit:hover{background:#e0e3ff}
 .badge{display:inline-block;background:#eef4f7;color:#3c5368;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:650}
 .toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .filter-pills{display:flex;flex-wrap:wrap;gap:6px}
@@ -69,9 +71,11 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
 .q-ans p{margin:6px 0 0;color:#33475b;font-size:.94rem}
 .search-input{padding:8px 12px;border:1px solid #bfd0db;border-radius:9px;font-size:.95rem;min-width:220px;flex:1}
 </style>
+<link rel="stylesheet" href="assets/cmp342-search.css">
+<script src="assets/cmp342-search.js" data-scope="public" data-index="search_index.js" defer></script>
 </head>
 <body>
-<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> Artificial Intelligence &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="">Course Hub</a><a href="index.html#slides" class="">Lecture Slides</a><a href="index.html#labs" class="">Labs & Colab</a><a href="question_bank.html" class="active">Question Bank</a><a href="exam_guide.html" class="">Exam & QA Guide</a><a href="assessments.html" class="">Assessments</a><a href="syllabus/AINN.pdf" class="">Syllabus PDF</a></div></div></nav>
+<nav class="nav-top"><div class="nav-inner"><a class="brand" href="index.html"><span>CMP 342</span> AI &amp; Neural Network</a><div class="nav-links"><a href="index.html" class="">Hub</a><a href="index.html#chapters" class="">Chapters</a><a href="index.html#labs" class="">Labs</a><a href="past_papers.html" class="">Past Papers</a><a href="question_bank.html" class="active">Question Bank</a><a href="exam_guide.html" class="">Exam Guide</a><a href="assessments.html" class="">Assessments</a><a href="submit.html" class="">Submit</a></div><a class="nav-search" href="search.html" data-course-search title="Search the course (/ or Ctrl+K)"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</span><span class="nav-search-keys"><kbd>/</kbd></span></a></div></nav>
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">Pokhara University · CMP 342 Practice Bank</div>
@@ -104,51 +108,51 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   </div>
   <div class="q-group" data-kind="short">
     <h3 class="q-subheading">Short Questions (2–5 marks)</h3>
-    <div class="q-list"><article class="q-item q-short" data-ch="1" data-kind="short">
+    <div class="q-list"><article class="q-item q-short" id="qb-1-s1" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S1</span><span class="badge">2 marks</span></div>
   <p class="q-text">Define Artificial Intelligence in one clear sentence.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>AI is the science and engineering of building systems that can perceive their environment, reason over knowledge, learn from experience, and act rationally to achieve goals.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s2" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S2</span><span class="badge">2 marks</span></div>
   <p class="q-text">List the four approaches to defining AI (Russell &amp; Norvig matrix).</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>(1) Thinking Humanly (cognitive modeling), (2) Acting Humanly (Turing Test), (3) Thinking Rationally (laws of thought), and (4) Acting Rationally (rational agents — standard modern approach).</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s3" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S3</span><span class="badge">2 marks</span></div>
   <p class="q-text">What are the four core capabilities required to pass the standard Turing Test?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Natural Language Processing (NLP), Knowledge Representation, Automated Reasoning, and Machine Learning. (The Total Turing Test adds Computer Vision and Robotics.)</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s4" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S4</span><span class="badge">3 marks</span></div>
   <p class="q-text">Differentiate between weak (narrow) AI and strong (general) AI.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Narrow AI performs a specific bounded task well (e.g., spam filters, chess engines), whereas Strong/General AI (AGI) would match flexible human intelligence across any intellectual domain.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s5" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S5</span><span class="badge">3 marks</span></div>
   <p class="q-text">What is the difference between Acting Humanly and Acting Rationally?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Acting humanly imitates human behavior — including human errors and biases. Acting rationally chooses the action that maximizes expected goal achievement given available percepts and bounded compute.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s6" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S6</span><span class="badge">2 marks</span></div>
   <p class="q-text">Name any four academic disciplines that serve as foundations of AI.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Philosophy (logic &amp; rationality), Mathematics (probability, optimization), Neuroscience (biological inspiration), Economics (utility/decision theory), Computer Engineering, Psychology, Control Theory, and Linguistics.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s7" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S7</span><span class="badge">5 marks</span></div>
   <p class="q-text">Write a short note on Human Intelligence vs. Engineering Performance.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Human intelligence excels at commonsense reasoning, adaptability, transfer across tasks, and low-energy learning. Engineering performance emphasizes speed, exact repeatability, scale, and optimization on well-specified metrics without guaranteeing general understanding.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s8" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S8</span><span class="badge">3 marks</span></div>
   <p class="q-text">List the fundamental components of intelligence.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Learning, reasoning, problem solving, perception, linguistic intelligence, and knowledge representation/memory.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s9" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S9</span><span class="badge">2 marks</span></div>
   <p class="q-text">Give two concrete examples of AI applications in Nepal or South Asia.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Examples: Nepali speech-to-text/OCR for government digitization, flood/landslide early-warning forecasting, crop-disease detection from smartphone photos, or automated bank fraud detection.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s10" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S10</span><span class="badge">3 marks</span></div>
   <p class="q-text">What is the &#x27;Laws of Thought&#x27; approach, and state one limitation.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>It formalizes valid reasoning using syllogisms and logic. Limitation: expressing messy real-world knowledge with 100% certainty is often infeasible, and exact logical proof can be computationally intractable.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s11" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S11</span><span class="badge">3 marks</span></div>
   <p class="q-text">State two major ethical risks of deploying generative AI or LLM tools.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>(1) Confident hallucinations / misinformation affecting high-stakes decisions, (2) privacy/data-leakage risks, (3) algorithmic bias, and (4) job displacement or academic integrity issues.</p></details>
-</article><article class="q-item q-short" data-ch="1" data-kind="short">
+</article><article class="q-item q-short" id="qb-1-s12" data-ch="1" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 1 · S12</span><span class="badge">3 marks</span></div>
   <p class="q-text">Why is the Turing Test criticized as a measure of true intelligence?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Passing it measures conversational deception rather than genuine understanding or optimal decision-making (Chinese Room argument). Modern AI evaluates measurable task performance instead.</p></details>
@@ -156,43 +160,43 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   </div>
   <div class="q-group" data-kind="long">
     <h3 class="q-subheading long">Long Questions (7–10 marks)</h3>
-    <div class="q-list"><article class="q-item q-long" data-ch="1" data-kind="long">
+    <div class="q-list"><article class="q-item q-long" id="qb-1-l1" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L1</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Explain AI and justify whether a modern AI system (such as a coding assistant or DeepSeek/LLM) truly possesses intelligence. Discuss ethical implications focusing on employment, privacy, and security. [PU Fall 2024/2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Define AI across the 4 perspectives. Evaluate the chosen tool using capabilities (NLP, reasoning, pattern synthesis) vs limits (lack of grounded world model, hallucinations, dependence on training data). Then analyze: (a) Employment (task automation vs upskilling), (b) Privacy (PII leakage, prompt retention, consent), (c) Security (phishing, automated vulnerability discovery, deepfakes) with concrete engineering safeguards.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l2" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L2</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Describe the four approaches to AI in detail with a 2×2 diagram, historical milestones, and one real-world example for each quadrant.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Draw the 2×2 table (Human vs Rational × Thinking vs Acting). Explain cognitive science (GPS/ACT-R), Turing Test (ELIZA/chatbots), laws of thought (logic/Prolog), and rational agents (autonomous navigation/scheduling). Conclude why the rational-agent approach dominates software engineering.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l3" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L3</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Define intelligence and explain its major types (linguistic, logical-mathematical, spatial, etc.) and fundamental components required to build intelligent machines. [PU Spring 2023/2026 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Define intelligence as the ability to learn, adapt, reason, and solve problems in new environments. Outline Gardner&#x27;s/AI-relevant types and detail core components: Perception, Memory/KB, Reasoning, Learning, Problem Solving, and Communication.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l4" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L4</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Explain the Turing Test and Total Turing Test criteria. With reference to the Turing Test, can we infer that a machine possesses intelligence? Justify your answer thoroughly. [PU Spring 2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Diagram the interrogator–human–machine imitation game. List all 4 + 2 required components. Present both arguments: behavioral sufficiency (Turing&#x27;s view) vs the Chinese Room objection and lack of grounded reasoning/agency. End with a balanced engineering conclusion.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l5" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L5</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Trace the historical evolution of AI from Dartmouth (1956) through Expert Systems, AI Winters, Statistical ML, Deep Learning, and modern Foundation Models.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Organize chronologically with key triggers for each boom and winter: 1943 McCulloch–Pitts, 1950 Turing, 1956 Dartmouth, 1970s first AI winter (compute/scaling), 1980s expert systems, 1990s statistical ML/SVMs, 2012 AlexNet/deep learning, 2017 Transformers &amp; modern LLMs.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l6" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L6</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">You are evaluating a vendor&#x27;s claim: &#x27;Our AI tool is 99% smart and replaces all junior developers.&#x27; Write a structured engineering evaluation covering evidence needed, risks, and responsible-use policy.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Challenge vague marketing claims. Specify measurable benchmarks, baseline comparison, edge-case testing, failure modes (hallucinated APIs, license/security flaws), human-in-the-loop review gates, and transparent disclosure guidelines.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l7" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L7</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Compare Symbolic AI (GOFAI) with Connectionist / Statistical AI across representation, data needs, explainability, robustness to noise, and ideal use cases.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Build a structured 6-row comparison table (Representation, Learning vs Hand-coding, Uncertainty, Explainability, Compute/Data, Examples). Explain why modern hybrid systems (RAG + Knowledge Base + LLM) combine both.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l8" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L8</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Discuss five major real-world application domains of AI (healthcare, software engineering, finance, agriculture, education), naming one tangible benefit and one risk for each.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>For each domain list: specific task, AI method used (e.g., CNN imaging, fraud anomaly detection, recommender/tutor), measurable benefit, failure risk, and required human oversight.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l9" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L9</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">How do philosophy, mathematics, neuroscience, and economics each contribute concrete tools to modern AI systems? Illustrate with one AI concept per field.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Philosophy → formal logic &amp; ethics; Mathematics → Bayes&#x27; rule, calculus/backprop, NP-completeness; Neuroscience → weighted neural layers &amp; attention analogy; Economics → utility theory, game theory, reinforcement learning rewards.</p></details>
-</article><article class="q-item q-long" data-ch="1" data-kind="long">
+</article><article class="q-item q-long" id="qb-1-l10" data-ch="1" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 1 · L10</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Analyze the societal impact of AI-assisted automation in a developing economy like Nepal. Propose a balanced national framework covering education, data protection, and safe public-sector deployment.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Discuss opportunities (telemedicine, Nepali NLP, fintech, smart grid, software exports) alongside challenges (skill gap, data scarcity, digital divide, lack of data protection enforcement). Propose concrete policy pillars: consent/privacy law, open local datasets, AI literacy, and mandatory auditing for public decisions.</p></details>
@@ -205,51 +209,51 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   </div>
   <div class="q-group" data-kind="short">
     <h3 class="q-subheading">Short Questions (2–5 marks)</h3>
-    <div class="q-list"><article class="q-item q-short" data-ch="2" data-kind="short">
+    <div class="q-list"><article class="q-item q-short" id="qb-2-s1" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S1</span><span class="badge">2 marks</span></div>
   <p class="q-text">Define an intelligent agent, percept, percept sequence, and agent function.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>An agent perceives via sensors and acts via actuators. A percept is the input at one instant; a percept sequence is the full history; the agent function maps percept sequences to actions.</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s2" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S2</span><span class="badge">2 marks</span></div>
   <p class="q-text">What does PEAS stand for? Give a one-line definition of each letter.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Performance measure (success criterion), Environment (external world), Actuators (how the agent acts), Sensors (how the agent perceives).</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s3" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S3</span><span class="badge">3 marks</span></div>
   <p class="q-text">Define rationality for an intelligent agent. Is a rational agent always omniscient?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>A rational agent selects actions expected to maximize its performance measure given its percept sequence and built-in knowledge. No — omniscience knows the actual future outcome; rationality only maximizes *expected* performance.</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s4" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S4</span><span class="badge">3 marks</span></div>
   <p class="q-text">Differentiate between Fully Observable and Partially Observable environments with an example each.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Fully observable: sensors give complete state info (e.g., chess). Partially observable: hidden state or noisy sensors (e.g., self-driving car in fog, poker).</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s5" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S5</span><span class="badge">2 marks</span></div>
   <p class="q-text">Differentiate between Deterministic and Stochastic environments.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>In a deterministic environment, the next state is completely determined by current state and action (e.g., 8-puzzle). In a stochastic environment, randomness or unmodeled factors exist (e.g., traffic, dice games).</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s6" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S6</span><span class="badge">3 marks</span></div>
   <p class="q-text">What is the difference between Episodic and Sequential environments?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Episodic: each action is independent of future episodes (e.g., classifying defects on an assembly line). Sequential: current actions affect all future states and decisions (e.g., chess, robot navigation).</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s7" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S7</span><span class="badge">2 marks</span></div>
   <p class="q-text">Differentiate between Static and Dynamic environments.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Static: the world does not change while the agent is thinking (e.g., crossword). Dynamic: the world keeps changing during deliberation (e.g., autonomous driving).</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s8" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S8</span><span class="badge">2 marks</span></div>
   <p class="q-text">State the difference between an Agent Function and an Agent Program.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>The agent function is the abstract mathematical table mapping every percept sequence to an action. The agent program is the concrete code running on physical hardware to implement that function.</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s9" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S9</span><span class="badge">3 marks</span></div>
   <p class="q-text">Why do simple reflex agents fail in partially observable environments?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>They choose actions solely from the *current* percept with no memory (internal state), so they can get stuck in infinite loops when two distinct situations produce the same sensor reading.</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s10" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S10</span><span class="badge">2 marks</span></div>
   <p class="q-text">Name the four components of a Learning Agent.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Learning element (improves behavior), Performance element (selects external actions), Critic (evaluates feedback against a fixed standard), and Problem generator (suggests exploratory actions).</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s11" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S11</span><span class="badge">3 marks</span></div>
   <p class="q-text">When is a Utility-Based agent preferred over a Goal-Based agent?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>When multiple goals conflict (e.g., fast vs safe vs low fuel) or outcomes are uncertain, a utility function assigns a numeric preference degree so the agent can maximize expected utility.</p></details>
-</article><article class="q-item q-short" data-ch="2" data-kind="short">
+</article><article class="q-item q-short" id="qb-2-s12" data-ch="2" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 2 · S12</span><span class="badge">3 marks</span></div>
   <p class="q-text">Write a concise PEAS description for a spam email filter.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>P: High precision/recall, zero important mail lost. E: Mail server, inbox, senders. A: Label as spam/inbox, quarantine. S: Email headers, sender metadata, text body, user feedback.</p></details>
@@ -257,43 +261,43 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   </div>
   <div class="q-group" data-kind="long">
     <h3 class="q-subheading long">Long Questions (7–10 marks)</h3>
-    <div class="q-list"><article class="q-item q-long" data-ch="2" data-kind="long">
+    <div class="q-list"><article class="q-item q-long" id="qb-2-l1" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L1</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Define &#x27;task environment&#x27; and design a complete PEAS framework for a Self-Driving Car. Classify its environment across all seven dimensions with justifications. [PU Spring 2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>PEAS: P (safety, legality, comfort, travel time, fuel), E (roads, pedestrians, vehicles, traffic lights, weather), A (steering, throttle, brakes, indicators, horn), S (cameras, LiDAR, radar, GPS, IMU, speedometer). Classify all 7: Partially observable, Multi-agent, Stochastic, Sequential, Dynamic, Continuous, Known/Partially unknown — justify each in one sentence.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l2" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L2</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Differentiate between Goal-Based and Utility-Based intelligent agents with block diagrams and a concrete campus or navigation example. [PU Fall 2024 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Draw both agent architectures showing internal state, &#x27;what the world is like now&#x27;, &#x27;what happens if I do A&#x27;, Goals vs Utility (&#x27;how happy will I be?&#x27;). Compare binary satisfaction vs trade-off ranking under uncertainty using a route-planning example (shortest vs safest vs driest path).</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l3" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L3</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Describe all five standard intelligent agent architectures (Simple Reflex, Model-Based, Goal-Based, Utility-Based, Learning) with diagrams, strengths, and weaknesses. [PU Old Syllabus style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Present each architecture in order of capability: condition–action rules → internal state + transition/sensor model → search/planning to goal → expected utility maximization → critic/learning/exploration loop. Include one real-world example for each.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l4" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L4</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Design a complete PEAS card and 7-dimension environment classification for an autonomous Hospital Delivery Robot working inside busy corridors and elevators.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>P: On-time delivery, zero collisions, hygiene/security, battery efficiency. E: Corridors, patients, staff, doors, elevators. A: Wheels, tray lock, screen/speaker, elevator API. S: LiDAR, depth camera, bumpers, RFID, battery sensor. Justify all 7 dimensions clearly.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l5" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L5</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Explain why a Lookup-Table agent is impractical in real environments. Compute how large the table grows for a robot with 100 possible percepts over a lifetime of 10 steps, and explain what agent programs do instead.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Formula: sum_{t=1}^{T} |P|^t. For |P|=100, T=10: over 10^20 entries — impossible to store, build, or learn in reasonable time. Real agent programs compress behavior using rules, internal state, search, utility, or learned weights.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l6" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L6</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Draw and explain the architecture of a Learning Agent. Trace one feedback cycle for a reinforcement-learning delivery robot (or vacuum/waiter agent) trying a new path.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Diagram Sensor → Performance Element → Actuator, Sensor → Critic → Learning Element → Performance Element, Learning Element → Problem Generator → Performance Element. Trace how a suboptimal vs better action triggers critic reward/penalty, updates policy, and why exploration is needed.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l7" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L7</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Design a PEAS description and agent architecture recommendation for a CI/CD Failure Triage Agent assisting software engineers.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>P: Accurate root-cause grouping, low false alerts, fast triage, zero unapproved deploys. E: Git repo, CI logs, issue tracker, developers. A: Post summary comment, tag owner, suggest tests (read-only). S: Logs, stack traces, commit diff, test reports. Recommend Model-Based / Utility-Based with human review.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l8" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L8</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Explain the distinction between goals, performance measures, and training signals (rewards). Give an example of &#x27;reward hacking&#x27; when a designer picks a poor performance measure.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Performance measure is the external designer criterion; goal is the target state; training signal/reward is the numeric feedback fed to the learner. Example: a vacuum rewarded only for sucking up dirt dumps dirt back down to earn more points; fix by rewarding clean floor minus energy cost.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l9" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L9</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">A reflex vacuum robot works on a 2-square world (A, B) with Clean/Dirty percepts. Show how adding memory (internal state) solves a partial-observability loop when the location sensor breaks.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Write the reflex rule table (if Dirty→Suck; if A→Right; if B→Left). Explain failure when sensors only return Dirty/Clean without location: robot oscillates or stops. Adding internal state tracking last move &amp; cleaned status resolves the loop.</p></details>
-</article><article class="q-item q-long" data-ch="2" data-kind="long">
+</article><article class="q-item q-long" id="qb-2-l10" data-ch="2" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 2 · L10</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Compare Single-Agent vs Multi-Agent (Competitive vs Cooperative) environments. Give two software/AI examples of each and describe how agent design changes in multi-agent settings.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Single (8-puzzle, spell-checker), Cooperative multi-agent (swarm drones, fleet dispatch), Competitive multi-agent (chess, auction bidding, cybersecurity). Explain why other agents introduce non-stationarity, strategic reasoning (minimax/game theory), and communication protocols.</p></details>
@@ -306,51 +310,51 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   </div>
   <div class="q-group" data-kind="short">
     <h3 class="q-subheading">Short Questions (2–5 marks)</h3>
-    <div class="q-list"><article class="q-item q-short" data-ch="3" data-kind="short">
+    <div class="q-list"><article class="q-item q-short" id="qb-3-s1" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S1</span><span class="badge">2 marks</span></div>
   <p class="q-text">List the five components needed to formulate a well-defined search problem.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Initial state, Actions(s), Transition model Result(s, a), Goal test, and Path cost c(s, a, s&#x27;).</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s2" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S2</span><span class="badge">2 marks</span></div>
   <p class="q-text">Differentiate between well-defined and ill-defined problems with one example each.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Well-defined: clear start, legal moves, goal test, and cost (e.g., 8-puzzle, water-jug). Ill-defined: ambiguous goals or evaluation criteria (e.g., &#x27;write a great novel&#x27;, &#x27;design a beautiful logo&#x27;).</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s3" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S3</span><span class="badge">3 marks</span></div>
   <p class="q-text">Compare BFS and DFS in terms of completeness, optimality, time, and space complexity.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>BFS: Complete, optimal (unit cost), O(b^d) time, O(b^d) space. DFS: Incomplete in infinite/cyclic graphs, non-optimal, O(b^m) time, O(b·m) space.</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s4" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S4</span><span class="badge">3 marks</span></div>
   <p class="q-text">Why does Iterative Deepening Search (IDS) achieve the best of BFS and DFS?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>IDS runs DFS with depth limits 0, 1, 2, …, d. It stays complete and optimal (unit cost) like BFS while keeping only O(b·d) linear memory like DFS, at small repeat-generation overhead.</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s5" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S5</span><span class="badge">3 marks</span></div>
   <p class="q-text">Define an admissible heuristic h(n). What happens in A* if h(n) overestimates?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Admissible: 0 ≤ h(n) ≤ h*(n) (never overestimates true remaining cost). If h(n) overestimates, A* may expand a suboptimal goal before the true optimal path and return a more expensive solution.</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s6" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S6</span><span class="badge">2 marks</span></div>
   <p class="q-text">Differentiate between Greedy Best-First Search and A* Search.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Greedy uses f(n) = h(n) (fast, incomplete/non-optimal). A* uses f(n) = g(n) + h(n) (exact cost so far + estimated remaining cost; optimal with admissible/consistent h).</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s7" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S7</span><span class="badge">5 marks</span></div>
   <p class="q-text">Write a short note on State Space Representation.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>Define state, state space graph, operators/transitions, start state, and goal state(s). Mention how branching factor and cycles affect search, and give a compact example (e.g., 4L/3L water-jug `(x, y)` states).</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s8" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S8</span><span class="badge">3 marks</span></div>
   <p class="q-text">Why can Hill Climbing get stuck? Name three failure configurations.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>(1) Local maxima/minima (no better neighbor), (2) Plateaus/flat regions (neighbors tie), and (3) Ridges (improving direction isn&#x27;t a single axis step).</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s9" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S9</span><span class="badge">3 marks</span></div>
   <p class="q-text">Write the acceptance probability formula in Simulated Annealing and explain temperature T.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>If ΔE &gt; 0 (better), accept. Otherwise accept worse move with P = exp(ΔE / T) (or exp(−Δcost / T)). High T allows exploration early; cooling T → 0 turns it into greedy hill climbing.</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s10" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S10</span><span class="badge">2 marks</span></div>
   <p class="q-text">List the four main operators/steps in a Genetic Algorithm.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>(1) Initialization &amp; Fitness evaluation, (2) Selection (roulette/tournament), (3) Crossover (recombination), and (4) Mutation.</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s11" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S11</span><span class="badge">2 marks</span></div>
   <p class="q-text">State the pruning condition in Alpha–Beta pruning.</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>MAX updates α = max(α, v); MIN updates β = min(β, v). Prune remaining siblings whenever α ≥ β.</p></details>
-</article><article class="q-item q-short" data-ch="3" data-kind="short">
+</article><article class="q-item q-short" id="qb-3-s12" data-ch="3" data-kind="short">
   <div class="q-head"><span class="q-num">Ch 3 · S12</span><span class="badge">3 marks</span></div>
   <p class="q-text">What is the Horizon Effect in adversarial game search?</p>
   <details class="q-ans"><summary>Show model answer / key points</summary><p>When a depth-limited search stops just before an unavoidable disaster (e.g., losing a queen one ply past depth d), it delays the loss with pointless moves rather than seeing it coming.</p></details>
@@ -358,43 +362,43 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   </div>
   <div class="q-group" data-kind="long">
     <h3 class="q-subheading long">Long Questions (7–10 marks)</h3>
-    <div class="q-list"><article class="q-item q-long" data-ch="3" data-kind="long">
+    <div class="q-list"><article class="q-item q-long" id="qb-3-l1" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L1</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Represent the State Space and find the solution using Production Rules for the Water-Jug problem: 4-liter jug and 3-liter jug, unlimited pump, measure exactly 2 liters in the 4-liter jug. [PU Fall 2023/2024/2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>State `(x, y)` with `0 ≤ x ≤ 4, 0 ≤ y ≤ 3`. Initial `(0, 0)`, Goal `(2, y)`. List the 8 rules (fill 4, fill 3, empty 4, empty 3, pour 3→4 / 4→3 partial or full). Trace exact sequence: `(0,0) → (0,3) → (3,0) → (3,3) → (4,2) → (0,2) → (2,0)` (or alternate `(0,0) → (4,0) → (1,3) → (1,0) → (0,1) → (4,1) → (2,3)`).</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l2" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L2</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Complete the 14-leaf MIN-MAX tree from the Pokhara University past paper (leaves `[5,2, 7,2, 2,1, 8,2, 6,3, 5,1, 4,3]` under MIN-1:[M1,M2], MIN-2:[M3,M4,M5], MIN-3:[M6,M7]). Find all minimax values and mark every alpha-cutoff and beta-cutoff during left-to-right Alpha–Beta pruning. [PU Spring 2023/2026 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Minimax values: M1=5, M2=7 ⇒ MIN-1=5; M3=2, M4=8, M5=6 ⇒ MIN-2=2; M6=5, M7=4 ⇒ MIN-3=4 ⇒ Root(MAX)=5. Alpha–Beta: after MIN-1=5, Root sets α=5. At MIN-2: M3=2 ⇒ β=2 ≤ α=5 ⇒ **alpha-cutoff!** Prune M4 (8, 2) and M5 (6, 3)! At MIN-3: M6=5 ⇒ β=5 ≤ α=5 ⇒ **alpha-cutoff!** Prune M7 (4, 3)! (Also note M2&#x27;s second leaf 2 could not lower M2 below 7? Actually β=5 at MIN-1 after M1=5; at M2 first leaf 7 ≥ β=5 ⇒ **beta-cutoff!** Prune leaf 2 under M2!) Total leaves pruned: 6 (or 5 depending on strict vs non-strict `≥` for M7). Show exact (α, β) updates!</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l3" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L3</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Represent the State Space for the Farmer, Wolf, Goat, and Cabbage river-crossing problem. List legal/illegal states and show one complete valid solution path. [PU Old Syllabus style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>State `(F, W, G, C)` each in `{L, R}`. Forbidden states: `W=G ≠ F` and `G=C ≠ F`. Valid solution (7 crossings): `(L,L,L,L) → (R,L,R,L) [take G] → (L,L,R,L) → (R,R,R,L) [take W] → (L,R,L,L) [return G] → (R,R,L,R) [take C] → (L,R,L,R) → (R,R,R,R) [take G]`.</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l4" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L4</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Explain the Genetic Algorithm step by step and apply one full generation (selection, crossover, mutation) to maximize `f(x) = x²` for integers `x ∈ [0, 31]` with population size 4. [PU Fall 2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Encode `x` as 5-bit binary chromosome (e.g., `01101=13, 11000=24, 01000=8, 10011=19`). Compute `f(x)=x²`, total fitness, probability `f_i / Σf`, expected count, roulette selection, single-point crossover, optional bit-flip mutation, and show new population average &amp; max fitness improving.</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l5" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L5</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Explain why Greedy Best-First Search is not complete and can get stuck in loops. Contrast it with A* Search and trace how Uniform-Cost + admissible heuristic overcomes loops and finds optimal paths. [PU Fall 2024 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Show a concrete graph with a tempting heuristic dead-end or zero-cost/low-h cycle where Greedy revisits states forever without a closed set, or picks a costly path. Explain how A* tracks `g(n)` (increasing path cost) + closed set + admissible `h(n)` to guarantee completeness and optimality.</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l6" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L6</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Differentiate between Hill Climbing and A* Search algorithms across completeness, optimality, memory, heuristic role, path tracking, and real-world use cases. [PU Fall 2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Compare in a 7-row table: A* is systematic global path search (`f=g+h`, keeps frontier, optimal/complete, high memory). Hill climbing is local optimization (keeps only current state, O(1) memory, ignores path cost, stuck at local optima). Give examples (GPS routing vs timetable/TSP tuning).</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l7" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L7</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Hill climbing never moves downhill to accept a worse neighbor. Explain in detail how Simulated Annealing solves this problem to approach a global optimum, including its cooling schedule and pseudocode. [PU Spring 2025 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Write pseudocode with temperature schedule `T = schedule(t)`, random neighbor selection, `ΔE = value(next) − value(current)`, always accept `ΔE &gt; 0`, accept worse with `e^(ΔE/T)`. Illustrate escaping a local maximum ridge with a diagram/example.</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l8" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L8</span><span class="badge badge-long">7 marks</span></div>
   <p class="q-text">Compare BFS, DFS, and Iterative Deepening Search (IDS) on a branching tree with `b = 10` and goal depth `d = 5`. Compute approximate nodes generated and memory required for each.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>BFS generates ~111,111 nodes (memory ~10^5). DFS may dive to depth m or loop. IDS repeats levels 0..5 (~123,456 total nodes — only ~11% overhead over BFS!) while storing only `O(b·d) ≈ 50` nodes in memory.</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l9" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L9</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Define a Constraint Satisfaction Problem (CSP) with variables, domains, and constraints. Solve a 3-region map-coloring (or 4-Queens) problem using Backtracking + MRV / Forward Checking. [PU Fall 2024 style]</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Define `(X, D, C)`. Walk through assigning variables, checking constraint consistency, propagating domains via Forward Checking (removing conflicted colors from neighbors), and backtracking when a domain becomes empty.</p></details>
-</article><article class="q-item q-long" data-ch="3" data-kind="long">
+</article><article class="q-item q-long" id="qb-3-l10" data-ch="3" data-kind="long">
   <div class="q-head"><span class="q-num">Ch 3 · L10</span><span class="badge badge-long">8 marks</span></div>
   <p class="q-text">Explain the 8-puzzle problem formulation and derive two admissible heuristics (`h₁` misplaced tiles and `h₂` Manhattan distance). Prove why `h₂` dominates `h₁` and stays admissible.</p>
   <details class="q-ans"><summary>Show solution outline</summary><p>Show how relaxing legal-slide rules gives `h₁` (move anywhere) and `h₂` (move through occupied cells). Prove `0 ≤ h₁(n) ≤ h₂(n) ≤ h*(n)` because every misplaced tile must move at least 1 step, and at least its Manhattan distance. Dominant `h₂` expands fewer A* nodes.</p></details>
@@ -436,6 +440,9 @@ footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;colo
   searchEl.addEventListener("input", apply);
   document.getElementById("expand-all").addEventListener("click", () => document.querySelectorAll("details.q-ans").forEach(d => d.open = true));
   document.getElementById("collapse-all").addEventListener("click", () => document.querySelectorAll("details.q-ans").forEach(d => d.open = false));
+  const startCh = new URLSearchParams(location.search).get("ch");
+  const startBtn = startCh && document.querySelector('#ch-filters .filter-btn[data-ch="' + startCh + '"]');
+  if (startBtn) startBtn.click();
 })();
 </script>
 </body>

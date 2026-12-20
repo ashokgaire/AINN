@@ -222,7 +222,8 @@ def unify_slide():
                              ("Knows(Asha, x)", "Knows(z, Bibek)", "after renaming (standardising apart)"),
                              ("Knows(x, Mother(x))", "Knows(y, y)", "y would have to contain itself")]:
         th2, _ = unify_trace(a, bb)
-        more.append(f"<tr><td><code>{a}</code></td><td><code>{bb}</code></td><td>{escape(theta_show(th2)) if th2 is not None else '<span class=\"c2-bad\">fail</span>'}</td><td>{note_text}</td></tr>")
+        theta_cell = escape(theta_show(th2)) if th2 is not None else '<span class="c2-bad">fail</span>'
+        more.append(f"<tr><td><code>{a}</code></td><td><code>{bb}</code></td><td>{theta_cell}</td><td>{note_text}</td></tr>")
     steps = [
         "If the predicate names differ, or the number of arguments differs: <strong>fail</strong>.",
         "Take the next pair of arguments, from left to right. <strong>Apply θ</strong> (found so far) to both.",
