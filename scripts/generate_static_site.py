@@ -782,7 +782,6 @@ def build_index_html(max_ch: int = MAX_PUBLISHED_CHAPTER, asset_prefix: str = ""
         <input id="gh-branch" type="text" value="{DEFAULT_GH_BRANCH}" style="width:88px" aria-label="GitHub branch">
       </div>
     </div>
-    <div class="callout warn"><strong>Colab tip:</strong> Colab opens <em>only</em> the <code>.ipynb</code> file; it does not copy the matching <code>ch*_lab*_tools.py</code>. Upload the <strong>Tools (.py)</strong> file into Colab's Files panel, or run <code>!wget https://raw.githubusercontent.com/{DEFAULT_GH_REPO}/{DEFAULT_GH_BRANCH}/&lt;path-to-tools.py&gt;</code> in a cell. Locally, keep both files in one folder.</div>
     <div class="grid">{"".join(lab_cards)}</div>
   </section>
 </main>
